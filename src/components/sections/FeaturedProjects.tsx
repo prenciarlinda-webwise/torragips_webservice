@@ -77,7 +77,7 @@ const projects: Project[] = [
     categorySq: 'Bukuri & Mirëqenie',
     locationEn: 'Bllok, Tirana',
     locationSq: 'Bllok, Tiranë',
-    image: '/images/gallery/project-7.webp',
+    image: '/images/gallery/tavan-gipsi-i-lakuar-ndricim-led-1.webp',
   },
 ];
 
