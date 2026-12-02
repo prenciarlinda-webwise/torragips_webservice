@@ -51,9 +51,10 @@ export default function Hero({ title, answer, cta, trust, image = DEFAULT_IMAGE 
           </div>
 
           <div className="bg-plaster-50 p-6 shadow-strong md:p-8 lg:col-span-5">
-            <h2 className="text-2xl font-extrabold text-ink-900">
+            {/* Not a heading: the page's H2s are reserved for the keyword sections. */}
+            <p className="text-2xl font-extrabold text-ink-900">
               {locale === 'sq' ? 'Merr Ofertë Falas' : 'Get Your Free Quote'}
-            </h2>
+            </p>
             <p className="mb-6 mt-2 text-[0.9375rem] text-ink-600">
               {locale === 'sq'
                 ? "Plotësoni të dhënat dhe do t'ju kontaktojmë menjëherë në WhatsApp."

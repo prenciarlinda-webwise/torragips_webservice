@@ -73,7 +73,7 @@ export default function EngagementPopup() {
 
           <div className="flex flex-col sm:flex-row gap-2">
             <a
-              href={`tel:${COMPANY.phone}`}
+              href={`tel:${COMPANY.whatsapp}`}
               className="btn-light flex-1 !px-4 !text-sm"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

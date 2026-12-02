@@ -3,7 +3,9 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
 import { GalleryGrid } from '@/components/features';
 import { CTA } from '@/components/sections';
-import { BreadcrumbSchema } from '@/components/seo';
+import { BreadcrumbSchema, JsonLd } from '@/components/seo';
+import { SITE_CONFIG } from '@/lib/constants';
+import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -19,14 +21,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: 'Project Gallery Gypsum Works & Painting - +355 68 858 0058 - Torra Gips',
+    title: 'Project Gallery Gypsum Works and Painting Albania - +355 68 858 0058 - Torra Gips',
     description: 'View our completed gypsum works, plastering and painting projects in Tirana and Durrës. Vlora Airport, Green Coast, Rolling Hills.',
     alternates: {
       canonical: `/${locale}/gallery/`,
       languages: {
         sq: '/sq/galeri/',
         en: '/en/gallery/',
-        'x-default': '/en/gallery/',
+        'x-default': '/sq/galeri/',
       },
     },
   };
@@ -49,7 +51,7 @@ export default async function GalleryPage({ params }: Props) {
     { id: '7', src: '/images/services/gypsum/dhome-gjumi-tavan-gipsi-3.webp', alt: 'Commercial space plastering with a Tirana view', category: 'plastering' as const, title: 'Commercial Space Plastering' },
     { id: '8', src: '/images/services/gypsum/dhome-gjumi-tavan-gipsi-1.webp', alt: 'Bedroom with a vaulted gypsum ceiling', category: 'gypsum' as const, title: 'Bedroom with Gypsum Ceiling' },
     { id: '9', src: '/images/services/gypsum/ngjyra-fasada-e-jashtme-1.webp', alt: 'Exterior facade painting of a modern villa', category: 'painting' as const, title: 'Exterior Facade Painting' },
-    { id: '10', src: '/images/gallery/tavan-gipsi-korridor-profil-led-1.jpeg', alt: 'Gypsum partition wall in a commercial space', category: 'gypsum' as const, title: 'Commercial Gypsum Partition' },
+    { id: '10', src: '/images/gallery/tavan-gipsi-korridor-profil-led-1.jpeg', alt: 'Gypsum corridor ceiling with a channel for an LED profile', category: 'gypsum' as const, title: 'Corridor Gypsum Ceiling' },
     { id: '11', src: '/images/gallery/panele-3d-mur-dekorativ-led-1.jpeg', alt: locale === 'sq' ? 'Mur dekorativ me panele 3D dhe ndriçim LED' : '3D panel feature wall with LED lighting', category: 'gypsum' as const, title: locale === 'sq' ? 'Mur Dekorativ me Panele 3D' : '3D Panel Feature Wall' },
     { id: '12', src: '/images/gallery/panele-3d-mur-dekorativ-1.jpeg', alt: locale === 'sq' ? 'Detaj i paneleve 3D në mur dekorativ' : 'Detail of 3D panels on a feature wall', category: 'gypsum' as const, title: locale === 'sq' ? 'Detaj Panelesh 3D' : '3D Wall Panel Detail' },
     { id: '13', src: '/images/gallery/tavan-gipsi-sallon-profile-led-1.jpeg', alt: locale === 'sq' ? 'Tavan gipsi me profile LED në sallon vile' : 'Gypsum ceiling with LED profiles in a villa living room', category: 'gypsum' as const, title: locale === 'sq' ? 'Tavan Gipsi me Profile LED' : 'Gypsum Ceiling with LED Profiles' },
@@ -69,6 +71,28 @@ export default async function GalleryPage({ params }: Props) {
         ]}
       />
 
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          '@id': `${SITE_CONFIG.url}/${locale}/gallery/#page`,
+          url: `${SITE_CONFIG.url}/${locale}/gallery/`,
+          name: t('title'),
+          inLanguage: locale,
+          about: { '@id': `${SITE_CONFIG.url}/#business` },
+          mainEntity: {
+            '@type': 'ImageGallery',
+            name: t('title'),
+            image: galleryItems.map((item) => ({
+              '@type': 'ImageObject',
+              contentUrl: `${SITE_CONFIG.url}${item.src}`,
+              name: item.title,
+              caption: item.alt,
+            })),
+          },
+        }}
+      />
+
       <PageHeader title={t('title')} subtitle={t('subtitle')} breadcrumbs={breadcrumbs} />
 
       <section className="pb-16 md:pb-24 lg:pb-28">
@@ -78,6 +102,7 @@ export default async function GalleryPage({ params }: Props) {
       </section>
 
       <CTA />
+      <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );
 }

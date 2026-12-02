@@ -1,19 +1,13 @@
 'use client';
 
-const AGENCY_URL = 'https://www.bytriad.com/seo/seo-lokal';
+import { trackEvent } from '@/lib/analytics';
 
-type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
+const AGENCY_URL =
+  'https://www.bytriad.com/seo/seo-lokal?utm_source=torragips.com&utm_medium=referral&utm_campaign=footer_credit';
 
 export default function AgencyCreditLink() {
   const handleClick = () => {
-    const w = window as DataLayerWindow;
-    w.dataLayer = w.dataLayer || [];
-    w.dataLayer.push({
-      event: 'agency_credit_click',
-      link_url: AGENCY_URL,
-      link_text: 'Klikoom',
-      page_path: window.location.pathname,
-    });
+    trackEvent('agency_credit_click', { link_url: AGENCY_URL, link_text: 'Klikoom' });
   };
 
   return (

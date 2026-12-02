@@ -20,6 +20,7 @@ export default function OrganizationSchema() {
       SOCIAL_LINKS.instagram,
       SOCIAL_LINKS.tiktok,
       SOCIAL_LINKS.google,
+      SOCIAL_LINKS.youtube,
     ],
   };
 

@@ -6,8 +6,30 @@ import html from 'remark-html';
 import { Breadcrumbs } from '@/components/layout';
 import { CTA } from '@/components/sections';
 import { BreadcrumbSchema, ArticleSchema, FAQSchema } from '@/components/seo';
-import { getPostBySlug, getAllPosts } from '@/lib/blog';
+import { getPostBySlug, getAllPosts, type FunnelTarget } from '@/lib/blog';
 import { COMPANY } from '@/lib/constants';
+import StickyMobileCTA, { whatsappHref } from '@/components/features/StickyMobileCTA';
+import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
+
+// Where each post sends its readers (frontmatter `funnelTarget`), and how the link reads.
+const FUNNEL: Record<FunnelTarget, Record<'sq' | 'en', { href: string; anchor: string; topic: string }>> = {
+  gypsum: {
+    sq: { href: '/sq/', anchor: 'shërbimet tona të punimeve të gipsit', topic: 'punime gipsi' },
+    en: { href: '/en/', anchor: 'gypsum works services', topic: 'gypsum works' },
+  },
+  plastering: {
+    sq: { href: '/sq/patinim/', anchor: 'shërbimet tona të patinimit profesional', topic: 'patinim' },
+    en: { href: '/en/wall-plastering/', anchor: 'professional plastering services', topic: 'wall plastering' },
+  },
+  painting: {
+    sq: { href: '/sq/lyerje/', anchor: 'shërbimet tona të lyerjes', topic: 'lyerje' },
+    en: { href: '/en/painting/', anchor: 'painting services', topic: 'painting' },
+  },
+  pricing: {
+    sq: { href: '/sq/cmime/', anchor: 'si të merrni preventiv falas', topic: 'një preventiv' },
+    en: { href: '/en/pricing/', anchor: 'how to get a free quote', topic: 'a quote' },
+  },
+};
 
 // Blog post hreflang mapping (sq slug -> en slug)
 const blogSlugMap: Record<string, string> = {
@@ -79,12 +101,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         ...(locale === 'sq' && blogSlugMap[slug] && {
           sq: `/sq/blog/${slug}/`,
           en: `/en/blog/${blogSlugMap[slug]}/`,
-          'x-default': `/en/blog/${blogSlugMap[slug]}/`,
+          'x-default': `/sq/blog/${slug}/`,
         }),
         ...(locale === 'en' && enToSqSlugMap[slug] && {
           sq: `/sq/blog/${enToSqSlugMap[slug]}/`,
           en: `/en/blog/${slug}/`,
-          'x-default': `/en/blog/${slug}/`,
+          'x-default': `/sq/blog/${enToSqSlugMap[slug]}/`,
         }),
       },
     },
@@ -117,6 +139,16 @@ export default async function BlogPostPage({ params }: Props) {
   // Strip first # heading from content to prevent duplicate H1
   const contentWithoutH1 = post.content.replace(/^#\s+.+\n+/, '');
   const contentHtml = await markdownToHtml(contentWithoutH1);
+
+  const isSq = locale === 'sq';
+  const funnel = FUNNEL[post.funnelTarget][isSq ? 'sq' : 'en'];
+  const cta = {
+    call: isSq ? `Telefono Tani: ${COMPANY.phone}` : `Call Now: ${COMPANY.phone}`,
+    whatsapp: isSq ? 'Kërko Preventiv në WhatsApp' : 'Request a Quote on WhatsApp',
+    whatsappMessage: isSq
+      ? `Përshëndetje Torra Gips, lexova artikullin "${post.title}" dhe dua të kërkoj preventiv për ${funnel.topic}.`
+      : `Hello Torra Gips, I read your article "${post.title}" and would like to request a quote for ${funnel.topic}.`,
+  };
 
   const breadcrumbs = [
     { label: tNav('blog'), href: '/blog' },
@@ -164,6 +196,25 @@ export default async function BlogPostPage({ params }: Props) {
               })}
             </span>
           </div>
+
+          {/* Above-the-fold lead actions: most blog traffic is mobile and never reaches the footer CTA */}
+          <div className="mt-8 max-w-3xl border-l-2 border-tint bg-plaster-100 p-5 md:p-6">
+            <p className="text-[0.9375rem] font-semibold leading-relaxed text-ink-900 md:text-base">
+              {isSq
+                ? 'Keni një projekt? Matje në vend dhe preventiv falas brenda 48 orësh.'
+                : 'Have a project? On-site measurement and a free quote within 48 hours.'}
+            </p>
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              <a href={`tel:${COMPANY.whatsapp}`} className="btn-ink">
+                <PhoneIcon />
+                {cta.call}
+              </a>
+              <a href={whatsappHref(cta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-line">
+                <WhatsAppIcon />
+                {cta.whatsapp}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -183,15 +234,9 @@ export default async function BlogPostPage({ params }: Props) {
                   {locale === 'sq'
                     ? 'Keni nevojë për ndihmë profesionale? Shikoni '
                     : 'Need professional help? Check out our '}
-                  {post.tags.includes('gypsum') || post.tags.includes('gips') || post.tags.includes('ceiling') || post.tags.includes('tavan') ? (
-                    <a href={`/${locale}/`} className="link font-semibold">
-                      {locale === 'sq' ? 'shërbimet tona të punimeve të gipsit' : 'gypsum works services'}
-                    </a>
-                  ) : (
-                    <a href={`/${locale}/${locale === 'sq' ? 'patinim' : 'wall-plastering'}/`} className="link font-semibold">
-                      {locale === 'sq' ? 'shërbimet tona të patinimit profesional' : 'professional plastering services'}
-                    </a>
-                  )}
+                  <a href={funnel.href} className="link font-semibold">
+                    {funnel.anchor}
+                  </a>
                   {locale === 'sq' ? ' ose telefononi ' : ' or call us at '}
                   <a href="tel:+355688580058" className="link font-semibold">+355 68 858 0058</a>
                   {locale === 'sq' ? ' për konsultë falas.' : ' for a free consultation.'}
@@ -230,7 +275,7 @@ export default async function BlogPostPage({ params }: Props) {
                       : 'Message us on WhatsApp for a free consultation and no-obligation quote.'}
                   </p>
                   <a
-                    href="https://wa.me/355688580058"
+                    href={whatsappHref(cta.whatsappMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-ink w-full"
@@ -306,6 +351,7 @@ export default async function BlogPostPage({ params }: Props) {
       )}
 
       <CTA />
+      <StickyMobileCTA cta={cta} />
     </>
   );
 }

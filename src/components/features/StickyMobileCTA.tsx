@@ -4,6 +4,20 @@ import type { PageCta } from '@/content/pages/types';
 export const whatsappHref = (message: string) =>
   `https://wa.me/${COMPANY.whatsapp.replace('+', '')}?text=${encodeURIComponent(message)}`;
 
+// Generic call + WhatsApp pair for pages without their own page-specific CTA copy.
+export const defaultCta = (locale: string): PageCta =>
+  locale === 'sq'
+    ? {
+        call: `Telefono Tani: ${COMPANY.phone}`,
+        whatsapp: 'Kërko Preventiv në WhatsApp',
+        whatsappMessage: 'Përshëndetje Torra Gips, dua të kërkoj një preventiv falas.',
+      }
+    : {
+        call: `Call Now: ${COMPANY.phone}`,
+        whatsapp: 'Request a Quote on WhatsApp',
+        whatsappMessage: 'Hello Torra Gips, I would like to request a free quote.',
+      };
+
 // Mobile-only bottom bar with the page's two primary lead actions.
 export default function StickyMobileCTA({ cta }: { cta: PageCta }) {
   return (

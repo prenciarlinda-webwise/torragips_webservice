@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const titles = {
     sq: `Punime Gipsi - ${COMPANY.phone} - Torra Gips`,
-    en: `Gypsum Works - ${COMPANY.phone} - Torra Gips`,
+    en: `Gypsum Works Albania - ${COMPANY.phone} - Torra Gips`,
   };
 
   const descriptions = {

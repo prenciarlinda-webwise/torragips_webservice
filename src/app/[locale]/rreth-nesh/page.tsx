@@ -4,6 +4,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
 import { WhyChooseUs, CTA } from '@/components/sections';
 import { BreadcrumbSchema } from '@/components/seo';
+import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         sq: '/sq/rreth-nesh/',
         en: '/en/about/',
-        'x-default': '/en/about/',
+        'x-default': '/sq/rreth-nesh/',
       },
     },
   };
@@ -142,6 +143,7 @@ export default async function AboutPage({ params }: Props) {
 
       <WhyChooseUs />
       <CTA />
+      <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );
 }

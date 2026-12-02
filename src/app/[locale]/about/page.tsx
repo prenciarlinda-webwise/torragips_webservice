@@ -6,6 +6,7 @@ import { ArrowIcon } from '@/components/ui/Icons';
 import { CTA } from '@/components/sections';
 import { BreadcrumbSchema } from '@/components/seo';
 import { Link } from '@/lib/i18n/navigation';
+import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         sq: '/sq/rreth-nesh/',
         en: '/en/about/',
-        'x-default': '/en/about/',
+        'x-default': '/sq/rreth-nesh/',
       },
     },
   };
@@ -238,6 +239,7 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       <CTA />
+      <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );
 }

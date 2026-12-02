@@ -14,7 +14,7 @@ export function specMetadata(content: SpecPageContent, locale: string, paths: Lo
     description: content.metaDescription,
     alternates: {
       canonical: locale === 'sq' ? paths.sq : paths.en,
-      languages: { sq: paths.sq, en: paths.en, 'x-default': paths.en },
+      languages: { sq: paths.sq, en: paths.en, 'x-default': paths.sq },
     },
     openGraph: {
       title: content.metaTitle,

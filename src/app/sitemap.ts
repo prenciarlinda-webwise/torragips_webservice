@@ -5,7 +5,7 @@ import { getAllPosts } from '@/lib/blog';
 export const dynamic = 'force-static';
 
 // Stable date for pages (updated manually when content changes)
-const LAST_UPDATED = '2026-04-06';
+const LAST_UPDATED = '2026-12-02';
 
 interface PageEntry {
   sq: string;

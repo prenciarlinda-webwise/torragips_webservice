@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/layout';
 import { CTA } from '@/components/sections';
 import { BreadcrumbSchema } from '@/components/seo';
 import { getAllPosts } from '@/lib/blog';
+import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         sq: '/sq/blog/',
         en: '/en/blog/',
-        'x-default': '/en/blog/',
+        'x-default': '/sq/blog/',
       },
     },
   };
@@ -111,6 +112,7 @@ export default async function BlogPage({ params }: Props) {
       </section>
 
       <CTA />
+      <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );
 }

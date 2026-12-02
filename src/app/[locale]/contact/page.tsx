@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout';
 import { ContactForm } from '@/components/forms';
 import { BreadcrumbSchema } from '@/components/seo';
 import { COMPANY } from '@/lib/constants';
+import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         sq: '/sq/kontakt/',
         en: '/en/contact/',
-        'x-default': '/en/contact/',
+        'x-default': '/sq/kontakt/',
       },
     },
   };
@@ -52,7 +53,7 @@ export default async function ContactPage({ params }: Props) {
       ),
       label: t('info.phone'),
       value: COMPANY.phone,
-      href: `tel:${COMPANY.phone}`,
+      href: `tel:${COMPANY.whatsapp}`,
     },
     {
       icon: (
@@ -205,6 +206,7 @@ export default async function ContactPage({ params }: Props) {
       </section>
 
       <HiringNotice locale={locale} variant="page" />
+      <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );
 }

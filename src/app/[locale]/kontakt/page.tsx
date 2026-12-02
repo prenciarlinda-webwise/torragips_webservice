@@ -5,6 +5,7 @@ import { PageHeader } from '@/components/layout';
 import { ContactForm } from '@/components/forms';
 import { BreadcrumbSchema } from '@/components/seo';
 import { COMPANY } from '@/lib/constants';
+import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         sq: '/sq/kontakt/',
         en: '/en/contact/',
-        'x-default': '/en/contact/',
+        'x-default': '/sq/kontakt/',
       },
     },
   };
@@ -59,7 +60,7 @@ export default async function ContactPage({ params }: Props) {
           <div className="grid border-t border-ink-900 sm:grid-cols-2 lg:grid-cols-4">
             <div className="border-b border-line py-7 lg:border-b-0 lg:pr-8">
               <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.phone')}</h3>
-              <a href={`tel:${COMPANY.phone}`} className="wide text-lg font-semibold tracking-tight text-ink-900 transition-colors hover:text-tint md:text-xl">
+              <a href={`tel:${COMPANY.whatsapp}`} className="wide text-lg font-semibold tracking-tight text-ink-900 transition-colors hover:text-tint md:text-xl">
                 {COMPANY.phone}
               </a>
             </div>
@@ -101,6 +102,7 @@ export default async function ContactPage({ params }: Props) {
       </section>
 
       <HiringNotice locale={locale} variant="page" />
+      <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );
 }

@@ -15,7 +15,7 @@ import JobApply from '@/components/sections/JobApply';
 import SpecFAQ from '@/components/sections/SpecFAQ';
 import { specMetadata } from '@/components/sections/SpecPage';
 import StickyMobileCTA from '@/components/features/StickyMobileCTA';
-import { LocalBusinessSchema, OrganizationSchema } from '@/components/seo';
+import { LocalBusinessSchema, OrganizationSchema, WebSiteSchema } from '@/components/seo';
 import { home } from '@/content/pages/home';
 
 type Props = {
@@ -44,6 +44,7 @@ export default async function HomePage({ params }: Props) {
   return (
     <>
       <OrganizationSchema />
+      <WebSiteSchema />
       <LocalBusinessSchema locale={locale} />
 
       <Hero

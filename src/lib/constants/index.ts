@@ -16,11 +16,6 @@ export const SERVICES = {
       en: 'gypsum-works',
     },
     icon: 'grid',
-    priceRange: {
-      min: 1500,
-      max: 3500,
-      currency: 'ALL',
-    },
   },
   plastering: {
     id: 'plastering',
@@ -29,11 +24,6 @@ export const SERVICES = {
       en: 'wall-plastering',
     },
     icon: 'layers',
-    priceRange: {
-      min: 800,
-      max: 2000,
-      currency: 'ALL',
-    },
   },
   painting: {
     id: 'painting',
@@ -42,11 +32,6 @@ export const SERVICES = {
       en: 'painting',
     },
     icon: 'paintbrush',
-    priceRange: {
-      min: 350,
-      max: 1500,
-      currency: 'ALL',
-    },
   },
 } as const;
 
@@ -55,6 +40,7 @@ export const SOCIAL_LINKS = {
   tiktok: 'https://www.tiktok.com/@torragips',
   whatsapp: `https://wa.me/${COMPANY.whatsapp}`,
   google: 'https://maps.app.goo.gl/SwkbFHVFgjxNJZX28',
+  youtube: 'https://www.youtube.com/@PunimeGipsi-TorraGips',
 } as const;
 
 export const SITE_CONFIG = {

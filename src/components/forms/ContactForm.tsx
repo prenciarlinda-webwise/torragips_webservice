@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from 'next-intl';
 import { Button, Input, Textarea, Select } from '@/components/ui';
 import { COMPANY } from '@/lib/constants';
 import { getWhatsAppLink } from '@/lib/utils';
+import { trackEvent } from '@/lib/analytics';
 
 export default function ContactForm() {
   const t = useTranslations('contact.form');
@@ -32,6 +33,10 @@ export default function ContactForm() {
     const message = locale === 'sq'
       ? `Përshëndetje! Quhem ${formData.name}.${formData.phone ? ` Numri im: ${formData.phone}.` : ''} Jam i/e interesuar për ${serviceLabel}.${formData.message ? ` ${formData.message}` : ''}`
       : `Hello! My name is ${formData.name}.${formData.phone ? ` My number: ${formData.phone}.` : ''} I am interested in ${serviceLabel}.${formData.message ? ` ${formData.message}` : ''}`;
+
+    // The quote form hands off to WhatsApp, so this push is the only lead signal GA4 gets.
+    // GTM listens for exactly this event name (Custom Event trigger: form_submit_success).
+    trackEvent('form_submit_success', { service: formData.service, form_locale: locale });
 
     window.open(getWhatsAppLink(COMPANY.phone, message), '_blank');
   };

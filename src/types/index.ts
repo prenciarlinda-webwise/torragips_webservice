@@ -7,11 +7,6 @@ export interface Service {
     en: string;
   };
   icon: string;
-  priceRange: {
-    min: number;
-    max: number;
-    currency: string;
-  };
 }
 
 export interface NavItem {

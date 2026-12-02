@@ -12,23 +12,42 @@ const CITIES = [
   { '@type': 'City', name: 'Durrës', '@id': 'https://www.wikidata.org/wiki/Q179923' },
 ] as const;
 
+export const BUSINESS_ID = `${SITE_CONFIG.url}/#business`;
+export const WEBSITE_ID = `${SITE_CONFIG.url}/#website`;
+
 export default function LocalBusinessSchema({ locale, city }: LocalBusinessSchemaProps) {
   const descriptions = {
     sq: 'Shërbime profesionale të punimeve të gipsit, patinimit dhe lyerjes në Tiranë dhe Durrës.',
     en: 'Professional gypsum works, plastering and painting services in Tirana and Durrës.',
   };
 
-  const schema = {
-    '@context': 'https://schema.org',
+  const sq = locale === 'sq';
+  const provider = { '@id': BUSINESS_ID };
+
+  // The three services, each a node the business's offer catalog points at by @id.
+  const services = [
+    { key: 'gypsum', name: sq ? 'Punime Gipsi' : 'Gypsum Works', path: sq ? '/sq/' : '/en/' },
+    { key: 'plastering', name: sq ? 'Patinim' : 'Wall Plastering', path: sq ? '/sq/patinim/' : '/en/wall-plastering/' },
+    { key: 'painting', name: sq ? 'Lyerje' : 'Painting', path: sq ? '/sq/lyerje/' : '/en/painting/' },
+  ].map((service) => ({
+    '@type': 'Service',
+    '@id': `${SITE_CONFIG.url}/#service-${service.key}`,
+    name: service.name,
+    serviceType: service.name,
+    url: `${SITE_CONFIG.url}${service.path}`,
+    provider,
+    areaServed: CITIES,
+  }));
+
+  const business = {
     '@type': 'HomeAndConstructionBusiness',
-    '@id': `${SITE_CONFIG.url}/#business`,
+    '@id': BUSINESS_ID,
     name: COMPANY.name,
     description: descriptions[locale as keyof typeof descriptions] || descriptions.sq,
     url: SITE_CONFIG.url,
     telephone: COMPANY.phone,
     email: COMPANY.email,
     image: `${SITE_CONFIG.url}/images/logo.webp`,
-    priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Tiranë',
@@ -37,9 +56,11 @@ export default function LocalBusinessSchema({ locale, city }: LocalBusinessSchem
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 41.3275,
-      longitude: 19.8187,
+      // Matches the Google Business Profile pin (service-area business, address hidden).
+      latitude: 41.3313,
+      longitude: 19.65,
     },
+    hasMap: SOCIAL_LINKS.google,
     areaServed: city ? CITIES.find((c) => c.name === city) : CITIES,
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
@@ -51,6 +72,7 @@ export default function LocalBusinessSchema({ locale, city }: LocalBusinessSchem
       SOCIAL_LINKS.instagram,
       SOCIAL_LINKS.tiktok,
       SOCIAL_LINKS.google,
+      SOCIAL_LINKS.youtube,
     ],
     knowsAbout: [
       'Punime gipsi',
@@ -72,68 +94,15 @@ export default function LocalBusinessSchema({ locale, city }: LocalBusinessSchem
       'Interior and exterior painting',
       'Apartment renovation',
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '5.0',
-      bestRating: '5',
-      worstRating: '1',
-      ratingCount: '5',
-      reviewCount: '5',
-    },
-    review: [
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Esilda Daçi' },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        reviewBody: 'I am very satisfied with your work. I really liked the detailed and high quality work, completed within the time I needed. I will definitely recommend Torra Gips to others.',
-      },
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Erion Facja' },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        reviewBody: 'I am very satisfied with the service of Torra Gips. Professional work, high quality and meticulous finishes. The team is very friendly and dedicated. I would definitely recommend them for any plastering project!',
-      },
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Klajdi Hoxha' },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        reviewBody: 'Torra Gips completed the plaster works in my premises with high professionalism and maximum dedication from the company and its staff. I recommend it to everyone!',
-      },
-      {
-        '@type': 'Review',
-        author: { '@type': 'Person', name: 'Serxho Harizi' },
-        reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-        reviewBody: "Very satisfied with Torra Gips' service. Professional work and high quality. I would definitely recommend them!",
-      },
-    ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: locale === 'sq' ? 'Shërbimet Tona' : 'Our Services',
-      itemListElement: [
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: locale === 'sq' ? 'Punime Gipsi' : 'Gypsum Works',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: locale === 'sq' ? 'Patinim' : 'Wall Plastering',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: locale === 'sq' ? 'Lyerje' : 'Painting',
-          },
-        },
-      ],
+      itemListElement: services.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: { '@id': service['@id'] },
+      })),
     },
   };
 
-  return <JsonLd data={schema} />;
+  return <JsonLd data={{ '@context': 'https://schema.org', '@graph': [business, ...services] }} />;
 }

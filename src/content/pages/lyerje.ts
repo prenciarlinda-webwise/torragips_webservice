@@ -115,10 +115,10 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
   },
 
   en: {
-    metaTitle: 'House Painting - +355 68 858 0058 - Torra Gips',
+    metaTitle: 'House Painting Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
       'House, apartment and facade painting with Dulux, Jotun and Caparol paints. Clean and fast execution. Call: +355 68 858 0058.',
-    h1: 'House and Facade Painting',
+    h1: 'House Painting Albania',
     answer:
       'Torra Gips paints houses, apartments and facades with original Dulux, Jotun and Caparol paints, with full furniture protection and a clean handover within 2 to 3 days.',
     cta: {

@@ -26,7 +26,7 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
             title: 'Tavane dhe Mure Kundër Lagështirës (Pllaka Jeshile H2)',
             text: 'Për apartamentet buzë detit, vilat e pushimit që qëndrojnë të mbyllura gjatë dimrit, banjat dhe kuzhinat, instalojmë pllaka gipsi të impregnura kundër lagështirës (Knauf/Rigips H2) me konstruksion metalik të zinkuar 0.6mm dhe vida fosfatuese rezistente ndaj ndryshkut. Kjo mbron strukturën e brendshme nga kondensimi dhe myku gjatë gjithë vitit.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-4.webp`,
-            alt: 'Punime gipsi në Durrës: tavan me pllakë kundër lagështirës',
+            alt: 'Punime gipsi në Durrës: tavan i varur me hapje për spote',
           },
           {
             title: 'Punime Gipsi për Apartamente Pushimi, Airbnb dhe Hotele',
@@ -129,7 +129,7 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
             title: 'Moisture-Resistant Ceilings and Walls (Green H2 Boards)',
             text: 'For seafront apartments, holiday villas that stay closed over winter, bathrooms and kitchens, we install moisture-impregnated gypsum boards (Knauf/Rigips H2) on 0.6mm galvanized metal framing with rust-resistant phosphated screws. This protects the internal structure from condensation and mold all year round.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-4.webp`,
-            alt: 'Gypsum works in Durrës: ceiling with moisture-resistant board',
+            alt: 'Gypsum works in Durrës: suspended ceiling with recessed spotlight cutouts',
           },
           {
             title: 'Gypsum Works for Holiday Apartments, Airbnb and Hotels',

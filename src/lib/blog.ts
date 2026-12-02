@@ -2,6 +2,11 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
+// The money page a post hands its readers to. Set per post in frontmatter (`funnelTarget`);
+// never inferred from tags.
+export const FUNNEL_TARGETS = ['gypsum', 'plastering', 'painting', 'pricing'] as const;
+export type FunnelTarget = (typeof FUNNEL_TARGETS)[number];
+
 const postsDirectory = path.join(process.cwd(), 'src/content/blog');
 
 export interface BlogPost {
@@ -13,6 +18,7 @@ export interface BlogPost {
   author: string;
   category: string;
   tags: string[];
+  funnelTarget: FunnelTarget;
   image?: string;
   faq?: { question: string; answer: string }[];
   locale: string;
@@ -46,6 +52,7 @@ export function getPostBySlug(slug: string, locale: string): BlogPost | null {
     author: data.author || 'Torra Gips',
     category: data.category || '',
     tags: data.tags || [],
+    funnelTarget: FUNNEL_TARGETS.includes(data.funnelTarget) ? data.funnelTarget : 'gypsum',
     image: data.image,
     faq: data.faq || [],
     locale,

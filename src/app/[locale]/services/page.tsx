@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/layout';
 import { ArrowIcon } from '@/components/ui/Icons';
 import { CTA } from '@/components/sections';
 import { BreadcrumbSchema } from '@/components/seo';
+import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       languages: {
         sq: '/sq/sherbime/',
         en: '/en/services/',
-        'x-default': '/en/services/',
+        'x-default': '/sq/sherbime/',
       },
     },
   };
@@ -87,6 +88,7 @@ export default async function ServicesPage({ params }: Props) {
       </section>
 
       <CTA />
+      <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );
 }

@@ -26,7 +26,7 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
             title: 'Tavane të Varura me Gips',
             text: 'Montojmë tavane të varura të sheshta, akustike dhe me struktura të përforcuara. Përdorim profile metalike të zinkuara me trashësi 0.6mm (UD dhe CD) dhe varëse me fiksim të sigurt në soletë, duke eliminuar rrezikun e lëshimit ose çarjes me kalimin e kohës. Për banja, kuzhina dhe ambiente me lagështi të lartë aplikojmë pllaka gipsi jeshile (H2) rezistente ndaj ujit, ndërsa për zyra dhe lokale instalojmë panele akustike që thithin zhurmën.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-4.webp`,
-            alt: 'Tavan i varur me gips kundër lagështirës në banjo',
+            alt: 'Tavan i varur me gips me hapje për spote',
           },
           {
             title: 'Punime Gipsi për Sallone dhe Ndriçim LED',
@@ -38,7 +38,7 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
             title: 'Mure Ndarëse me Gips dhe Izolim Akustik e Termik',
             text: 'Ndërtojmë mure ndarëse me gips që zëvendësojnë plotësisht muraturën tradicionale me tullë, me peshë më të ulët dhe izolim shumë më të lartë. Konstruksioni realizohet me profile CW dhe UW (50mm, 75mm ose 100mm), shirit akustik izolues në të gjithë perimetrin, mbushje me lesh guri me dendësi të lartë dhe veshje me pllakë gipsi të dyfishtë 12.5mm nga të dyja anët. Ky sistem garanton qetësi maksimale mes dhomave të gjumit, zyrave dhe ambienteve shëndetësore.',
             image: '/images/gallery/tavan-gipsi-korridor-profil-led-1.jpeg',
-            alt: 'Mur ndarës me gips dhe izolim me lesh guri',
+            alt: 'Tavan dhe mure gipsi në korridor me kanal për profil LED',
           },
           {
             title: 'Veshje Muresh me Gips dhe Sisteme Kundër Zjarrit',
@@ -125,10 +125,10 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
   },
 
   en: {
-    metaTitle: 'Gypsum Works - +355 68 858 0058 - Torra Gips',
+    metaTitle: 'Gypsum Works Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
       'Gypsum works with Knauf and Rigips materials for homes, offices and commercial buildings. Free measurement and quote. Call: +355 68 858 0058.',
-    h1: 'Gypsum Works',
+    h1: 'Gypsum Works Albania',
     answer:
       'Torra Gips delivers gypsum works with certified Knauf and Rigips materials, with on-site measurement and a free quote within 48 hours.',
     cta: {
@@ -147,7 +147,7 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
             title: 'Suspended Gypsum Ceilings',
             text: 'We install flat, acoustic and reinforced suspended ceilings. We use 0.6mm galvanized metal profiles (UD and CD) and hangers securely fixed to the slab, eliminating the risk of sagging or cracking over time. For bathrooms, kitchens and high-humidity spaces we fit green moisture-resistant (H2) gypsum boards, while for offices and venues we install sound-absorbing acoustic panels.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-4.webp`,
-            alt: 'Moisture-resistant suspended gypsum ceiling in a bathroom',
+            alt: 'Flat suspended gypsum ceiling with recessed spotlight cutouts',
           },
           {
             title: 'Gypsum Works for Living Rooms and LED Lighting',
@@ -159,7 +159,7 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
             title: 'Gypsum Partition Walls with Acoustic and Thermal Insulation',
             text: 'We build gypsum partition walls that fully replace traditional brick masonry, with lower weight and far better insulation. The framing uses CW and UW profiles (50mm, 75mm or 100mm), acoustic sealing tape around the entire perimeter, high-density rock wool infill and double 12.5mm gypsum boards on both sides. This system delivers maximum quiet between bedrooms, offices and healthcare spaces.',
             image: '/images/gallery/tavan-gipsi-korridor-profil-led-1.jpeg',
-            alt: 'Gypsum partition wall with rock wool insulation',
+            alt: 'Gypsum ceiling and walls in a corridor with a channel for an LED profile',
           },
           {
             title: 'Gypsum Wall Lining and Fire-Resistant Systems',

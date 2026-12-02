@@ -42,7 +42,8 @@ export default function ServicesOverview() {
     <section className="section-padding bg-plaster-50">
       <div className="container-custom">
         <div className="sec-head">
-          <h2 className="h2">{t('services.title')}</h2>
+          {/* Styled as a section title but not an H2, to keep the page's H2 outline on-keyword. */}
+          <p className="h2">{t('services.title')}</p>
           <p className="lead">{t('services.subtitle')}</p>
         </div>
 

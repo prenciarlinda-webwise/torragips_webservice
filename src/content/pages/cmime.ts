@@ -100,7 +100,7 @@ export const cmime: Record<'sq' | 'en', SpecPageContent> = {
   },
 
   en: {
-    metaTitle: 'Gypsum Works Prices - +355 68 858 0058 - Torra Gips',
+    metaTitle: 'Gypsum Works Prices Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
       'Find out what affects the price of gypsum works, plastering and painting. Request an on-site measurement and a free quote within 48 hours: +355 68 858 0058.',
     h1: 'Gypsum Works Prices and Free Quote',

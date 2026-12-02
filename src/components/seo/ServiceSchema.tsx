@@ -1,12 +1,12 @@
 import { COMPANY, SITE_CONFIG } from '@/lib/constants';
 import JsonLd from './JsonLd';
+import { BUSINESS_ID } from './LocalBusinessSchema';
 
 interface ServiceSchemaProps {
   name: string;
   description: string;
   url: string;
   image?: string;
-  priceRange?: string;
   locale: string;
 }
 
@@ -15,7 +15,6 @@ export default function ServiceSchema({
   description,
   url,
   image,
-  priceRange,
   locale,
 }: ServiceSchemaProps) {
   const schema = {
@@ -26,6 +25,7 @@ export default function ServiceSchema({
     url: `${SITE_CONFIG.url}${url}`,
     provider: {
       '@type': 'HomeAndConstructionBusiness',
+      '@id': BUSINESS_ID,
       name: COMPANY.name,
       telephone: COMPANY.phone,
       email: COMPANY.email,
@@ -41,7 +41,6 @@ export default function ServiceSchema({
       },
     ],
     ...(image && { image: `${SITE_CONFIG.url}${image}` }),
-    ...(priceRange && { priceRange }),
   };
 
   return <JsonLd data={schema} />;

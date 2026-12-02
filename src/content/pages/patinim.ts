@@ -117,10 +117,10 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
   },
 
   en: {
-    metaTitle: 'Wall Plastering - +355 68 858 0058 - Torra Gips',
+    metaTitle: 'Wall Plastering Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
       'Professional plastering for walls and ceilings to Q3 and Q4 quality. Perfect surfaces ready for painting, dust-free. Free quote: +355 68 858 0058.',
-    h1: 'Wall and Ceiling Plastering',
+    h1: 'Wall Plastering Albania',
     answer:
       'Torra Gips delivers professional wall and ceiling plastering to the Q3 and Q4 standard, with dust-free vacuum sanding and a free quote within 48 hours.',
     cta: {
