@@ -7,6 +7,7 @@ import { COMPANY } from '@/lib/constants';
 import { getWhatsAppLink } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
 import { submitToFormspree } from '@/lib/formspree';
+import RecaptchaCheckbox from './RecaptchaCheckbox';
 
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -22,6 +23,8 @@ export default function ContactForm() {
 
   const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState<Status>('idle');
+  const [captcha, setCaptcha] = useState('');
+  const [captchaRound, setCaptchaRound] = useState(0); // bumped to get a fresh checkbox
 
   const serviceOptions = [
     { value: 'gypsum', label: tNav('gypsum') },
@@ -31,7 +34,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === 'submitting') return;
+    if (status === 'submitting' || !captcha) return;
 
     // Honeypot: real visitors never see or fill this field.
     if (formData.company) {
@@ -53,16 +56,20 @@ export default function ContactForm() {
         language: locale,
         _subject: `Kërkesë për ofertë: ${serviceLabel} - ${formData.name}`,
       },
-        'quote_request'
+        captcha
       );
 
       // Fired only once the lead is actually delivered.
       // GTM listens for exactly this event name (Custom Event trigger: form_submit_success).
       trackEvent('form_submit_success', { service: formData.service, form_locale: locale });
       setFormData(EMPTY);
+      setCaptcha('');
       setStatus('success');
     } catch (error) {
       console.error('Form submission failed:', error);
+      // The token is spent after one attempt, so a retry needs a new tick.
+      setCaptcha('');
+      setCaptchaRound((n) => n + 1);
       setStatus('error');
     }
   };
@@ -73,6 +80,8 @@ export default function ContactForm() {
     : `Hello! My name is ${formData.name}. My number: ${formData.phone}. I am interested in ${fallbackService}.${formData.message ? ` ${formData.message}` : ''}`;
 
   const isValid = formData.name.trim().length >= 2 && formData.phone.trim().length >= 6 && formData.service;
+  // The checkbox (and Google's script) only appears once the visitor starts filling the form.
+  const started = Boolean(formData.name || formData.phone || formData.service || formData.message);
 
   if (status === 'success') {
     return (
@@ -143,6 +152,10 @@ export default function ContactForm() {
         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
       />
 
+      {started && (
+        <RecaptchaCheckbox key={captchaRound} onChange={setCaptcha} onError={() => setStatus('error')} />
+      )}
+
       {/* If delivery fails the lead is not lost: the same details go out by WhatsApp or a call. */}
       {status === 'error' && (
         <div role="alert" className="border-l-2 border-red-600 bg-plaster-100 p-4 text-sm">
@@ -172,7 +185,7 @@ export default function ContactForm() {
         type="submit"
         variant="secondary"
         size="lg"
-        disabled={!isValid || status === 'submitting'}
+        disabled={!isValid || !captcha || status === 'submitting'}
         className="w-full !bg-go !text-white hover:!bg-go-dark"
       >
         {status === 'submitting' ? t('submitting') : isSq ? 'Dërgo Kërkesën' : 'Send Request'}

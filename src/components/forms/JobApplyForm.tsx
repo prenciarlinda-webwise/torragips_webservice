@@ -5,6 +5,7 @@ import { useLocale } from 'next-intl';
 import { Button, Input, Textarea, Select } from '@/components/ui';
 import { trackEvent } from '@/lib/analytics';
 import { submitToFormspree } from '@/lib/formspree';
+import RecaptchaCheckbox from './RecaptchaCheckbox';
 
 
 type Status = 'idle' | 'submitting' | 'success' | 'error';
@@ -63,6 +64,8 @@ export default function JobApplyForm() {
 
   const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState<Status>('idle');
+  const [captcha, setCaptcha] = useState('');
+  const [captchaRound, setCaptchaRound] = useState(0); // bumped to get a fresh checkbox
 
   const isForeign = formData.nationality === 'other';
   const isValid =
@@ -74,7 +77,7 @@ export default function JobApplyForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     // Applications from non-Albanian nationals are never sent.
-    if (!isValid || status === 'submitting') return;
+    if (!isValid || !captcha || status === 'submitting') return;
 
     // Honeypot: real visitors never see or fill this field.
     if (formData.company) {
@@ -98,15 +101,19 @@ export default function JobApplyForm() {
         language: locale,
         _subject: `Aplikim për punë: ${trade} - ${formData.name}`,
       },
-        'job_application'
+        captcha
       );
 
       // Not a customer lead: tracked under its own event, never as form_submit_success.
       trackEvent('job_application_submit', { trade: formData.trade, form_locale: locale });
       setFormData(EMPTY);
+      setCaptcha('');
       setStatus('success');
     } catch (error) {
       console.error('Form submission failed:', error);
+      // The token is spent after one attempt, so a retry needs a new tick.
+      setCaptcha('');
+      setCaptchaRound((n) => n + 1);
       setStatus('error');
     }
   };
@@ -199,13 +206,17 @@ export default function JobApplyForm() {
             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
           />
 
+          {formData.nationality === 'albanian' && (
+            <RecaptchaCheckbox key={captchaRound} onChange={setCaptcha} onError={() => setStatus('error')} />
+          )}
+
           {status === 'error' && (
             <p role="alert" className="text-sm font-medium text-red-600">
               {t.error}
             </p>
           )}
 
-          <Button type="submit" variant="secondary" size="lg" disabled={!isValid || status === 'submitting'}>
+          <Button type="submit" variant="secondary" size="lg" disabled={!isValid || !captcha || status === 'submitting'}>
             {status === 'submitting' ? t.submitting : t.submit}
           </Button>
         </>

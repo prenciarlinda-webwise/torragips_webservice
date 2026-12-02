@@ -65,7 +65,7 @@ export default function LocalBusinessSchema({ locale, city }: LocalBusinessSchem
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       opens: '08:00',
-      closes: '18:00',
+      closes: '19:00',
     },
     sameAs: [
       SOCIAL_LINKS.instagram,
