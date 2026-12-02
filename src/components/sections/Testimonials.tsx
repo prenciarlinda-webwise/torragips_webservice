@@ -1,6 +1,8 @@
 'use client';
 
+import { useRef } from 'react';
 import { useLocale } from 'next-intl';
+import { ArrowIcon } from '@/components/ui/Icons';
 
 // Service areas listed on the Google Business profile.
 const SERVICE_AREAS = [
@@ -19,8 +21,44 @@ const SERVICE_AREAS = [
   'Durrës',
 ];
 
+// Real reviews from the Google Business profile, copied word for word (in the language
+// they were written in), newest first, without the reviewers' names. Shown as visible quotes only: no
+// Review / AggregateRating markup, which Google treats as self-serving on a business's own site.
+const GOOGLE_REVIEWS = [
+  'Punë shumë e mirë, shpejt dhe pastër. Djem seriozë.',
+  'Punime cilesore e cmim i arsyeshem.',
+  'Punimet ishin goxha cilesore, cmimi transparent dhe stafi shume profesional, i shpejte dhe i komunikueshem. Jua sugjeroj te gjithve',
+  'Shërbim profesional, punime cilësore dhe korrektësi në çdo detaj. Jam shumë e kënaqur me rezultatin. E rekomandoj!',
+  'Torra Gips, perfundoi punimet e gipsit tek ambjentet e mia me nje profesionalizem te larte dhe nje perkushtim maksimal nga ana e kompanis dhe stafit te saj. E rekomandoj per te gjithe!!',
+  'Jam shume e kenaqur me punen tuaj. Me pelqeu shume punimi ne detaje dhe me cilesi te larte, e realizuar brenda kohes qe me duhej. Patjeter do ta rekomandoj Torra Gips dhe tek te tjeret.',
+  "Shumë i kënaqur me shërbimin e Torra Gips. Punë profesionale dhe cilësi e lartë. Do t'i rekomandoja patjetër!",
+  "Jam shumë i kënaqur me shërbimin e Torra Gips. Punë profesionale, cilësi e lartë dhe përfundime të përpikta. Ekipi është shumë miqësor dhe i përkushtuar. Me siguri do t'i rekomandoja për çdo projekt gipsi!",
+];
+
+function Stars({ className = 'h-5 w-5' }: { className?: string }) {
+  return (
+    <div className="flex" aria-hidden="true">
+      {[...Array(5)].map((_, i) => (
+        <svg key={i} className={`${className} text-[#F2B01E]`} fill="currentColor" viewBox="0 0 20 20">
+          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
 export default function Testimonials() {
   const locale = useLocale();
+  const isSq = locale === 'sq';
+  const trackRef = useRef<HTMLUListElement>(null);
+
+  const scrollBy = (dir: 1 | -1) => {
+    const el = trackRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' });
+  };
+
+  const arrowBtn =
+    'flex h-11 w-11 items-center justify-center border border-ink-400 text-ink-900 transition-colors hover:border-ink-900 hover:bg-ink-900 hover:text-plaster-50';
 
   return (
     <section className="section-padding bg-plaster-100">
@@ -91,7 +129,7 @@ export default function Testimonials() {
             {/* Right Side - Map Embed */}
             <div className="min-h-[400px] lg:col-span-8">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d383483.7474060648!2d19.649991999999994!3d41.33133579999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xaa960a1e5eab1fc9%3A0xe0f1ec40292dfb0b!2sPunime%20Gipsi%20-%20Torra%20Gips!5e0!3m2!1sen!2s!4v1770036082020!5m2!1sen!2s"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d383483.7474060648!2d19.649991999999994!3d41.33133579999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xaa960a1e5eab1fc9%3A0xe0f1ec40292dfb0b!2sTorra%20Gips!5e0!3m2!1sen!2s!4v1770036082020!5m2!1sen!2s"
                 width="100%"
                 height="100%"
                 style={{ border: 0, minHeight: '400px' }}
@@ -103,10 +141,41 @@ export default function Testimonials() {
             </div>
         </div>
 
+        {/* Review quotes from the Google profile. Slider: swipe on touch, arrows on desktop. */}
+        <div className="mt-8 flex items-center justify-between gap-4">
+          <p className="text-sm font-semibold text-ink-900">
+            {isSq ? 'Çfarë shkruajnë klientët në Google' : 'What customers write on Google'}
+          </p>
+          <div className="hidden gap-2 md:flex">
+            <button type="button" onClick={() => scrollBy(-1)} aria-label={isSq ? 'Vlerësimet e mëparshme' : 'Previous reviews'} className={arrowBtn}>
+              <ArrowIcon className="h-4 w-4 rotate-180" />
+            </button>
+            <button type="button" onClick={() => scrollBy(1)} aria-label={isSq ? 'Vlerësimet e tjera' : 'Next reviews'} className={arrowBtn}>
+              <ArrowIcon className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+        <ul
+          ref={trackRef}
+          className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-2 [scrollbar-width:none] md:gap-6 [&::-webkit-scrollbar]:hidden"
+        >
+          {GOOGLE_REVIEWS.map((text) => (
+            <li key={text} className="card flex w-[85%] shrink-0 snap-start flex-col p-6 sm:w-[46%] lg:w-[31.5%]">
+              <Stars className="h-4 w-4" />
+              <blockquote lang="sq" className="copy mt-4 flex-1">
+                {text}
+              </blockquote>
+              <p className="mt-5 border-t border-line pt-4 text-xs text-ink-500">
+                {isSq ? 'Vlerësim në Google' : 'Google review'}
+              </p>
+            </li>
+          ))}
+        </ul>
+
         {/* Local profile: what we do and the areas we cover (mirrors the Google Business profile) */}
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <div className="card p-6 md:p-8">
-            <h3 className="h3 mb-3">{locale === 'sq' ? 'Punime Gipsi – Torra Gips' : 'Gypsum Works – Torra Gips'}</h3>
+            <h3 className="h3 mb-3">{locale === 'sq' ? 'Torra Gips - Punime Gipsi' : 'Torra Gips - Gypsum Works'}</h3>
             <p className="copy">
               {locale === 'sq'
                 ? 'Ne jemi lider në instalim, riparim dhe punime gipsi për shtëpi dhe biznese. Me përvojë të gjatë dhe një ekip profesionistësh, ne garantojmë punime të cilësisë së lartë dhe përkushtim ndaj çdo detaji. Për çfarëdo projekti të madh ose të vogël, jemi këtu për t’ju ndihmuar të realizoni vizionin tuaj.'

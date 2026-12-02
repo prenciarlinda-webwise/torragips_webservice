@@ -1,6 +1,8 @@
 export const COMPANY = {
   name: 'Torra Gips',
   phone: '+355 68 858 0058',
+  // Internal use only (dashboard documents). Never render it on the public site or in
+  // schema / llms.txt: it attracted visa-sponsorship spam. Public contact goes through the forms.
   email: 'torragips@gmail.com',
   whatsapp: '+355688580058',
   locations: ['Tiranë', 'Durrës'],

@@ -105,7 +105,6 @@ export default async function PrivacyPolicyPage({ params }: Props) {
               For questions regarding our privacy policy, contact us at:
             </p>
             <ul>
-              <li>Email: {COMPANY.email}</li>
               <li>Phone: {COMPANY.phone}</li>
             </ul>
           </div>

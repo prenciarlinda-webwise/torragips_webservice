@@ -11,6 +11,7 @@ import {
 } from '@/components/sections';
 import SpecSections from '@/components/sections/SpecSections';
 import KleringRibbon from '@/components/sections/KleringRibbon';
+import LatestProject from '@/components/sections/LatestProject';
 import JobApply from '@/components/sections/JobApply';
 import SpecFAQ from '@/components/sections/SpecFAQ';
 import { specMetadata } from '@/components/sections/SpecPage';
@@ -58,6 +59,7 @@ export default async function HomePage({ params }: Props) {
       <KleringRibbon />
       <Testimonials />
       <SpecSections sections={c.sections} />
+      <LatestProject />
       <FeaturedProjects />
       <WhyChooseUs />
       <VideoShowcase locale={locale} limit={6} />

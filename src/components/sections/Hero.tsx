@@ -57,8 +57,8 @@ export default function Hero({ title, answer, cta, trust, image = DEFAULT_IMAGE 
             </p>
             <p className="mb-6 mt-2 text-[0.9375rem] text-ink-600">
               {locale === 'sq'
-                ? "Plotësoni të dhënat dhe do t'ju kontaktojmë menjëherë në WhatsApp."
-                : "Fill in your details and we'll get back to you right away on WhatsApp."}
+                ? "Plotësoni të dhënat dhe do t'ju kontaktojmë sa më shpejt."
+                : "Fill in your details and we'll get back to you as soon as possible."}
             </p>
             <ContactForm />
           </div>

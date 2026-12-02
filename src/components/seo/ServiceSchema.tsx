@@ -28,7 +28,6 @@ export default function ServiceSchema({
       '@id': BUSINESS_ID,
       name: COMPANY.name,
       telephone: COMPANY.phone,
-      email: COMPANY.email,
     },
     areaServed: [
       {

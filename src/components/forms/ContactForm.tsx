@@ -1,23 +1,27 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Button, Input, Textarea, Select } from '@/components/ui';
 import { COMPANY } from '@/lib/constants';
 import { getWhatsAppLink } from '@/lib/utils';
 import { trackEvent } from '@/lib/analytics';
+import { submitToFormspree } from '@/lib/formspree';
+
+
+type Status = 'idle' | 'submitting' | 'success' | 'error';
+
+const EMPTY = { name: '', phone: '', service: '', message: '', company: '' };
 
 export default function ContactForm() {
   const t = useTranslations('contact.form');
   const tNav = useTranslations('nav.servicesItems');
   const locale = useLocale();
+  const isSq = locale === 'sq';
+  const uid = useId(); // the form renders more than once per page (hero + popup)
 
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    service: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState(EMPTY);
+  const [status, setStatus] = useState<Status>('idle');
 
   const serviceOptions = [
     { value: 'gypsum', label: tNav('gypsum') },
@@ -25,28 +29,69 @@ export default function ContactForm() {
     { value: 'painting', label: tNav('painting') },
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (status === 'submitting') return;
 
-    const serviceLabel = serviceOptions.find(s => s.value === formData.service)?.label || '';
+    // Honeypot: real visitors never see or fill this field.
+    if (formData.company) {
+      setStatus('success');
+      return;
+    }
 
-    const message = locale === 'sq'
-      ? `Përshëndetje! Quhem ${formData.name}.${formData.phone ? ` Numri im: ${formData.phone}.` : ''} Jam i/e interesuar për ${serviceLabel}.${formData.message ? ` ${formData.message}` : ''}`
-      : `Hello! My name is ${formData.name}.${formData.phone ? ` My number: ${formData.phone}.` : ''} I am interested in ${serviceLabel}.${formData.message ? ` ${formData.message}` : ''}`;
+    const serviceLabel = serviceOptions.find((s) => s.value === formData.service)?.label || formData.service;
+    setStatus('submitting');
 
-    // The quote form hands off to WhatsApp, so this push is the only lead signal GA4 gets.
-    // GTM listens for exactly this event name (Custom Event trigger: form_submit_success).
-    trackEvent('form_submit_success', { service: formData.service, form_locale: locale });
+    try {
+      await submitToFormspree(
+        {
+        name: formData.name,
+        phone: formData.phone,
+        service: serviceLabel,
+        message: formData.message,
+        page: window.location.pathname,
+        language: locale,
+        _subject: `Kërkesë për ofertë: ${serviceLabel} - ${formData.name}`,
+      },
+        'quote_request'
+      );
 
-    window.open(getWhatsAppLink(COMPANY.phone, message), '_blank');
+      // Fired only once the lead is actually delivered.
+      // GTM listens for exactly this event name (Custom Event trigger: form_submit_success).
+      trackEvent('form_submit_success', { service: formData.service, form_locale: locale });
+      setFormData(EMPTY);
+      setStatus('success');
+    } catch (error) {
+      console.error('Form submission failed:', error);
+      setStatus('error');
+    }
   };
 
-  const isValid = formData.name.length >= 2 && formData.service;
+  const fallbackService = serviceOptions.find((s) => s.value === formData.service)?.label || '';
+  const whatsappFallback = isSq
+    ? `Përshëndetje! Quhem ${formData.name}. Numri im: ${formData.phone}. Jam i/e interesuar për ${fallbackService}.${formData.message ? ` ${formData.message}` : ''}`
+    : `Hello! My name is ${formData.name}. My number: ${formData.phone}. I am interested in ${fallbackService}.${formData.message ? ` ${formData.message}` : ''}`;
+
+  const isValid = formData.name.trim().length >= 2 && formData.phone.trim().length >= 6 && formData.service;
+
+  if (status === 'success') {
+    return (
+      <div role="status" className="border-l-2 border-go bg-plaster-100 p-5">
+        <p className="font-semibold text-ink-900">{t('successMessage')}</p>
+        <button type="button" onClick={() => setStatus('idle')} className="link mt-3 text-sm font-semibold">
+          {isSq ? 'Dërgo një kërkesë tjetër' : 'Send another request'}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <Input
         label={t('name')}
+        id={`${uid}-name`}
+        name="name"
+        autoComplete="name"
         placeholder={t('namePlaceholder')}
         value={formData.name}
         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -55,14 +100,20 @@ export default function ContactForm() {
 
       <Input
         label={t('phone')}
+        id={`${uid}-phone`}
+        name="phone"
         type="tel"
+        autoComplete="tel"
         placeholder={t('phonePlaceholder')}
         value={formData.phone}
         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+        required
       />
 
       <Select
         label={t('service')}
+        id={`${uid}-service`}
+        name="service"
         placeholder={t('selectService')}
         options={serviceOptions}
         value={formData.service}
@@ -72,23 +123,59 @@ export default function ContactForm() {
 
       <Textarea
         label={t('message')}
+        id={`${uid}-message`}
+        name="message"
         placeholder={t('messagePlaceholder')}
         rows={4}
         value={formData.message}
         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
       />
 
+      {/* Honeypot, hidden from people and assistive tech */}
+      <input
+        type="text"
+        name="company"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+        value={formData.company}
+        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+      />
+
+      {/* If delivery fails the lead is not lost: the same details go out by WhatsApp or a call. */}
+      {status === 'error' && (
+        <div role="alert" className="border-l-2 border-red-600 bg-plaster-100 p-4 text-sm">
+          <p className="font-semibold text-ink-900">
+            {isSq
+              ? 'Kërkesa nuk u dërgua. Dërgojeni me një klikim në WhatsApp:'
+              : 'Your request was not sent. Send it in one tap on WhatsApp:'}
+          </p>
+          <a
+            href={getWhatsAppLink(COMPANY.phone, whatsappFallback)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ink mt-3 w-full"
+          >
+            {isSq ? 'Dërgo në WhatsApp' : 'Send via WhatsApp'}
+          </a>
+          <p className="mt-3 text-ink-600">
+            {isSq ? 'Ose na telefononi: ' : 'Or call us: '}
+            <a href={`tel:${COMPANY.whatsapp}`} className="font-semibold underline">
+              {COMPANY.phone}
+            </a>
+          </p>
+        </div>
+      )}
+
       <Button
         type="submit"
         variant="secondary"
         size="lg"
-        disabled={!isValid}
+        disabled={!isValid || status === 'submitting'}
         className="w-full !bg-go !text-white hover:!bg-go-dark"
       >
-        <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
-        </svg>
-        {locale === 'sq' ? 'Dërgo në WhatsApp' : 'Send via WhatsApp'}
+        {status === 'submitting' ? t('submitting') : isSq ? 'Dërgo Kërkesën' : 'Send Request'}
       </Button>
     </form>
   );

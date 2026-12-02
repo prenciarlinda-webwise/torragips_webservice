@@ -391,11 +391,6 @@ export default function ServicePageTemplate({
                   WhatsApp
                 </Button>
               </a>
-              <a href="mailto:torragips@gmail.com">
-                <Button size="lg" variant="outline">
-                  Email
-                </Button>
-              </a>
             </div>
           </div>
         </div>

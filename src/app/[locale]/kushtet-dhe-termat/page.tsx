@@ -107,7 +107,6 @@ export default async function TermsPage({ params }: Props) {
               Për pyetje në lidhje me kushtet dhe termat, na kontaktoni:
             </p>
             <ul>
-              <li>Email: {COMPANY.email}</li>
               <li>Telefon: {COMPANY.phone}</li>
             </ul>
           </div>

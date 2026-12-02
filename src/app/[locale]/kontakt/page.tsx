@@ -57,24 +57,18 @@ export default async function ContactPage({ params }: Props) {
       {/* Contact details */}
       <section className="pb-16 md:pb-24">
         <div className="container-custom">
-          <div className="grid border-t border-ink-900 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid border-t border-ink-900 lg:grid-cols-3">
             <div className="border-b border-line py-7 lg:border-b-0 lg:pr-8">
               <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.phone')}</h3>
               <a href={`tel:${COMPANY.whatsapp}`} className="wide text-lg font-semibold tracking-tight text-ink-900 transition-colors hover:text-tint md:text-xl">
                 {COMPANY.phone}
               </a>
             </div>
-            <div className="border-b border-line py-7 sm:pl-8 lg:border-b-0 lg:border-l lg:px-8">
-              <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.email')}</h3>
-              <a href={`mailto:${COMPANY.email}`} className="wide text-lg [overflow-wrap:anywhere] font-semibold tracking-tight text-ink-900 transition-colors hover:text-tint md:text-xl">
-                {COMPANY.email}
-              </a>
-            </div>
-            <div className="border-b border-line py-7 sm:border-b-0 lg:border-l lg:px-8">
+            <div className="border-b border-line py-7 lg:border-b-0 lg:border-l lg:px-8">
               <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.address')}</h3>
               <p className="wide text-lg font-semibold tracking-tight text-ink-900 md:text-xl">{COMPANY.locations.join(', ')}</p>
             </div>
-            <div className="py-7 sm:pl-8 lg:border-l lg:px-8 lg:pr-0">
+            <div className="py-7 lg:border-l lg:px-8 lg:pr-0">
               <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.hours')}</h3>
               <p className="wide text-lg font-semibold tracking-tight text-ink-900 md:text-xl">{t('info.hoursValue')}</p>
             </div>
@@ -82,16 +76,16 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </section>
 
-      {/* Contact Form - sends via WhatsApp */}
+      {/* Contact Form - delivered by Formspree */}
       <section className="pb-16 md:pb-24 lg:pb-28">
         <div className="container-custom">
           <div className="section-head">
             <div className="lg:col-span-5">
               <h2 className="h2">
-                Dërgoni Mesazh në WhatsApp
+                Dërgoni një Mesazh
               </h2>
               <p className="lead mt-5 max-w-md">
-                Plotësoni të dhënat dhe do të hapim WhatsApp me mesazhin tuaj.
+                {"Plotësoni të dhënat dhe do t'ju kontaktojmë sa më shpejt."}
               </p>
             </div>
             <div className="lg:col-span-7">

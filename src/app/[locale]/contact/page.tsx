@@ -65,16 +65,6 @@ export default async function ContactPage({ params }: Props) {
       value: isAlbanian ? 'Dërgo Mesazh' : 'Send Message',
       href: `https://wa.me/${COMPANY.whatsapp}`,
     },
-    {
-      icon: (
-        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-      ),
-      label: t('info.email'),
-      value: COMPANY.email,
-      href: `mailto:${COMPANY.email}`,
-    },
   ];
 
   return (
@@ -91,7 +81,7 @@ export default async function ContactPage({ params }: Props) {
       {/* Quick Contact Methods */}
       <section className="pb-16 md:pb-24">
         <div className="container-custom">
-          <div className="grid border-t border-ink-900 md:grid-cols-3">
+          <div className="grid border-t border-ink-900 md:grid-cols-2">
             {contactMethods.map((method, index) => (
               <a
                 key={index}
@@ -161,16 +151,16 @@ export default async function ContactPage({ params }: Props) {
               </div>
             </div>
 
-            {/* Contact Form - sends via WhatsApp */}
+            {/* Contact Form - delivered by Formspree */}
             <div className="mt-6 lg:col-span-7 lg:mt-0">
               <div className="border border-line bg-plaster-100 p-6 md:p-10">
                 <h2 className="text-2xl font-semibold text-ink-900 md:text-3xl">
-                  {isAlbanian ? 'Dërgoni Mesazh në WhatsApp' : 'Send a Message via WhatsApp'}
+                  {isAlbanian ? 'Dërgoni një Mesazh' : 'Send Us a Message'}
                 </h2>
                 <p className="copy mb-8 mt-3">
                   {isAlbanian
-                    ? 'Plotësoni të dhënat dhe do të hapim WhatsApp me mesazhin tuaj.'
-                    : 'Fill in your details and we will open WhatsApp with your message.'}
+                    ? "Plotësoni të dhënat dhe do t'ju kontaktojmë sa më shpejt."
+                    : 'Fill in your details and we will get back to you as soon as possible.'}
                 </p>
                 <ContactForm />
               </div>

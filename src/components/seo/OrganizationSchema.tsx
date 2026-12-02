@@ -12,7 +12,6 @@ export default function OrganizationSchema() {
       '@type': 'ContactPoint',
       telephone: COMPANY.phone,
       contactType: 'customer service',
-      email: COMPANY.email,
       areaServed: 'AL',
       availableLanguage: ['Albanian', 'English'],
     },

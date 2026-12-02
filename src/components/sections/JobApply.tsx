@@ -1,31 +1,26 @@
 import { useLocale } from 'next-intl';
-import { COMPANY } from '@/lib/constants';
-import { ArrowIcon } from '@/components/ui/Icons';
+import JobApplyForm from '@/components/forms/JobApplyForm';
 
 const TEXT = {
   sq: {
     title: 'Apliko Këtu për Vend Pune',
-    body: 'Kërkojmë mjeshtra gipsi, patinimi dhe lyerjeje. Aplikimet pranohen vetëm me shkrim, përmes butonit më poshtë.',
+    body: 'Kërkojmë mjeshtra gipsi, patinimi dhe lyerjeje. Aplikimet pranohen vetëm përmes formularit më poshtë.',
     rules: ['Pa mesazhe në WhatsApp', 'Pa telefonata'],
     warningTitle: 'Punësojmë vetëm punëtorë shqiptarë',
     warning:
       'Punësojmë vetëm mjeshtra që jetojnë në Shqipëri. Nuk ofrojmë sponsorizim vize, leje pune apo ftesa pune për aplikantë jashtë Shqipërisë.',
-    button: 'Apliko Këtu',
-    subject: 'Aplikim për vend pune',
   },
   en: {
     title: 'Apply Here for a Work Position',
-    body: 'We are looking for gypsum, plastering and painting tradesmen. Applications are accepted in writing only, through the button below.',
+    body: 'We are looking for gypsum, plastering and painting tradesmen. Applications are accepted only through the form below.',
     rules: ['No WhatsApp messages', 'No phone calls'],
     warningTitle: 'We only hire Albanian workers',
     warning:
       'We only hire tradesmen who already live in Albania. We do not offer visa sponsorship, work permits or job invitations to applicants from abroad.',
-    button: 'Apply Here',
-    subject: 'Job application',
   },
 };
 
-// Job applications box: written applications only, plus the hiring-policy warning.
+// Job applications box: form-only applications (no public email), plus the hiring-policy warning.
 export default function JobApply() {
   const locale = useLocale();
   const t = locale === 'sq' ? TEXT.sq : TEXT.en;
@@ -49,10 +44,7 @@ export default function JobApply() {
               ))}
             </ul>
 
-            <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(t.subject)}`} className="btn-ink btn-lg mt-8">
-              {t.button}
-              <ArrowIcon />
-            </a>
+            <JobApplyForm />
           </div>
 
           <div className="border-t-4 border-cta bg-plaster-100 p-7 md:p-10 lg:col-span-2 lg:border-l-4 lg:border-t-0">

@@ -46,7 +46,6 @@ export default function LocalBusinessSchema({ locale, city }: LocalBusinessSchem
     description: descriptions[locale as keyof typeof descriptions] || descriptions.sq,
     url: SITE_CONFIG.url,
     telephone: COMPANY.phone,
-    email: COMPANY.email,
     image: `${SITE_CONFIG.url}/images/logo.webp`,
     address: {
       '@type': 'PostalAddress',

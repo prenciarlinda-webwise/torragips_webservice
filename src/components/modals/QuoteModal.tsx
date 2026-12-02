@@ -19,8 +19,8 @@ export default function QuoteModal() {
       <div className="p-6 md:p-8">
         <p className="copy mb-7">
           {locale === 'sq'
-            ? "Plotësoni të dhënat dhe do t'ju kontaktojmë menjëherë në WhatsApp."
-            : "Fill in your details and we'll get back to you right away on WhatsApp."}
+            ? "Plotësoni të dhënat dhe do t'ju kontaktojmë sa më shpejt."
+            : "Fill in your details and we'll get back to you as soon as possible."}
         </p>
         <ContactForm />
       </div>
