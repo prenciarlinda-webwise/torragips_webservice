@@ -76,10 +76,21 @@ export default function PrintPage() {
           margin: 0;
         }
         @media print {
-          html, body { margin: 0; padding: 0; }
+          html, body { margin: 0; padding: 0; background: white !important; }
           body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
           .no-print { display: none !important; }
-          .page { padding: 15mm 18mm; }
+          .page { padding: 12mm 14mm 0; }
+          /* @page margin is 0 (hides the browser's URL/date lines), so these
+             repeating spacer rows give continuation pages a top/bottom margin. */
+          table.items .spacer td { height: 12mm; }
+          table.items tr { break-inside: avoid; page-break-inside: avoid; }
+          .footer { break-inside: avoid; page-break-inside: avoid; }
+        }
+        table.items .spacer td {
+          height: 0;
+          padding: 0;
+          border: none;
+          background: white;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -212,7 +223,11 @@ export default function PrintPage() {
           letter-spacing: 0.8px;
           font-weight: 600;
           border: none;
+          white-space: nowrap;
+          text-align: left;
         }
+        table.items thead th.text-center { text-align: center; }
+        table.items thead th.text-right { text-align: right; }
         table.items thead th:first-child {
           border-left: 3px solid #d97706;
         }
@@ -228,22 +243,26 @@ export default function PrintPage() {
         table.items tbody td:first-child {
           border-left: 3px solid transparent;
         }
-        table.items tfoot td {
+        table.items tbody tr.total-row td {
           padding: 10px 10px;
           font-weight: 700;
           font-size: 10.5pt;
           border-top: 2px solid #1a365d;
+          border-bottom: none;
           color: #1a365d;
+          background: white;
+          white-space: nowrap;
         }
         .text-right { text-align: right; }
         .text-center { text-align: center; }
         .text-muted { color: #9ca3af; }
-        .num { font-variant-numeric: tabular-nums; }
+        /* Not ".num": globals.css defines .num as a navy flex badge, which broke these cells. */
+        .tnum { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
         /* ── Footer ── */
         .footer {
           padding: 14px 32px;
-          margin-top: 24px;
+          margin-top: 12px;
           border-top: 2px solid #1a365d;
           position: relative;
           text-align: center;
@@ -338,9 +357,12 @@ export default function PrintPage() {
         <div className="items-wrapper">
           <table className="items">
             <thead>
+              <tr className="spacer">
+                <td colSpan={showQuantity ? 7 : 5} />
+              </tr>
               <tr>
-                <th style={{ width: 36 }}>#</th>
-                <th>Objekti / Sherbimi</th>
+                <th className="text-center" style={{ width: 36 }}>#</th>
+                <th style={{ width: '24%' }}>Objekti / Sherbimi</th>
                 <th>Pershkrimi</th>
                 {showQuantity && <th className="text-center">Sasia</th>}
                 <th className="text-center">Njesia</th>
@@ -363,23 +385,26 @@ export default function PrintPage() {
                       <td className="text-center text-muted">{idx + 1}</td>
                       <td style={{ fontWeight: 500 }}>{item.service_name}</td>
                       <td>{item.description}</td>
-                      {showQuantity && <td className="text-center num">{parseFloat(item.quantity || 0).toFixed(2)}</td>}
+                      {showQuantity && <td className="text-center tnum">{parseFloat(item.quantity || 0).toFixed(2)}</td>}
                       <td className="text-center">{item.unit}</td>
-                      <td className="text-right num">{fmt(parseFloat(item.price || 0))}</td>
-                      {showQuantity && <td className="text-right num" style={{ fontWeight: 600 }}>{fmt(rowTotal)}</td>}
+                      <td className="text-right tnum">{fmt(parseFloat(item.price || 0))}</td>
+                      {showQuantity && <td className="text-right tnum" style={{ fontWeight: 600 }}>{fmt(rowTotal)}</td>}
                     </tr>
                   );
                 })
               )}
-            </tbody>
-            {items.length > 0 && showQuantity && (
-              <tfoot>
-                <tr>
-                  <td colSpan={6} className="text-right">TOTAL:</td>
-                  <td className="text-right">{fmt(grandTotal)} ALL</td>
+              {items.length > 0 && showQuantity && (
+                <tr className="total-row">
+                  <td colSpan={5} className="text-right">TOTAL:</td>
+                  <td colSpan={2} className="text-right tnum">{fmt(grandTotal)} ALL</td>
                 </tr>
-              </tfoot>
-            )}
+              )}
+            </tbody>
+            <tfoot>
+              <tr className="spacer">
+                <td colSpan={showQuantity ? 7 : 5} />
+              </tr>
+            </tfoot>
           </table>
         </div>
 
