@@ -108,7 +108,7 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për lyerjen e shtëpisë?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni sipërfaqen dhe fotot e objektit në WhatsApp. Për më shumë detaje mbi llogaritjen e ofertës, vizitoni faqen [punime gipsi çmimi](/sq/cmime/).',
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni sipërfaqen dhe fotot e objektit në WhatsApp. Për më shumë detaje mbi llogaritjen e ofertës, vizitoni faqen e [çmimeve](/sq/cmime/).',
         },
       ],
     },
@@ -221,7 +221,7 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How can I get a quote for house painting?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send the area and photos of the property on WhatsApp. For more detail on how the quote is calculated, visit our [gypsum works prices](/en/pricing/) page.',
+            'Call [+355 68 858 0058](tel:+355688580058) or send the area and photos of the property on WhatsApp. For more detail on how the quote is calculated, visit our [pricing](/en/pricing/) page.',
         },
       ],
     },

@@ -100,7 +100,7 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si llogaritet preventivi për punime gipsi në Tiranë?',
           answer:
-            'Preventivi bazohet në matjen reale në m², tipin e pllakës (standarde, jeshile kundër lagështirës ose e kuqe kundër zjarrit) dhe detajet e dizajnit LED. Shikoni detajet te faqja [punime gipsi çmimi](/sq/cmime/).',
+            'Preventivi bazohet në matjen reale në m², tipin e pllakës (standarde, jeshile kundër lagështirës ose e kuqe kundër zjarrit) dhe detajet e dizajnit LED. Shikoni detajet te faqja e [çmimeve](/sq/cmime/).',
         },
       ],
     },
@@ -203,7 +203,7 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How is the quote for gypsum works in Tirana calculated?',
           answer:
-            'The quote is based on the real measurement in m², the board type (standard, green moisture-resistant or red fire-resistant) and the LED design details. See the details on our [gypsum works prices](/en/pricing/) page.',
+            'The quote is based on the real measurement in m², the board type (standard, green moisture-resistant or red fire-resistant) and the LED design details. See the details on our [pricing](/en/pricing/) page.',
         },
       ],
     },

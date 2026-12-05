@@ -100,7 +100,7 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për punime gipsi në Durrës?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë çfarë përfshihet në llogaritjen e kostos, vizitoni faqen [punime gipsi çmimi](/sq/cmime/).',
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë çfarë përfshihet në llogaritjen e kostos, vizitoni faqen e [çmimeve](/sq/cmime/).',
         },
       ],
     },
@@ -203,7 +203,7 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How can I get a quote for gypsum works in Durrës?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. To see what goes into the cost calculation, visit our [gypsum works prices](/en/pricing/) page.',
+            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. To see what goes into the cost calculation, visit our [pricing](/en/pricing/) page.',
         },
       ],
     },

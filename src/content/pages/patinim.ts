@@ -110,7 +110,7 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për patinimin e mureve?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë faktorët që ndikojnë në ofertë, vizitoni faqen [punime gipsi çmimi](/sq/cmime/).',
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë faktorët që ndikojnë në ofertë, vizitoni faqen e [çmimeve](/sq/cmime/).',
         },
       ],
     },
@@ -223,7 +223,7 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How can I get a quote for wall plastering?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. To see the factors that affect the quote, visit our [gypsum works prices](/en/pricing/) page.',
+            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. To see the factors that affect the quote, visit our [pricing](/en/pricing/) page.',
         },
       ],
     },
