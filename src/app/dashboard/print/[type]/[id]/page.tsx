@@ -317,7 +317,6 @@ export default function PrintPage() {
             <div className="city">Durres, Shqiperi</div>
             <div>(+355) 68 858 0058</div>
             <div>torragips@gmail.com</div>
-            <div>www.torragips.com</div>
             <div className="nipt">NIPT: M51624508V</div>
           </div>
         </div>
@@ -395,7 +394,7 @@ export default function PrintPage() {
               )}
               {items.length > 0 && showQuantity && (
                 <tr className="total-row">
-                  <td colSpan={5} className="text-right">TOTAL:</td>
+                  <td colSpan={5} className="text-right">Totali (Pa TVSH):</td>
                   <td colSpan={2} className="text-right tnum">{fmt(grandTotal)} ALL</td>
                 </tr>
               )}
@@ -410,7 +409,7 @@ export default function PrintPage() {
 
         {/* Footer */}
         <div className="footer">
-          Durres, Shqiperi | (+355) 68 858 0058 | torragips@gmail.com | www.torragips.com | NIPT: M51624508V
+          Durres, Shqiperi | (+355) 68 858 0058 | torragips@gmail.com | NIPT: M51624508V
         </div>
       </div>
     </>

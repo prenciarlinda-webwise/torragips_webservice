@@ -1,5 +1,6 @@
 from pathlib import Path
 from decouple import config, Csv
+from django.templatetags.static import static
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -211,7 +212,7 @@ UNFOLD = {
     "SITE_HEADER": "Torra Gips Management",
     "SITE_SYMBOL": "construction",
     "STYLES": [
-        lambda request: "css/admin_custom.css",
+        lambda request: static("css/admin_custom.css"),
     ],
     "SIDEBAR": {
         "show_search": True,
