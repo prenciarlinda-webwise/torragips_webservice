@@ -18,8 +18,8 @@ export default function LoginPage() {
     try {
       await login(username, password);
       router.push('/dashboard/');
-    } catch {
-      setError('Emri ose fjalekalimi jane gabim.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Emri ose fjalekalimi jane gabim.');
     } finally {
       setLoading(false);
     }
@@ -41,6 +41,10 @@ export default function LoginPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">Perdoruesi</label>
               <input
                 type="text"
+                autoCapitalize="none"
+                autoCorrect="off"
+                autoComplete="username"
+                spellCheck={false}
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#1a365d] focus:ring-1 focus:ring-[#1a365d]"
@@ -51,6 +55,7 @@ export default function LoginPage() {
               <label className="block text-sm font-medium text-gray-700 mb-1">Fjalekalimi</label>
               <input
                 type="password"
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 className="w-full px-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#1a365d] focus:ring-1 focus:ring-[#1a365d]"

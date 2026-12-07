@@ -70,12 +70,18 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
 // Auth
 export async function login(username: string, password: string) {
-  const res = await fetch(`${API_BASE}/api/auth/login/`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username, password }),
-  });
-  if (!res.ok) throw new Error('Kredencialet jane gabim');
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/api/auth/login/`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: username.trim(), password }),
+    });
+  } catch {
+    throw new Error('Serveri nuk u arrit. Kontrolloni lidhjen dhe provoni perseri.');
+  }
+  if (res.status === 429) throw new Error('Shume tentativa. Prisni nje minute dhe provoni perseri.');
+  if (!res.ok) throw new Error('Emri ose fjalekalimi jane gabim.');
   const data = await res.json();
   setToken(data.token);
   return data;
