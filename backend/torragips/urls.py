@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from rest_framework.authtoken.views import obtain_auth_token
+from rest_framework.authtoken.views import ObtainAuthToken
 from rest_framework.throttling import AnonRateThrottle
 
 
@@ -10,8 +10,14 @@ class LoginRateThrottle(AnonRateThrottle):
     rate = '5/minute'
 
 
-throttled_login = obtain_auth_token
-throttled_login.throttle_classes = [LoginRateThrottle]
+class LoginView(ObtainAuthToken):
+    # No session auth here: a Django admin session cookie on the same domain made
+    # SessionAuthentication demand a CSRF token, so the dashboard login got 403.
+    authentication_classes = []
+    throttle_classes = [LoginRateThrottle]
+
+
+throttled_login = LoginView.as_view()
 
 urlpatterns = [
     path('admin/dashboard/', include('dashboard.urls')),
