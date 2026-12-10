@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
@@ -24,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'Galeri Projektesh Punime Gipsi dhe Lyerje - +355 68 858 0058 - Torra Gips',
     description: 'Shikoni projektet tona të përfunduara të punimeve të gipsit, patinimit dhe lyerjes në Tiranë dhe Durrës. Aeroporti i Vlorës, Green Coast, Rolling Hills.',
     alternates: {
-      canonical: `/${locale}/galeri/`,
+      canonical: `${pathPrefix(locale)}/galeri/`,
       languages: {
-        sq: '/sq/galeri/',
+        sq: '/galeri/',
         en: '/en/gallery/',
-        'x-default': '/sq/galeri/',
+        'x-default': '/galeri/',
       },
     },
   };
@@ -67,8 +68,8 @@ export default async function GalleryPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/galeri/` },
+          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/galeri/` },
         ]}
       />
 
@@ -76,8 +77,8 @@ export default async function GalleryPage({ params }: Props) {
         data={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          '@id': `${SITE_CONFIG.url}/${locale}/galeri/#page`,
-          url: `${SITE_CONFIG.url}/${locale}/galeri/`,
+          '@id': `${SITE_CONFIG.url}${pathPrefix(locale)}/galeri/#page`,
+          url: `${SITE_CONFIG.url}${pathPrefix(locale)}/galeri/`,
           name: t('title'),
           inLanguage: locale,
           about: { '@id': `${SITE_CONFIG.url}/#business` },

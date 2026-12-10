@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
@@ -24,11 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'Project Gallery Gypsum Works and Painting Albania - +355 68 858 0058 - Torra Gips',
     description: 'View our completed gypsum works, plastering and painting projects in Tirana and Durrës. Vlora Airport, Green Coast, Rolling Hills.',
     alternates: {
-      canonical: `/${locale}/gallery/`,
+      canonical: `${pathPrefix(locale)}/gallery/`,
       languages: {
-        sq: '/sq/galeri/',
+        sq: '/galeri/',
         en: '/en/gallery/',
-        'x-default': '/sq/galeri/',
+        'x-default': '/galeri/',
       },
     },
   };
@@ -66,8 +67,8 @@ export default async function GalleryPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/gallery/` },
+          { name: 'Home', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/gallery/` },
         ]}
       />
 
@@ -75,8 +76,8 @@ export default async function GalleryPage({ params }: Props) {
         data={{
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
-          '@id': `${SITE_CONFIG.url}/${locale}/gallery/#page`,
-          url: `${SITE_CONFIG.url}/${locale}/gallery/`,
+          '@id': `${SITE_CONFIG.url}${pathPrefix(locale)}/gallery/#page`,
+          url: `${SITE_CONFIG.url}${pathPrefix(locale)}/gallery/`,
           name: t('title'),
           inLanguage: locale,
           about: { '@id': `${SITE_CONFIG.url}/#business` },

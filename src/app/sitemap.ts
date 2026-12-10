@@ -1,152 +1,147 @@
+import fs from 'fs';
+import path from 'path';
+import { execFileSync } from 'child_process';
 import { MetadataRoute } from 'next';
 import { SITE_CONFIG } from '@/lib/constants';
-import { getAllPosts } from '@/lib/blog';
+import { getAllPosts, BLOG_ALTERNATES } from '@/lib/blog';
 
 export const dynamic = 'force-static';
 
-// Stable date for pages (updated manually when content changes)
-const LAST_UPDATED = '2026-12-02';
-
+// Only <lastmod> matters here: Google ignores <priority> and <changefreq>, so neither is emitted.
+// Retired URLs (see RETIRED in middleware.ts) and the legal pages are deliberately left out.
 interface PageEntry {
   sq: string;
   en: string;
-  priority: number;
-  changeFrequency: 'daily' | 'weekly' | 'monthly' | 'yearly';
 }
 
-// All pages grouped by priority tier
 const pages: PageEntry[] = [
-  // Homepage — highest priority
-  { sq: '', en: '', priority: 1.0, changeFrequency: 'weekly' },
+  // Homepages own "punime gipsi" / "gypsum works"
+  { sq: '', en: '' },
 
-  // Main service pages
-  // Gypsum hubs (/sq/punime-gipsi/, /en/gypsum-works/) 301 to the homepages, which own the keyword.
-  { sq: '/patinim', en: '/wall-plastering', priority: 0.9, changeFrequency: 'weekly' },
-  { sq: '/lyerje', en: '/painting', priority: 0.9, changeFrequency: 'weekly' },
+  // Service pages
+  { sq: '/patinim', en: '/wall-plastering' },
+  { sq: '/lyerje', en: '/painting' },
 
   // Location pages
-  { sq: '/punime-gipsi-tirane', en: '/gypsum-works-tirana', priority: 0.8, changeFrequency: 'monthly' },
-  { sq: '/punime-gipsi-durres', en: '/gypsum-works-durres', priority: 0.8, changeFrequency: 'monthly' },
+  { sq: '/punime-gipsi-tirane', en: '/gypsum-works-tirana' },
+  { sq: '/punime-gipsi-durres', en: '/gypsum-works-durres' },
 
   // Support pages
-  { sq: '/sherbime', en: '/services', priority: 0.7, changeFrequency: 'monthly' },
-  { sq: '/galeri', en: '/gallery', priority: 0.7, changeFrequency: 'monthly' },
-  { sq: '/cmime', en: '/pricing', priority: 0.7, changeFrequency: 'monthly' },
-  { sq: '/rreth-nesh', en: '/about', priority: 0.7, changeFrequency: 'monthly' },
-  { sq: '/kontakt', en: '/contact', priority: 0.7, changeFrequency: 'monthly' },
-  { sq: '/blog', en: '/blog', priority: 0.6, changeFrequency: 'weekly' },
-
-  // Legal pages
-  { sq: '/politika-privatesia', en: '/privacy-policy', priority: 0.3, changeFrequency: 'yearly' },
-  { sq: '/kushtet-dhe-termat', en: '/terms-conditions', priority: 0.3, changeFrequency: 'yearly' },
+  { sq: '/cmime', en: '/pricing' },
+  { sq: '/galeri', en: '/gallery' },
+  { sq: '/rreth-nesh', en: '/about' },
+  { sq: '/kontakt', en: '/contact' },
+  { sq: '/blog', en: '/blog' },
 ];
 
-// Blog post hreflang mapping (sq slug -> en slug)
-const blogAlternates: Record<string, string> = {
-  'si-te-zgjidhni-tavane-gipsi': 'how-to-choose-gypsum-ceiling',
-  'perfitimet-patinimit-profesional': 'benefits-professional-plastering',
-  'si-te-pergatisni-muret-per-lyerje': 'how-to-prepare-walls-for-painting',
-  'llojet-e-tavaneve-gipsi-modern': 'types-of-modern-gypsum-ceilings',
-  'udhezues-rinovimi-apartamenti': 'apartment-renovation-guide',
-  'zgjedhja-e-ngjyrave-per-shtepine': 'choosing-paint-colors-for-your-home',
-  'punime-gipsi-per-sallone': 'gypsum-works-for-living-rooms',
-  'punime-gipsi-per-televizor': 'gypsum-tv-wall-designs',
-  'punime-gipsi-per-dhoma-gjumi': 'gypsum-works-for-bedrooms',
-  'koordinimi-gipsit-me-instalimet-elektrike': 'coordinating-gypsum-with-electrical-installations',
-  'ndertesa-te-reja-tirane-trende-arkitekturore': 'new-buildings-tirana-architectural-trends',
-  'si-te-planifikoni-buxhetin-rinovim': 'renovation-budget-planning-guide',
-  'pse-gipsi-material-kyc-ndertime-moderne': 'why-gypsum-key-material-modern-construction',
-  'rinovimi-apartamentit-cfare-duhet-te-dini': 'apartment-renovation-what-to-know',
-  'si-te-zgjidhni-kontraktorin-e-duhur': 'how-to-choose-the-right-contractor',
-  'fazat-e-ndertimit-te-brendshem-gips-patinim-lyerje': 'interior-construction-phases-gypsum-plastering-painting',
-  'ngjyra-fasade-shtepie': 'exterior-facade-paint-colors',
-  'ngjyra-dhe-psikologjia-per-dhoma': 'color-psychology-for-every-room',
-  'knauf-apo-rigips-krahasim': 'knauf-vs-rigips-comparison',
-  'dulux-jotun-caparol-krahasim-bojrash': 'dulux-vs-jotun-vs-caparol-paint-comparison',
-  'trendet-e-dizajnit-te-brendshem-2026': 'interior-design-trends-2026',
-  'stili-minimalist-apo-klasik-per-shtepine': 'minimalist-vs-classic-style-for-your-home',
-  'sa-zgjat-rinovimi-i-nje-apartamenti': 'how-long-does-apartment-renovation-take',
-  'rinovim-apo-ndertim-i-ri-cila-eshte-zgjidhja-e-duhur': 'renovate-or-build-new-which-is-right-for-you',
-  'riparim-plasaritjesh-mure-tavane': 'wall-and-ceiling-crack-repair-guide',
-  'lyerje-komerciale-cfare-duhet-te-dini': 'commercial-painting-what-to-know',
-  'lyerje-fasadash-udhezues': 'facade-painting-guide',
-  'punime-gipsi-komerciale-per-biznese': 'commercial-gypsum-works-for-businesses',
-};
+// ── lastmod ──
+// Each URL reports the date its own source files last changed in git, read once per build.
+// The site is built on the server straight after `git pull`, so the history is there; if git
+// is missing, the file's mtime is used instead.
+function readGitDates(): Map<string, string> {
+  const dates = new Map<string, string>();
+  try {
+    const log = execFileSync(
+      'git',
+      ['-c', 'core.quotepath=off', 'log', '--format=@%cI', '--name-only', '--', 'src/app', 'src/content'],
+      { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }
+    );
+    let current = '';
+    for (const raw of log.split('\n')) {
+      const line = raw.trim();
+      if (!line) continue;
+      if (line.startsWith('@')) current = line.slice(1);
+      // Newest commit first: keep the first date seen for each file.
+      else if (!dates.has(line)) dates.set(line, current);
+    }
+  } catch {
+    // No git here: lastModifiedOf falls back to mtimes.
+  }
+  return dates;
+}
+
+function lastModifiedOf(gitDates: Map<string, string>, files: string[]): string | undefined {
+  const stamps = files
+    .filter((file) => fs.existsSync(path.join(process.cwd(), file)))
+    .map((file) => gitDates.get(file) ?? fs.statSync(path.join(process.cwd(), file)).mtime.toISOString())
+    .map((iso) => new Date(iso).getTime());
+  return stamps.length ? new Date(Math.max(...stamps)).toISOString() : undefined;
+}
+
+// Source files behind a static page: both locale routes plus its content module, if any.
+function pageSources(page: PageEntry): string[] {
+  return [
+    `src/app/[locale]${page.sq}/page.tsx`,
+    `src/app/[locale]${page.en}/page.tsx`,
+    `src/content/pages/${page.sq ? page.sq.slice(1) : 'home'}.ts`,
+  ];
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_CONFIG.url;
+  const gitDates = readGitDates();
   const entries: MetadataRoute.Sitemap = [];
+
+  const sqPosts = getAllPosts('sq');
+  const enPosts = getAllPosts('en');
+  const postModified = (locale: string, slug: string, published: string) =>
+    lastModifiedOf(gitDates, [`src/content/blog/${locale}/${slug}.mdx`]) ?? published;
 
   // Static pages (both locales with hreflang alternates)
   for (const page of pages) {
-    // Albanian version
-    entries.push({
-      url: `${baseUrl}/sq${page.sq}/`,
-      lastModified: LAST_UPDATED,
-      changeFrequency: page.changeFrequency,
-      priority: page.priority,
-      alternates: {
-        languages: {
-          sq: `${baseUrl}/sq${page.sq}/`,
-          en: `${baseUrl}/en${page.en}/`,
-          'x-default': `${baseUrl}/sq${page.sq}/`,
-        },
-      },
-    });
+    let lastModified = lastModifiedOf(gitDates, pageSources(page));
 
-    // English version
-    entries.push({
-      url: `${baseUrl}/en${page.en}/`,
-      lastModified: LAST_UPDATED,
-      changeFrequency: page.changeFrequency,
-      priority: page.priority,
-      alternates: {
-        languages: {
-          sq: `${baseUrl}/sq${page.sq}/`,
-          en: `${baseUrl}/en${page.en}/`,
-          'x-default': `${baseUrl}/sq${page.sq}/`,
-        },
-      },
-    });
+    // The blog index changes whenever a post is published or edited.
+    if (page.sq === '/blog') {
+      const newest = [...sqPosts.map((p) => postModified('sq', p.slug, p.date)), ...enPosts.map((p) => postModified('en', p.slug, p.date)), lastModified]
+        .filter((d): d is string => Boolean(d))
+        .map((d) => new Date(d).getTime());
+      if (newest.length) lastModified = new Date(Math.max(...newest)).toISOString();
+    }
+
+    const languages = {
+      sq: `${baseUrl}${page.sq}/`,
+      en: `${baseUrl}/en${page.en}/`,
+      'x-default': `${baseUrl}${page.sq}/`,
+    };
+
+    entries.push({ url: languages.sq, lastModified, alternates: { languages } });
+    entries.push({ url: languages.en, lastModified, alternates: { languages } });
   }
 
   // Blog posts
   const enSlugsToSq = Object.fromEntries(
-    Object.entries(blogAlternates).map(([sq, en]) => [en, sq])
+    Object.entries(BLOG_ALTERNATES).map(([sq, en]) => [en, sq])
   );
 
-  for (const post of getAllPosts('sq')) {
-    const enSlug = blogAlternates[post.slug];
+  for (const post of sqPosts) {
+    const enSlug = BLOG_ALTERNATES[post.slug];
     entries.push({
-      url: `${baseUrl}/sq/blog/${post.slug}/`,
-      lastModified: post.date,
-      changeFrequency: 'monthly',
-      priority: 0.6,
+      url: `${baseUrl}/blog/${post.slug}/`,
+      lastModified: postModified('sq', post.slug, post.date),
       ...(enSlug && {
         alternates: {
           languages: {
-            sq: `${baseUrl}/sq/blog/${post.slug}/`,
+            sq: `${baseUrl}/blog/${post.slug}/`,
             en: `${baseUrl}/en/blog/${enSlug}/`,
-            'x-default': `${baseUrl}/sq/blog/${post.slug}/`,
+            'x-default': `${baseUrl}/blog/${post.slug}/`,
           },
         },
       }),
     });
   }
 
-  for (const post of getAllPosts('en')) {
+  for (const post of enPosts) {
     const sqSlug = enSlugsToSq[post.slug];
     entries.push({
       url: `${baseUrl}/en/blog/${post.slug}/`,
-      lastModified: post.date,
-      changeFrequency: 'monthly',
-      priority: 0.6,
+      lastModified: postModified('en', post.slug, post.date),
       ...(sqSlug && {
         alternates: {
           languages: {
-            sq: `${baseUrl}/sq/blog/${sqSlug}/`,
+            sq: `${baseUrl}/blog/${sqSlug}/`,
             en: `${baseUrl}/en/blog/${post.slug}/`,
-            'x-default': `${baseUrl}/sq/blog/${sqSlug}/`,
+            'x-default': `${baseUrl}/blog/${sqSlug}/`,
           },
         },
       }),

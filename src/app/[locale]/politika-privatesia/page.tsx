@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
@@ -23,11 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: t('title'),
     description: 'Politika e privatësisë për faqen e internetit të Torra Gips. Mësoni si mbledhim, përdorim dhe mbrojmë të dhënat tuaja personale.',
     alternates: {
-      canonical: `/${locale}/politika-privatesia/`,
+      canonical: `${pathPrefix(locale)}/politika-privatesia/`,
       languages: {
-        sq: '/sq/politika-privatesia/',
+        sq: '/politika-privatesia/',
         en: '/en/privacy-policy/',
-        'x-default': '/sq/politika-privatesia/',
+        'x-default': '/politika-privatesia/',
       },
     },
   };
@@ -45,8 +46,8 @@ export default async function PrivacyPolicyPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Kryefaqja', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/politika-privatesia/` },
+          { name: 'Kryefaqja', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/politika-privatesia/` },
         ]}
       />
 

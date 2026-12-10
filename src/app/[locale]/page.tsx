@@ -26,7 +26,7 @@ type Props = {
 // Home targets exactly one keyword: "punime gipsi" (EN: "gypsum works").
 // No city names or secondary services in Title/H1: cities are owned by
 // /punime-gipsi-tirane/ and /punime-gipsi-durres/.
-const PATHS = { sq: '/sq/', en: '/en/' };
+const PATHS = { sq: '/', en: '/en/' };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;

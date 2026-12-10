@@ -69,7 +69,7 @@ export const cmime: Record<'sq' | 'en', SpecPageContent> = {
       {
         title: 'Shërbimet Tona Kryesore',
         paragraphs: [
-          'Për të parë specifikimet teknike, materialet dhe afatet për secilin shërbim, vizitoni faqet tona të dedikuara për [punime gipsi](/sq/), [patinim muresh](/sq/patinim/) dhe [lyerje shtëpie](/sq/lyerje/).',
+          'Për të parë specifikimet teknike, materialet dhe afatet për secilin shërbim, vizitoni faqet tona të dedikuara për [punime gipsi](/), [patinim muresh](/patinim/) dhe [lyerje shtëpie](/lyerje/).',
         ],
       },
     ],

@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import HiringNotice from '@/components/features/HiringNotice';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -21,14 +22,14 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: 'Kontaktoni Torra Gips - Punime Gipsi Tiranë - +355 68 858 0058',
+    title: 'Kontaktoni Torra Gips - Matje Falas - +355 68 858 0058',
     description: 'Kontaktoni Torra Gips për punime gipsi, patinim dhe lyerje në Tiranë dhe Durrës. Telefononi +355 68 858 0058 ose dërgoni mesazh për konsultë falas.',
     alternates: {
-      canonical: `/${locale}/kontakt/`,
+      canonical: `${pathPrefix(locale)}/kontakt/`,
       languages: {
-        sq: '/sq/kontakt/',
+        sq: '/kontakt/',
         en: '/en/contact/',
-        'x-default': '/sq/kontakt/',
+        'x-default': '/kontakt/',
       },
     },
   };
@@ -47,8 +48,8 @@ export default async function ContactPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/kontakt/` },
+          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/kontakt/` },
         ]}
       />
 

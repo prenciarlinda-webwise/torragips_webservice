@@ -15,7 +15,7 @@ export function generateStaticParams() {
   return [{ locale: 'sq' }];
 }
 
-const PATHS = { sq: '/sq/punime-gipsi-durres/', en: '/en/gypsum-works-durres/' };
+const PATHS = { sq: '/punime-gipsi-durres/', en: '/en/gypsum-works-durres/' };
 const HERO = '/images/gallery/green-coast-projekt.webp';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

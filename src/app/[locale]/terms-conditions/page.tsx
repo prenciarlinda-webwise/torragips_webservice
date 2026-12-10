@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
@@ -23,11 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: t('title'),
     description: 'Terms and conditions for Torra Gips services. Read about our service terms, warranty, pricing and cancellation policy.',
     alternates: {
-      canonical: `/${locale}/terms-conditions/`,
+      canonical: `${pathPrefix(locale)}/terms-conditions/`,
       languages: {
-        sq: '/sq/kushtet-dhe-termat/',
+        sq: '/kushtet-dhe-termat/',
         en: '/en/terms-conditions/',
-        'x-default': '/sq/kushtet-dhe-termat/',
+        'x-default': '/kushtet-dhe-termat/',
       },
     },
   };
@@ -45,8 +46,8 @@ export default async function TermsPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Home', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/terms-conditions/` },
+          { name: 'Home', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/terms-conditions/` },
         ]}
       />
 

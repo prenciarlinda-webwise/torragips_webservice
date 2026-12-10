@@ -24,10 +24,14 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
+  type NavLink = { href: string; label: string; children?: NavLink[] };
+  type NavItem = Omit<NavLink, 'href'> & { href?: string };
+
+  const navItems: NavItem[] = [
     { href: '/', label: t('home') },
     {
-      href: locale === 'sq' ? '/sherbime' : '/services',
+      // No href: the services parent only opens the dropdown. The old /sherbime hub
+      // competed with the homepage and now 301s there.
       label: t('services'),
       children: [
         {
@@ -76,29 +80,39 @@ export default function Header() {
           {/* Desktop navigation */}
           <div className="hidden items-stretch gap-8 self-stretch lg:flex">
             {navItems.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <div key={item.href} className="group relative flex items-center">
-                  <Link
-                    href={item.href}
+              const active = item.href !== undefined && pathname === item.href;
+              const itemClass = cn(
+                'relative flex h-full items-center gap-1.5 text-[0.9375rem] font-medium transition-colors',
+                active ? 'text-ink-900' : 'text-ink-600 hover:text-ink-900'
+              );
+              const itemBody = (
+                <>
+                  {item.label}
+                  {item.children && (
+                    <svg className="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+                      <path d="M2 4.5l4 4 4-4" />
+                    </svg>
+                  )}
+                  <span
                     className={cn(
-                      'relative flex h-full items-center gap-1.5 text-[0.9375rem] font-medium transition-colors',
-                      active ? 'text-ink-900' : 'text-ink-600 hover:text-ink-900'
+                      'absolute inset-x-0 bottom-0 h-0.5 origin-left bg-tint transition-transform duration-200',
+                      active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     )}
-                  >
-                    {item.label}
-                    {item.children && (
-                      <svg className="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-                        <path d="M2 4.5l4 4 4-4" />
-                      </svg>
-                    )}
-                    <span
-                      className={cn(
-                        'absolute inset-x-0 bottom-0 h-0.5 origin-left bg-tint transition-transform duration-200',
-                        active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                      )}
-                    />
-                  </Link>
+                  />
+                </>
+              );
+              return (
+                <div key={item.label} className="group relative flex items-center">
+                  {item.href !== undefined ? (
+                    <Link href={item.href} className={itemClass}>
+                      {itemBody}
+                    </Link>
+                  ) : (
+                    // Focusing the button opens the dropdown through group-focus-within.
+                    <button type="button" aria-haspopup="true" className={itemClass}>
+                      {itemBody}
+                    </button>
+                  )}
                   {item.children && (
                     <div className="invisible absolute left-0 top-full -ml-6 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                       <div className="min-w-[17rem] border border-t-0 border-line bg-plaster-50">

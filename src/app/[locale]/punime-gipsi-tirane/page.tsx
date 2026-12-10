@@ -15,7 +15,7 @@ export function generateStaticParams() {
   return [{ locale: 'sq' }];
 }
 
-const PATHS = { sq: '/sq/punime-gipsi-tirane/', en: '/en/gypsum-works-tirana/' };
+const PATHS = { sq: '/punime-gipsi-tirane/', en: '/en/gypsum-works-tirana/' };
 const HERO = '/images/gallery/lion-park-projekt-gipsi.avif';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

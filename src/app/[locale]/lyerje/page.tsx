@@ -15,7 +15,7 @@ export function generateStaticParams() {
   return [{ locale: 'sq' }];
 }
 
-const PATHS = { sq: '/sq/lyerje/', en: '/en/painting/' };
+const PATHS = { sq: '/lyerje/', en: '/en/painting/' };
 const HERO = '/images/services/painting/commercial-exterior-2.webp';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

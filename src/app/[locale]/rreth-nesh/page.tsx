@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -23,11 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'Rreth Torra Gips - Kompani Gipsi në Shqipëri - +355 68 858 0058',
     description: 'Torra Gips është kompani lider për punime gipsi, patinim dhe lyerje në Tiranë dhe Durrës. 100+ projekte të përfunduara përfshirë Aeroportin e Vlorës.',
     alternates: {
-      canonical: `/${locale}/rreth-nesh/`,
+      canonical: `${pathPrefix(locale)}/rreth-nesh/`,
       languages: {
-        sq: '/sq/rreth-nesh/',
+        sq: '/rreth-nesh/',
         en: '/en/about/',
-        'x-default': '/sq/rreth-nesh/',
+        'x-default': '/rreth-nesh/',
       },
     },
   };
@@ -54,8 +55,8 @@ export default async function AboutPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/rreth-nesh/` },
+          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/rreth-nesh/` },
         ]}
       />
 

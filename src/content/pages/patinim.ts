@@ -30,7 +30,7 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
           },
           {
             title: 'Patinimi i Mureve të Suvasë dhe Gipsit',
-            text: 'Muret e reja të suvatuara kërkojnë përgatitje të ndryshme nga pllakat e gipsit. Për muret me suva aplikojmë fillimisht astar fiksues (primer) që rregullon thithjen e ujit, më pas vendosim shtresën e parë niveluese (gips-patinë) dhe dy shtresa finale stukoje të imët. Për muret dhe tavanet e reja nga [punimet e gipsit](/sq/), trajtojmë fillimisht fugat me shirit letre mikroperforuar dhe stukim elastik, pastaj kalojmë në patinimin e plotë të sipërfaqes për të eliminuar çdo ndryshim teksture mes pllakës dhe bashkimit.',
+            text: 'Muret e reja të suvatuara kërkojnë përgatitje të ndryshme nga pllakat e gipsit. Për muret me suva aplikojmë fillimisht astar fiksues (primer) që rregullon thithjen e ujit, më pas vendosim shtresën e parë niveluese (gips-patinë) dhe dy shtresa finale stukoje të imët. Për muret dhe tavanet e reja nga [punimet e gipsit](/), trajtojmë fillimisht fugat me shirit letre mikroperforuar dhe stukim elastik, pastaj kalojmë në patinimin e plotë të sipërfaqes për të eliminuar çdo ndryshim teksture mes pllakës dhe bashkimit.',
             image: `${IMG}/patinimi-i-mureve-2.webp`,
             alt: 'Patinim i mureve të suvasë dhe gipsit',
           },
@@ -77,7 +77,7 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
           },
           {
             title: 'Zmerilimi dhe Dorëzimi',
-            text: 'Lëmojmë sipërfaqen me vakum, kontrollojmë me dritë anësore dhe e dorëzojmë objektin plotësisht gati për [lyerje shtëpie](/sq/lyerje/).',
+            text: 'Lëmojmë sipërfaqen me vakum, kontrollojmë me dritë anësore dhe e dorëzojmë objektin plotësisht gati për [lyerje shtëpie](/lyerje/).',
           },
         ],
       },
@@ -110,7 +110,7 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për patinimin e mureve?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë faktorët që ndikojnë në ofertë, vizitoni faqen e [çmimeve](/sq/cmime/).',
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë faktorët që ndikojnë në ofertë, vizitoni faqen e [çmimeve](/cmime/).',
         },
       ],
     },

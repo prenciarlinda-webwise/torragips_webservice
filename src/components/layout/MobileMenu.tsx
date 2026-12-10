@@ -8,11 +8,14 @@ import { useQuoteModal } from '@/components/modals';
 import { CloseIcon } from '@/components/ui/Icons';
 import LanguageSwitcher from './LanguageSwitcher';
 
-interface NavItem {
+interface NavLink {
   href: string;
   label: string;
-  children?: NavItem[];
+  children?: NavLink[];
 }
+
+// Top-level entry: href is omitted on a parent that only groups its children.
+type NavItem = Omit<NavLink, 'href'> & { href?: string };
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -50,10 +53,17 @@ export default function MobileMenu({ isOpen, onClose, navItems }: MobileMenuProp
       <nav className="container-custom flex-1 overflow-y-auto">
         <ul>
           {navItems.map((item) => (
-            <li key={item.href} className="border-b border-line py-5">
-              <Link href={item.href} onClick={onClose} className="wide block text-2xl font-semibold tracking-tight text-ink-900">
-                {item.label}
-              </Link>
+            <li key={item.label} className="border-b border-line py-5">
+              {item.href !== undefined ? (
+                <Link href={item.href} onClick={onClose} className="wide block text-2xl font-semibold tracking-tight text-ink-900">
+                  {item.label}
+                </Link>
+              ) : (
+                // Group heading: its children are always listed below, so there is nothing to toggle.
+                <span className="wide block text-2xl font-semibold tracking-tight text-ink-900">
+                  {item.label}
+                </span>
+              )}
               {item.children && (
                 <ul className="mt-4 space-y-3">
                   {item.children.map((child) => (

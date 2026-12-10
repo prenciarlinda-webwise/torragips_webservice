@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -25,11 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: 'About Torra Gips - Gypsum Company in Albania - +355 68 858 0058',
     description: 'Torra Gips is a leading company for gypsum works, plastering and painting in Tirana and Durrës. 100+ completed projects including Vlora Airport.',
     alternates: {
-      canonical: `/${locale}/about/`,
+      canonical: `${pathPrefix(locale)}/about/`,
       languages: {
-        sq: '/sq/rreth-nesh/',
+        sq: '/rreth-nesh/',
         en: '/en/about/',
-        'x-default': '/sq/rreth-nesh/',
+        'x-default': '/rreth-nesh/',
       },
     },
   };
@@ -92,8 +93,8 @@ export default async function AboutPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: isAlbanian ? 'Kryefaqja' : 'Home', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/${isAlbanian ? 'rreth-nesh' : 'about'}/` },
+          { name: isAlbanian ? 'Kryefaqja' : 'Home', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/${isAlbanian ? 'rreth-nesh' : 'about'}/` },
         ]}
       />
 

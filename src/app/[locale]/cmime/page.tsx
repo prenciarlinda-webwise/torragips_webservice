@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return [{ locale: 'sq' }];
 }
 
-const PATHS = { sq: '/sq/cmime/', en: '/en/pricing/' };
+const PATHS = { sq: '/cmime/', en: '/en/pricing/' };
 const HERO = '/images/gallery/rolling-hills-projekt.webp';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
   const loc = locale === 'sq' ? 'sq' : 'en';
 
   return (
-    <SpecPage content={cmime[loc]} locale={locale} path={PATHS[loc]} heroImage={HERO} schema="service">
+    <SpecPage content={cmime[loc]} locale={locale} path={PATHS[loc]} heroImage={HERO} schema="none">
     </SpecPage>
   );
 }

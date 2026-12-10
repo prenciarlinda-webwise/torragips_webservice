@@ -81,14 +81,14 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
           },
           {
             title: 'Kontrolli Final dhe Dorëzimi i Pastër',
-            text: 'Përpara dorëzimit verifikojmë çdo nivel dhe bashkim me dritë anësore dhe pastrojmë mbetjet e punës, duke e lënë objektin gati për fazën e [patinimit](/sq/patinim/) dhe [lyerjes](/sq/lyerje/).',
+            text: 'Përpara dorëzimit verifikojmë çdo nivel dhe bashkim me dritë anësore dhe pastrojmë mbetjet e punës, duke e lënë objektin gati për fazën e [patinimit](/patinim/) dhe [lyerjes](/lyerje/).',
           },
         ],
       },
       {
         title: 'Zonat e Shërbimit',
         paragraphs: [
-          'Operojmë me ekipe të dedikuara për [punime gipsi në Tiranë](/sq/punime-gipsi-tirane/) dhe [punime gipsi në Durrës](/sq/punime-gipsi-durres/), si dhe marrim përsipër projekte rezidenciale e komerciale në të gjithë Shqipërinë.',
+          'Operojmë me ekipe të dedikuara për [punime gipsi në Tiranë](/punime-gipsi-tirane/) dhe [punime gipsi në Durrës](/punime-gipsi-durres/), si dhe marrim përsipër projekte rezidenciale e komerciale në të gjithë Shqipërinë.',
         ],
       },
     ],
@@ -118,7 +118,7 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për punime gipsi?',
           answer:
-            'Telefononi direkt në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë faktorët që ndikojnë në ofertë, vizitoni faqen e [çmimeve](/sq/cmime/).',
+            'Telefononi direkt në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë faktorët që ndikojnë në ofertë, vizitoni faqen e [çmimeve](/cmime/).',
         },
       ],
     },

@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import { SITE_CONFIG, COMPANY } from '@/lib/constants';
 import { getAllPosts } from '@/lib/blog';
 
@@ -27,19 +28,19 @@ const SECTIONS = {
   },
   sq: {
     services: [
-      ['Punime Gipsi', '/sq/', 'Tavane të varura, ndarja hapësirash, dekorime arkitekturore dhe izolim akustik e termik.'],
-      ['Patinim', '/sq/patinim/', 'Patinim i brendshëm dhe i jashtëm, suva dekorative, riparime dhe restaurime muraturash.'],
-      ['Lyerje', '/sq/lyerje/', 'Lyerje e brendshme dhe e jashtme, efekte dekorative dhe përfundime të qëndrueshme.'],
-      ['Çmime', '/sq/cmime/', 'Çfarë përcakton çmimin e punimeve të gipsit, patinimit dhe lyerjes, dhe si të merrni preventiv falas brenda 48 orësh.'],
+      ['Punime Gipsi', '/', 'Tavane të varura, ndarja hapësirash, dekorime arkitekturore dhe izolim akustik e termik.'],
+      ['Patinim', '/patinim/', 'Patinim i brendshëm dhe i jashtëm, suva dekorative, riparime dhe restaurime muraturash.'],
+      ['Lyerje', '/lyerje/', 'Lyerje e brendshme dhe e jashtme, efekte dekorative dhe përfundime të qëndrueshme.'],
+      ['Çmime', '/cmime/', 'Çfarë përcakton çmimin e punimeve të gipsit, patinimit dhe lyerjes, dhe si të merrni preventiv falas brenda 48 orësh.'],
     ],
     areas: [
-      ['Punime Gipsi në Tiranë', '/sq/punime-gipsi-tirane/'],
-      ['Punime Gipsi në Durrës', '/sq/punime-gipsi-durres/'],
+      ['Punime Gipsi në Tiranë', '/punime-gipsi-tirane/'],
+      ['Punime Gipsi në Durrës', '/punime-gipsi-durres/'],
     ],
     company: [
-      ['Rreth Nesh', '/sq/rreth-nesh/'],
-      ['Kontakt', '/sq/kontakt/'],
-      ['Galeri', '/sq/galeri/'],
+      ['Rreth Nesh', '/rreth-nesh/'],
+      ['Kontakt', '/kontakt/'],
+      ['Galeri', '/galeri/'],
     ],
   },
 } as const;
@@ -53,7 +54,7 @@ function linkList(items: ReadonlyArray<readonly [string, string, string?]>): str
 function blogList(locale: 'en' | 'sq', limit: number): string {
   return getAllPosts(locale)
     .slice(0, limit)
-    .map((p) => `- [${p.title}](${BASE}/${locale}/blog/${p.slug}/)`)
+    .map((p) => `- [${p.title}](${BASE}${pathPrefix(locale)}/blog/${p.slug}/)`)
     .join('\n');
 }
 
@@ -83,7 +84,7 @@ ${linkList(SECTIONS.en.company)}
 ${blogList('en', 8)}
 
 ## Albanian (Shqip)
-- [Faqja kryesore](${BASE}/sq/)
+- [Faqja kryesore](${BASE}/)
 ${linkList(SECTIONS.sq.services)}
 ${linkList(SECTIONS.sq.areas)}
 ${linkList(SECTIONS.sq.company)}

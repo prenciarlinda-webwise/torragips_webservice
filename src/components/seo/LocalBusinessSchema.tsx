@@ -26,9 +26,9 @@ export default function LocalBusinessSchema({ locale, city }: LocalBusinessSchem
 
   // The three services, each a node the business's offer catalog points at by @id.
   const services = [
-    { key: 'gypsum', name: sq ? 'Punime Gipsi' : 'Gypsum Works', path: sq ? '/sq/' : '/en/' },
-    { key: 'plastering', name: sq ? 'Patinim' : 'Wall Plastering', path: sq ? '/sq/patinim/' : '/en/wall-plastering/' },
-    { key: 'painting', name: sq ? 'Lyerje' : 'Painting', path: sq ? '/sq/lyerje/' : '/en/painting/' },
+    { key: 'gypsum', name: sq ? 'Punime Gipsi' : 'Gypsum Works', path: sq ? '/' : '/en/' },
+    { key: 'plastering', name: sq ? 'Patinim' : 'Wall Plastering', path: sq ? '/patinim/' : '/en/wall-plastering/' },
+    { key: 'painting', name: sq ? 'Lyerje' : 'Painting', path: sq ? '/lyerje/' : '/en/painting/' },
   ].map((service) => ({
     '@type': 'Service',
     '@id': `${SITE_CONFIG.url}/#service-${service.key}`,

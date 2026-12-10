@@ -34,7 +34,7 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
           },
           {
             title: 'Rikonstruksion Tavanesh dhe Muresh në Pallatet Ekzistuese',
-            text: 'Për apartamentet e ndërtuara para viteve 2000 në zonat e brendshme të Tiranës, ku suvatimet janë të valëzuara ose tavanet kanë plasaritje, aplikojmë veshje muresh me kartonxhesi dhe tavane të varura pa ngarkuar strukturën e pallatit. Kjo shmang thyerjet e rënda, minimizon mbetjet inerte dhe e bën shtëpinë gati për [patinim muresh](/sq/patinim/) dhe [lyerje shtëpie](/sq/lyerje/) brenda pak ditësh.',
+            text: 'Për apartamentet e ndërtuara para viteve 2000 në zonat e brendshme të Tiranës, ku suvatimet janë të valëzuara ose tavanet kanë plasaritje, aplikojmë veshje muresh me kartonxhesi dhe tavane të varura pa ngarkuar strukturën e pallatit. Kjo shmang thyerjet e rënda, minimizon mbetjet inerte dhe e bën shtëpinë gati për [patinim muresh](/patinim/) dhe [lyerje shtëpie](/lyerje/) brenda pak ditësh.',
           },
         ],
       },
@@ -76,7 +76,7 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
           },
         ],
         after: [
-          'Për të parë listën e plotë teknike të sistemeve tona të ndërtimit të thatë, vizitoni faqen kryesore [punime gipsi](/sq/).',
+          'Për të parë listën e plotë teknike të sistemeve tona të ndërtimit të thatë, vizitoni faqen kryesore [punime gipsi](/).',
         ],
       },
     ],
@@ -100,7 +100,7 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si llogaritet preventivi për punime gipsi në Tiranë?',
           answer:
-            'Preventivi bazohet në matjen reale në m², tipin e pllakës (standarde, jeshile kundër lagështirës ose e kuqe kundër zjarrit) dhe detajet e dizajnit LED. Shikoni detajet te faqja e [çmimeve](/sq/cmime/).',
+            'Preventivi bazohet në matjen reale në m², tipin e pllakës (standarde, jeshile kundër lagështirës ose e kuqe kundër zjarrit) dhe detajet e dizajnit LED. Shikoni detajet te faqja e [çmimeve](/cmime/).',
         },
       ],
     },

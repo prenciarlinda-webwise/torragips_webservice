@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -22,11 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Këshilla dhe udhëzues profesionale për punime gipsi, patinim murash dhe lyerje. Mësoni më shumë nga ekspertët e Torra Gips.'
       : 'Professional tips and guides for gypsum works, wall plastering and painting. Learn more from Torra Gips experts.',
     alternates: {
-      canonical: `/${locale}/blog/`,
+      canonical: `${pathPrefix(locale)}/blog/`,
       languages: {
-        sq: '/sq/blog/',
+        sq: '/blog/',
         en: '/en/blog/',
-        'x-default': '/sq/blog/',
+        'x-default': '/blog/',
       },
     },
   };
@@ -47,8 +48,8 @@ export default async function BlogPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/blog/` },
+          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/blog/` },
         ]}
       />
 

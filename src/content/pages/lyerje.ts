@@ -40,7 +40,7 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
           },
           {
             title: 'Lyerje Dekorative dhe Stukime Speciale',
-            text: 'Për mure fokale në sallone, dhoma gjumi ose recepsione biznesesh aplikojmë bojëra dekorative moderne (efekt betoni, efekt kadifeje, saten mat dhe kombinime dy-ngjyrëshe) mbi sipërfaqe të përgatitura më parë me [patinim muresh](/sq/patinim/) në standardin Q4.',
+            text: 'Për mure fokale në sallone, dhoma gjumi ose recepsione biznesesh aplikojmë bojëra dekorative moderne (efekt betoni, efekt kadifeje, saten mat dhe kombinime dy-ngjyrëshe) mbi sipërfaqe të përgatitura më parë me [patinim muresh](/patinim/) në standardin Q4.',
             image: '/images/services/plastering/ceiling-pendant.webp',
             alt: 'Lyerje dekorative e murit fokal',
           },
@@ -108,7 +108,7 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për lyerjen e shtëpisë?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni sipërfaqen dhe fotot e objektit në WhatsApp. Për më shumë detaje mbi llogaritjen e ofertës, vizitoni faqen e [çmimeve](/sq/cmime/).',
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni sipërfaqen dhe fotot e objektit në WhatsApp. Për më shumë detaje mbi llogaritjen e ofertës, vizitoni faqen e [çmimeve](/cmime/).',
         },
       ],
     },

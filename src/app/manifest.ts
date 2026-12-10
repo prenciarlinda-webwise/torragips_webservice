@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: COMPANY.name,
     short_name: 'Torra Gips',
     description: 'Shërbime profesionale të punimeve të gipsit, patinimit dhe lyerjes në Tiranë dhe Durrës.',
-    start_url: '/sq/',
+    start_url: '/',
     display: 'standalone',
     background_color: '#ffffff',
     theme_color: '#1e3a5f',

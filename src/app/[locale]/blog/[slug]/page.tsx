@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
@@ -6,7 +7,7 @@ import html from 'remark-html';
 import { Breadcrumbs } from '@/components/layout';
 import { CTA } from '@/components/sections';
 import { BreadcrumbSchema, ArticleSchema, FAQSchema } from '@/components/seo';
-import { getPostBySlug, getAllPosts, type FunnelTarget } from '@/lib/blog';
+import { getPostBySlug, getAllPosts, BLOG_ALTERNATES as blogSlugMap, type FunnelTarget } from '@/lib/blog';
 import { COMPANY } from '@/lib/constants';
 import StickyMobileCTA, { whatsappHref } from '@/components/features/StickyMobileCTA';
 import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
@@ -14,54 +15,23 @@ import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
 // Where each post sends its readers (frontmatter `funnelTarget`), and how the link reads.
 const FUNNEL: Record<FunnelTarget, Record<'sq' | 'en', { href: string; anchor: string; topic: string }>> = {
   gypsum: {
-    sq: { href: '/sq/', anchor: 'shërbimet tona të punimeve të gipsit', topic: 'punime gipsi' },
+    sq: { href: '/', anchor: 'shërbimet tona të punimeve të gipsit', topic: 'punime gipsi' },
     en: { href: '/en/', anchor: 'gypsum works services', topic: 'gypsum works' },
   },
   plastering: {
-    sq: { href: '/sq/patinim/', anchor: 'shërbimet tona të patinimit profesional', topic: 'patinim' },
+    sq: { href: '/patinim/', anchor: 'shërbimet tona të patinimit profesional', topic: 'patinim' },
     en: { href: '/en/wall-plastering/', anchor: 'professional plastering services', topic: 'wall plastering' },
   },
   painting: {
-    sq: { href: '/sq/lyerje/', anchor: 'shërbimet tona të lyerjes', topic: 'lyerje' },
+    sq: { href: '/lyerje/', anchor: 'shërbimet tona të lyerjes', topic: 'lyerje' },
     en: { href: '/en/painting/', anchor: 'painting services', topic: 'painting' },
   },
   pricing: {
-    sq: { href: '/sq/cmime/', anchor: 'si të merrni preventiv falas', topic: 'një preventiv' },
+    sq: { href: '/cmime/', anchor: 'si të merrni preventiv falas', topic: 'një preventiv' },
     en: { href: '/en/pricing/', anchor: 'how to get a free quote', topic: 'a quote' },
   },
 };
 
-// Blog post hreflang mapping (sq slug -> en slug)
-const blogSlugMap: Record<string, string> = {
-  'si-te-zgjidhni-tavane-gipsi': 'how-to-choose-gypsum-ceiling',
-  'perfitimet-patinimit-profesional': 'benefits-professional-plastering',
-  'si-te-pergatisni-muret-per-lyerje': 'how-to-prepare-walls-for-painting',
-  'llojet-e-tavaneve-gipsi-modern': 'types-of-modern-gypsum-ceilings',
-  'udhezues-rinovimi-apartamenti': 'apartment-renovation-guide',
-  'zgjedhja-e-ngjyrave-per-shtepine': 'choosing-paint-colors-for-your-home',
-  'punime-gipsi-per-sallone': 'gypsum-works-for-living-rooms',
-  'punime-gipsi-per-televizor': 'gypsum-tv-wall-designs',
-  'punime-gipsi-per-dhoma-gjumi': 'gypsum-works-for-bedrooms',
-  'koordinimi-gipsit-me-instalimet-elektrike': 'coordinating-gypsum-with-electrical-installations',
-  'ndertesa-te-reja-tirane-trende-arkitekturore': 'new-buildings-tirana-architectural-trends',
-  'si-te-planifikoni-buxhetin-rinovim': 'renovation-budget-planning-guide',
-  'pse-gipsi-material-kyc-ndertime-moderne': 'why-gypsum-key-material-modern-construction',
-  'rinovimi-apartamentit-cfare-duhet-te-dini': 'apartment-renovation-what-to-know',
-  'si-te-zgjidhni-kontraktorin-e-duhur': 'how-to-choose-the-right-contractor',
-  'fazat-e-ndertimit-te-brendshem-gips-patinim-lyerje': 'interior-construction-phases-gypsum-plastering-painting',
-  'ngjyra-fasade-shtepie': 'exterior-facade-paint-colors',
-  'ngjyra-dhe-psikologjia-per-dhoma': 'color-psychology-for-every-room',
-  'knauf-apo-rigips-krahasim': 'knauf-vs-rigips-comparison',
-  'dulux-jotun-caparol-krahasim-bojrash': 'dulux-vs-jotun-vs-caparol-paint-comparison',
-  'trendet-e-dizajnit-te-brendshem-2026': 'interior-design-trends-2026',
-  'stili-minimalist-apo-klasik-per-shtepine': 'minimalist-vs-classic-style-for-your-home',
-  'sa-zgjat-rinovimi-i-nje-apartamenti': 'how-long-does-apartment-renovation-take',
-  'rinovim-apo-ndertim-i-ri-cila-eshte-zgjidhja-e-duhur': 'renovate-or-build-new-which-is-right-for-you',
-  'riparim-plasaritjesh-mure-tavane': 'wall-and-ceiling-crack-repair-guide',
-  'lyerje-komerciale-cfare-duhet-te-dini': 'commercial-painting-what-to-know',
-  'lyerje-fasadash-udhezues': 'facade-painting-guide',
-  'punime-gipsi-komerciale-per-biznese': 'commercial-gypsum-works-for-businesses',
-};
 const enToSqSlugMap = Object.fromEntries(
   Object.entries(blogSlugMap).map(([sq, en]) => [en, sq])
 );
@@ -96,17 +66,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${post.title} - ${COMPANY.name}`,
     description: post.excerpt,
     alternates: {
-      canonical: `/${locale}/blog/${slug}/`,
+      canonical: `${pathPrefix(locale)}/blog/${slug}/`,
       languages: {
         ...(locale === 'sq' && blogSlugMap[slug] && {
-          sq: `/sq/blog/${slug}/`,
+          sq: `/blog/${slug}/`,
           en: `/en/blog/${blogSlugMap[slug]}/`,
-          'x-default': `/sq/blog/${slug}/`,
+          'x-default': `/blog/${slug}/`,
         }),
         ...(locale === 'en' && enToSqSlugMap[slug] && {
-          sq: `/sq/blog/${enToSqSlugMap[slug]}/`,
+          sq: `/blog/${enToSqSlugMap[slug]}/`,
           en: `/en/blog/${slug}/`,
-          'x-default': `/sq/blog/${enToSqSlugMap[slug]}/`,
+          'x-default': `/blog/${enToSqSlugMap[slug]}/`,
         }),
       },
     },
@@ -159,15 +129,15 @@ export default async function BlogPostPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `/${locale}/` },
-          { name: t('title'), url: `/${locale}/blog/` },
-          { name: post.title, url: `/${locale}/blog/${slug}/` },
+          { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `${pathPrefix(locale)}/` },
+          { name: t('title'), url: `${pathPrefix(locale)}/blog/` },
+          { name: post.title, url: `${pathPrefix(locale)}/blog/${slug}/` },
         ]}
       />
       <ArticleSchema
         headline={post.title}
         description={post.excerpt}
-        url={`/${locale}/blog/${slug}/`}
+        url={`${pathPrefix(locale)}/blog/${slug}/`}
         image={post.image}
         datePublished={post.date}
         author={post.author}
@@ -295,7 +265,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <ul>
                     <li className="border-b border-line">
                       <a
-                        href={`/${locale}/`}
+                        href={`${pathPrefix(locale)}/`}
                         className="block py-3 text-[0.9375rem] font-medium text-ink-800 transition-colors hover:text-tint"
                       >
                         {locale === 'sq' ? 'Punime Gipsi' : 'Gypsum Works'}
@@ -303,7 +273,7 @@ export default async function BlogPostPage({ params }: Props) {
                     </li>
                     <li className="border-b border-line">
                       <a
-                        href={`/${locale}/${locale === 'sq' ? 'patinim' : 'wall-plastering'}/`}
+                        href={`${pathPrefix(locale)}/${locale === 'sq' ? 'patinim' : 'wall-plastering'}/`}
                         className="block py-3 text-[0.9375rem] font-medium text-ink-800 transition-colors hover:text-tint"
                       >
                         {locale === 'sq' ? 'Patinim Profesional' : 'Professional Plastering'}
@@ -311,7 +281,7 @@ export default async function BlogPostPage({ params }: Props) {
                     </li>
                     <li className="border-b border-line">
                       <a
-                        href={`/${locale}/${locale === 'sq' ? 'lyerje' : 'painting'}/`}
+                        href={`${pathPrefix(locale)}/${locale === 'sq' ? 'lyerje' : 'painting'}/`}
                         className="block py-3 text-[0.9375rem] font-medium text-ink-800 transition-colors hover:text-tint"
                       >
                         {locale === 'sq' ? 'Lyerje Profesionale' : 'Professional Painting'}

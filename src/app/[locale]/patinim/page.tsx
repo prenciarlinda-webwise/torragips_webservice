@@ -14,7 +14,7 @@ export function generateStaticParams() {
   return [{ locale: 'sq' }];
 }
 
-const PATHS = { sq: '/sq/patinim/', en: '/en/wall-plastering/' };
+const PATHS = { sq: '/patinim/', en: '/en/wall-plastering/' };
 const HERO = '/images/gallery/tavan-gipsi-sallon-profile-led-1.jpeg';
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import ServicePageTemplate from '@/components/sections/ServicePageTemplate';
@@ -25,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Punime gipsi profesionale për projekte komerciale dhe rezidenciale në Tiranë e Durrës. 100+ projekte të përfunduara përfshirë Aeroportin e Vlorës. Telefononi për ofertë falas.'
       : 'Professional gypsum works for commercial and residential projects in Tirana and Durrës. 100+ completed projects including Vlora Airport. Call for a free quote.',
     alternates: {
-      // Unreachable: /sq/punime-gipsi/ and /en/gypsum-works/ 301 to the homepages (src/middleware.ts).
-      canonical: `/${locale}/${locale === 'sq' ? 'punime-gipsi' : 'gypsum-works'}/`,
+      // Unreachable: /punime-gipsi/ and /en/gypsum-works/ 301 to the homepages (src/middleware.ts).
+      canonical: `${pathPrefix(locale)}/${locale === 'sq' ? 'punime-gipsi' : 'gypsum-works'}/`,
       languages: {
         en: '/en/gypsum-works/',
         'x-default': '/en/gypsum-works/',
@@ -450,8 +451,8 @@ export default async function GypsumWorksPage({ params }: Props) {
     <>
       <BreadcrumbSchema
         items={[
-          { name: isAlbanian ? 'Kryefaqja' : 'Home', url: `/${locale}/` },
-          { name: pageData.serviceName, url: `/${locale}/${isAlbanian ? 'punime-gipsi' : 'gypsum-works'}/` },
+          { name: isAlbanian ? 'Kryefaqja' : 'Home', url: `${pathPrefix(locale)}/` },
+          { name: pageData.serviceName, url: `${pathPrefix(locale)}/${isAlbanian ? 'punime-gipsi' : 'gypsum-works'}/` },
         ]}
       />
 

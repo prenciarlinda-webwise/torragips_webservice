@@ -1,3 +1,4 @@
+import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
 import type { SpecPageContent } from '@/content/pages/types';
 import { BreadcrumbSchema, LocalBusinessSchema, ServiceSchema } from '@/components/seo';
@@ -6,7 +7,7 @@ import Hero from './Hero';
 import SpecSections from './SpecSections';
 import SpecFAQ from './SpecFAQ';
 
-export type LocalePaths = { sq: string; en: string }; // e.g. { sq: '/sq/patinim/', en: '/en/wall-plastering/' }
+export type LocalePaths = { sq: string; en: string }; // e.g. { sq: '/patinim/', en: '/en/wall-plastering/' }
 
 export function specMetadata(content: SpecPageContent, locale: string, paths: LocalePaths, ogImage?: string): Metadata {
   return {
@@ -30,7 +31,9 @@ type Props = {
   locale: string;
   path: string; // this page's own path, with trailing slash
   heroImage: string;
-  schema: 'service' | 'business'; // service hubs vs city money pages
+  // service hubs vs city money pages; 'none' for support pages (pricing) that must not
+  // compete with the service hubs as a Service entity
+  schema: 'service' | 'business' | 'none';
   city?: 'Tiranë' | 'Durrës';
   children?: React.ReactNode; // extra trust sections rendered before the FAQ
 };
@@ -42,11 +45,11 @@ export default function SpecPage({ content, locale, path, heroImage, schema, cit
     <>
       <BreadcrumbSchema
         items={[
-          { name: home, url: `/${locale}/` },
+          { name: home, url: `${pathPrefix(locale)}/` },
           { name: content.h1, url: path },
         ]}
       />
-      {schema === 'service' ? (
+      {schema === 'none' ? null : schema === 'service' ? (
         <ServiceSchema name={content.h1} description={content.metaDescription} url={path} image={heroImage} locale={locale} />
       ) : (
         <LocalBusinessSchema locale={locale} city={city} />

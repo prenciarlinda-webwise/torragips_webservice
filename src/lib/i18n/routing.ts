@@ -6,7 +6,11 @@ export type Locale = (typeof locales)[number];
 export const routing = defineRouting({
   locales,
   defaultLocale: 'sq',
-  localePrefix: 'always',
+  // Albanian (default) lives at the plain root: /, /patinim/. English keeps /en/.
+  localePrefix: 'as-needed',
+  // Never route by Accept-Language or cookie: Googlebot crawls from the US and would be
+  // handed /en/ for the root domain.
+  localeDetection: false,
   // hreflang is declared per page in generateMetadata; the auto-generated Link header
   // would point at non-existent cross-locale slugs.
   alternateLinks: false,
@@ -14,10 +18,6 @@ export const routing = defineRouting({
 
 export const pathnames = {
   '/': '/',
-  '/sherbime': {
-    sq: '/sherbime',
-    en: '/services',
-  },
   '/punime-gipsi': {
     sq: '/punime-gipsi',
     en: '/gypsum-works',

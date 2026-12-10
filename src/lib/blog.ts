@@ -7,6 +7,30 @@ import matter from 'gray-matter';
 export const FUNNEL_TARGETS = ['gypsum', 'plastering', 'painting', 'pricing'] as const;
 export type FunnelTarget = (typeof FUNNEL_TARGETS)[number];
 
+// hreflang pairs (sq slug -> en slug). The sitemap and the post pages both read this, so a
+// post retired in the middleware must lose its row here together with its twin.
+export const BLOG_ALTERNATES: Record<string, string> = {
+  'si-te-zgjidhni-tavane-gipsi': 'how-to-choose-gypsum-ceiling',
+  'perfitimet-patinimit-profesional': 'benefits-professional-plastering',
+  'punime-gipsi-per-sallone': 'gypsum-works-for-living-rooms',
+  'punime-gipsi-per-televizor': 'gypsum-tv-wall-designs',
+  'punime-gipsi-per-dhoma-gjumi': 'gypsum-works-for-bedrooms',
+  'koordinimi-gipsit-me-instalimet-elektrike': 'coordinating-gypsum-with-electrical-installations',
+  'ndertesa-te-reja-tirane-trende-arkitekturore': 'new-buildings-tirana-architectural-trends',
+  'si-te-planifikoni-buxhetin-rinovim': 'renovation-budget-planning-guide',
+  'rinovimi-apartamentit-cfare-duhet-te-dini': 'apartment-renovation-what-to-know',
+  'si-te-zgjidhni-kontraktorin-e-duhur': 'how-to-choose-the-right-contractor',
+  'fazat-e-ndertimit-te-brendshem-gips-patinim-lyerje': 'interior-construction-phases-gypsum-plastering-painting',
+  'ngjyra-fasade-shtepie': 'exterior-facade-paint-colors',
+  'ngjyra-dhe-psikologjia-per-dhoma': 'color-psychology-for-every-room',
+  'knauf-apo-rigips-krahasim': 'knauf-vs-rigips-comparison',
+  'dulux-jotun-caparol-krahasim-bojrash': 'dulux-vs-jotun-vs-caparol-paint-comparison',
+  'trendet-e-dizajnit-te-brendshem-2026': 'interior-design-trends-2026',
+  'stili-minimalist-apo-klasik-per-shtepine': 'minimalist-vs-classic-style-for-your-home',
+  'sa-zgjat-rinovimi-i-nje-apartamenti': 'how-long-does-apartment-renovation-take',
+  'rinovim-apo-ndertim-i-ri-cila-eshte-zgjidhja-e-duhur': 'renovate-or-build-new-which-is-right-for-you',
+};
+
 const postsDirectory = path.join(process.cwd(), 'src/content/blog');
 
 export interface BlogPost {
