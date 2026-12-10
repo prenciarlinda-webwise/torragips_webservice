@@ -13,18 +13,19 @@ type Props = {
   trust?: string;
   // Full-width background photo of finished work.
   image?: string;
+  imageAlt?: string;
 };
 
 const DEFAULT_IMAGE = '/images/gallery/projekt_komercial_torra_gips.webp';
 
-export default function Hero({ title, answer, cta, trust, image = DEFAULT_IMAGE }: Props) {
+export default function Hero({ title, answer, cta, trust, image = DEFAULT_IMAGE, imageAlt = '' }: Props) {
   const locale = useLocale();
   const facts = trust?.split(' · ') ?? [];
 
   return (
     <section className="pt-[4.5rem]">
       <div className="relative isolate flex overflow-hidden lg:min-h-[min(calc(100svh-8.25rem),46rem)]">
-        <Image src={image} alt="" fill priority sizes="100vw" className="-z-20 object-cover" />
+        <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
         {/* Dark-blue scrim: solid behind the copy, lighter towards the form */}
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-sage-900/90 via-sage-900/60 to-sage-900/25" />
 

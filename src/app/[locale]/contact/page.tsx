@@ -1,11 +1,11 @@
 import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
-import HiringNotice from '@/components/features/HiringNotice';
+import JobApply from '@/components/sections/JobApply';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
 import { ContactForm } from '@/components/forms';
 import { BreadcrumbSchema } from '@/components/seo';
-import { COMPANY } from '@/lib/constants';
+import { COMPANY, MAP_EMBED_URL, SOCIAL_LINKS } from '@/lib/constants';
 import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
@@ -64,7 +64,7 @@ export default async function ContactPage({ params }: Props) {
       ),
       label: 'WhatsApp',
       value: isAlbanian ? 'Dërgo Mesazh' : 'Send Message',
-      href: `https://wa.me/${COMPANY.whatsapp}`,
+      href: SOCIAL_LINKS.whatsapp,
     },
   ];
 
@@ -122,7 +122,7 @@ export default async function ContactPage({ params }: Props) {
               <div className="mt-10 border-t border-line">
                 <div className="grid grid-cols-3 gap-4 border-b border-line py-5">
                   <h3 className="text-sm font-medium text-ink-500">{t('info.address')}</h3>
-                  <p className="col-span-2 font-semibold text-ink-900">{COMPANY.locations.join(', ')}</p>
+                  <p className="col-span-2 font-semibold text-ink-900">{`${COMPANY.address.street}, ${COMPANY.address.locality} ${COMPANY.address.postalCode}`}</p>
                 </div>
                 <div className="grid grid-cols-3 gap-4 border-b border-line py-5">
                   <h3 className="text-sm font-medium text-ink-500">{t('info.hours')}</h3>
@@ -140,7 +140,7 @@ export default async function ContactPage({ params }: Props) {
               {/* Map */}
               <div className="mt-10 border border-line">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d95765.98846961377!2d19.74884565!3d41.3275459!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1350310470fac5db%3A0x40092af10653720!2sTirana%2C%20Albania!5e0!3m2!1sen!2s!4v1706000000000!5m2!1sen!2s"
+                  src={MAP_EMBED_URL}
                   width="100%"
                   height="260"
                   style={{ border: 0, display: 'block' }}
@@ -196,7 +196,7 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </section>
 
-      <HiringNotice locale={locale} variant="page" />
+      <JobApply />
       <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );

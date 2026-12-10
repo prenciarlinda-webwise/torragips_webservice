@@ -16,6 +16,7 @@ export type ContentItem = {
 
 export type ContentSection = {
   title: string; // rendered as H2
+  id?: string; // anchor target, e.g. for an in-page link
   paragraphs?: string[];
   items?: ContentItem[];
   table?: { head: string[]; rows: string[][] };

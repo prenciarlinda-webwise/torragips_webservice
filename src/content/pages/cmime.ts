@@ -4,12 +4,12 @@ export const cmime: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Punime Gipsi Çmimi - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Zbuloni çfarë ndikon në çmimin e punimeve të gipsit, patinimit dhe lyerjes. Kërkoni matje në vend dhe preventiv falas brenda 48 orësh: +355 68 858 0058.',
+      'Zbuloni çfarë ndikon në çmimin e punimeve të gipsit, patinimit dhe lyerjes. Kërkoni matje në vend dhe preventiv falas brenda 48 orësh në +355 68 858 0058.',
     h1: 'Punime Gipsi Çmimi dhe Preventiv Falas',
     answer:
       'Çmimi për punime gipsi, patinim dhe lyerje llogaritet saktësisht pas matjes falas në objektin tuaj, bazuar në sipërfaqen totale (m²), sistemin e materialeve Knauf/Rigips dhe kompleksitetin e dizajnit.',
     cta: {
-      call: 'Telefono për Preventiv Falas: +355 68 858 0058',
+      call: 'Telefono për Preventiv Falas +355 68 858 0058',
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
       whatsappMessage: "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për një preventiv falas.",
     },
@@ -102,12 +102,12 @@ export const cmime: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'Gypsum Works Prices Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Find out what affects the price of gypsum works, plastering and painting. Request an on-site measurement and a free quote within 48 hours: +355 68 858 0058.',
+      'Find out what affects the price of gypsum works, plastering and painting. Request an on-site measurement and a free quote within 48 hours on +355 68 858 0058.',
     h1: 'Gypsum Works Prices and Free Quote',
     answer:
       'The price of gypsum works, plastering and painting is calculated exactly after a free measurement at your property, based on the total area (m²), the Knauf/Rigips material system and the complexity of the design.',
     cta: {
-      call: 'Call for a Free Quote: +355 68 858 0058',
+      call: 'Call for a Free Quote +355 68 858 0058',
       whatsapp: 'Send Your Floor Plan on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to send you my floor plan for a free quote.',
     },

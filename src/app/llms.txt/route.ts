@@ -65,7 +65,7 @@ export function GET() {
     `and painting (lyerje) for residential and commercial projects. 100+ completed projects including ` +
     `Vlora International Airport, Green Coast Resort, Rolling Hills and Lion Park. We use Knauf and Rigips ` +
     `gypsum systems and Dulux, Jotun and Caparol paints. Free on-site consultation. ` +
-    `Phone/WhatsApp: ${COMPANY.phone}. Hours: Mon–Sat 08:00–19:00.`;
+    `Phone/WhatsApp: ${COMPANY.phone}. Hours: Mon–Sun 08:00–19:00.`;
 
   const body = `# ${COMPANY.name}
 

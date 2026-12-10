@@ -12,7 +12,12 @@ export default function SpecSections({ sections }: { sections: ContentSection[] 
         const stepCols = s.steps && s.steps.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
 
         return (
-          <section key={s.title} className={idx % 2 === 0 ? 'section-padding bg-plaster-50' : 'section-padding bg-plaster-100'}>
+          <section
+            key={s.title}
+            id={s.id}
+            // scroll-mt clears the fixed header when the section is reached through its anchor
+            className={`scroll-mt-[4.5rem] ${idx % 2 === 0 ? 'section-padding bg-plaster-50' : 'section-padding bg-plaster-100'}`}
+          >
             <div className="container-custom">
               <div className="sec-head">
                 <h2 className="h2">{s.title}</h2>
@@ -109,7 +114,7 @@ export default function SpecSections({ sections }: { sections: ContentSection[] 
                         {i + 1}
                       </span>
                       <p className="copy">
-                        <strong className="mb-2 block text-lg font-bold leading-snug text-ink-900">{step.title}:</strong>{' '}
+                        <strong className="mb-2 block text-lg font-bold leading-snug text-ink-900">{step.title}</strong>{' '}
                         <RichText text={step.text} />
                       </p>
                     </li>

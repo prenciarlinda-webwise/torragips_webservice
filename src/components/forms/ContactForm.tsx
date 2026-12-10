@@ -25,6 +25,7 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [captcha, setCaptcha] = useState('');
   const [captchaRound, setCaptchaRound] = useState(0); // bumped to get a fresh checkbox
+  const [captchaHint, setCaptchaHint] = useState(false); // submit was tapped before the checkbox
 
   const serviceOptions = [
     { value: 'gypsum', label: tNav('gypsum') },
@@ -34,7 +35,12 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === 'submitting' || !captcha) return;
+    if (status === 'submitting') return;
+    // Empty required fields are caught by the browser before this runs.
+    if (!captcha) {
+      setCaptchaHint(true);
+      return;
+    }
 
     // Honeypot: real visitors never see or fill this field.
     if (formData.company) {
@@ -79,7 +85,6 @@ export default function ContactForm() {
     ? `Përshëndetje! Quhem ${formData.name}. Numri im: ${formData.phone}. Jam i/e interesuar për ${fallbackService}.${formData.message ? ` ${formData.message}` : ''}`
     : `Hello! My name is ${formData.name}. My number: ${formData.phone}. I am interested in ${fallbackService}.${formData.message ? ` ${formData.message}` : ''}`;
 
-  const isValid = formData.name.trim().length >= 2 && formData.phone.trim().length >= 6 && formData.service;
   // The checkbox (and Google's script) only appears once the visitor starts filling the form.
   const started = Boolean(formData.name || formData.phone || formData.service || formData.message);
 
@@ -155,6 +160,11 @@ export default function ContactForm() {
       {started && (
         <RecaptchaCheckbox key={captchaRound} onChange={setCaptcha} onError={() => setStatus('error')} />
       )}
+      {captchaHint && !captcha && (
+        <p role="alert" className="text-sm font-semibold text-red-700">
+          {isSq ? 'Shënoni kutinë “Nuk jam robot” dhe dërgojeni sërish.' : 'Tick the “I’m not a robot” box, then send again.'}
+        </p>
+      )}
 
       {/* If delivery fails the lead is not lost: the same details go out by WhatsApp or a call. */}
       {status === 'error' && (
@@ -185,7 +195,7 @@ export default function ContactForm() {
         type="submit"
         variant="secondary"
         size="lg"
-        disabled={!isValid || !captcha || status === 'submitting'}
+        disabled={status === 'submitting'}
         className="w-full !bg-go !text-white hover:!bg-go-dark"
       >
         {status === 'submitting' ? t('submitting') : isSq ? 'Dërgo Kërkesën' : 'Send Request'}

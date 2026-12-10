@@ -4,12 +4,12 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Lyerje Shtëpie - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Lyerje shtëpie, apartamentesh dhe fasadash me bojëra Dulux, Jotun dhe Caparol. Ekzekutim i pastër dhe i shpejtë. Telefononi: +355 68 858 0058.',
+      'Lyerje shtëpie, apartamentesh dhe fasadash me bojëra Dulux, Jotun dhe Caparol. Ekzekutim i pastër dhe i shpejtë. Telefononi në +355 68 858 0058.',
     h1: 'Lyerje Shtëpie dhe Fasadash',
     answer:
       'Torra Gips ofron lyerje shtëpie, apartamentesh dhe fasadash me bojëra origjinale Dulux, Jotun dhe Caparol, me mbrojtje të plotë të mobiljeve dhe dorëzim të pastër brenda 2 deri në 3 ditësh.',
     cta: {
-      call: 'Telefono Tani: +355 68 858 0058',
+      call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Kërko Preventiv në WhatsApp',
       whatsappMessage: 'Përshëndetje Torra Gips, dua të kërkoj preventiv për lyerje shtëpie.',
     },
@@ -117,12 +117,12 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'House Painting Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'House, apartment and facade painting with Dulux, Jotun and Caparol paints. Clean and fast execution. Call: +355 68 858 0058.',
+      'House, apartment and facade painting with Dulux, Jotun and Caparol paints. Clean and fast execution. Call +355 68 858 0058.',
     h1: 'House Painting Albania',
     answer:
       'Torra Gips paints houses, apartments and facades with original Dulux, Jotun and Caparol paints, with full furniture protection and a clean handover within 2 to 3 days.',
     cta: {
-      call: 'Call Now: +355 68 858 0058',
+      call: 'Call Now +355 68 858 0058',
       whatsapp: 'Request a Quote on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to request a quote for house painting.',
     },

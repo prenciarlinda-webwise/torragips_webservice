@@ -3,9 +3,15 @@
 import { useRef } from 'react';
 import { useLocale } from 'next-intl';
 import { ArrowIcon } from '@/components/ui/Icons';
+import { MAP_EMBED_URL } from '@/lib/constants';
 
 // Service areas listed on the Google Business profile.
 const SERVICE_AREAS = [
+  'Durrës',
+  'Plazh',
+  'Golem',
+  'Gjiri i Lalzit',
+  'Tiranë',
   'Blloku',
   'Komuna e Parisit',
   'Blloku Vasil Shanto',
@@ -17,8 +23,6 @@ const SERVICE_AREAS = [
   'Petrelë',
   'Long Hill',
   'Rolling Hills',
-  'Tiranë',
-  'Durrës',
 ];
 
 // Real reviews from the Google Business profile, copied word for word (in the language
@@ -129,7 +133,7 @@ export default function Testimonials() {
             {/* Right Side - Map Embed */}
             <div className="min-h-[400px] lg:col-span-8">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d383483.7474060648!2d19.649991999999994!3d41.33133579999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xaa960a1e5eab1fc9%3A0xe0f1ec40292dfb0b!2sTorra%20Gips!5e0!3m2!1sen!2s!4v1770036082020!5m2!1sen!2s"
+                src={MAP_EMBED_URL}
                 width="100%"
                 height="100%"
                 style={{ border: 0, minHeight: '400px' }}

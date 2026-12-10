@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? 'Blog - Punime Gipsi, Patinim & Lyerje Këshilla - Torra Gips'
       : 'Blog - Gypsum Works, Plastering & Painting Tips - Torra Gips',
     description: locale === 'sq'
-      ? 'Këshilla dhe udhëzues profesionale për punime gipsi, patinim murash dhe lyerje. Mësoni më shumë nga ekspertët e Torra Gips.'
+      ? 'Këshilla dhe udhëzues profesionale për punime gipsi, patinim muresh dhe lyerje. Mësoni më shumë nga ekspertët e Torra Gips.'
       : 'Professional tips and guides for gypsum works, wall plastering and painting. Learn more from Torra Gips experts.',
     alternates: {
       canonical: `${pathPrefix(locale)}/blog/`,

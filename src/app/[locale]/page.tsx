@@ -12,11 +12,10 @@ import {
 import SpecSections from '@/components/sections/SpecSections';
 import KleringRibbon from '@/components/sections/KleringRibbon';
 import LatestProject from '@/components/sections/LatestProject';
-import JobApply from '@/components/sections/JobApply';
 import SpecFAQ from '@/components/sections/SpecFAQ';
 import { specMetadata } from '@/components/sections/SpecPage';
 import StickyMobileCTA from '@/components/features/StickyMobileCTA';
-import { LocalBusinessSchema, OrganizationSchema, WebSiteSchema } from '@/components/seo';
+import { LocalBusinessSchema, WebSiteSchema } from '@/components/seo';
 import { home } from '@/content/pages/home';
 
 type Props = {
@@ -44,7 +43,6 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <OrganizationSchema />
       <WebSiteSchema />
       <LocalBusinessSchema locale={locale} />
 
@@ -54,6 +52,11 @@ export default async function HomePage({ params }: Props) {
         cta={c.cta}
         trust={trust}
         image="/images/gallery/projekt_komercial_torra_gips.webp"
+        imageAlt={
+          locale === 'sq'
+            ? 'Punime gipsi komerciale me sisteme Knauf nga Torra Gips'
+            : 'Commercial gypsum works with Knauf systems by Torra Gips'
+        }
       />
       <ServicesOverview />
       <KleringRibbon />
@@ -62,9 +65,8 @@ export default async function HomePage({ params }: Props) {
       <LatestProject />
       <FeaturedProjects />
       <WhyChooseUs />
-      <VideoShowcase locale={locale} limit={6} />
+      <VideoShowcase locale={locale} category="gips" limit={6} />
       <SpecFAQ title={c.faq.title} items={c.faq.items} />
-      <JobApply />
       <CTA />
       <StickyMobileCTA cta={c.cta} />
     </>

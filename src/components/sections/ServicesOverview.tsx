@@ -11,7 +11,9 @@ export default function ServicesOverview() {
   const services = [
     {
       id: 'gypsum',
-      href: '/',
+      // This grid only renders on the homepage, which IS the gypsum page: jump to its
+      // works section instead of reloading the same URL.
+      href: '#llojet-e-punimeve',
       image: '/images/gallery/tavan-gipsi-profil-led-dhome-2.jpeg',
       imageAlt: locale === 'sq' ? 'Tavan i varur me ndriçim LED nga Torra Gips' : 'Suspended gypsum ceiling with LED lighting by Torra Gips',
       features: locale === 'sq'

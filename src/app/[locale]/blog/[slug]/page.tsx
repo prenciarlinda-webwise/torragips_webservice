@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
   const isSq = locale === 'sq';
   const funnel = FUNNEL[post.funnelTarget][isSq ? 'sq' : 'en'];
   const cta = {
-    call: isSq ? `Telefono Tani: ${COMPANY.phone}` : `Call Now: ${COMPANY.phone}`,
+    call: isSq ? `Telefono Tani ${COMPANY.phone}` : `Call Now ${COMPANY.phone}`,
     whatsapp: isSq ? 'Kërko Preventiv në WhatsApp' : 'Request a Quote on WhatsApp',
     whatsappMessage: isSq
       ? `Përshëndetje Torra Gips, lexova artikullin "${post.title}" dhe dua të kërkoj preventiv për ${funnel.topic}.`

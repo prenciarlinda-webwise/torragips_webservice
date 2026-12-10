@@ -1,6 +1,6 @@
 import { pathPrefix } from '@/lib/i18n/paths';
 import type { Metadata } from 'next';
-import HiringNotice from '@/components/features/HiringNotice';
+import JobApply from '@/components/sections/JobApply';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
 import { ContactForm } from '@/components/forms';
@@ -67,7 +67,7 @@ export default async function ContactPage({ params }: Props) {
             </div>
             <div className="border-b border-line py-7 lg:border-b-0 lg:border-l lg:px-8">
               <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.address')}</h3>
-              <p className="wide text-lg font-semibold tracking-tight text-ink-900 md:text-xl">{COMPANY.locations.join(', ')}</p>
+              <p className="wide text-lg font-semibold tracking-tight text-ink-900 md:text-xl">{`${COMPANY.address.street}, ${COMPANY.address.locality} ${COMPANY.address.postalCode}`}</p>
             </div>
             <div className="py-7 lg:border-l lg:px-8 lg:pr-0">
               <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.hours')}</h3>
@@ -96,7 +96,7 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </section>
 
-      <HiringNotice locale={locale} variant="page" />
+      <JobApply />
       <StickyMobileCTA cta={defaultCta(locale)} />
     </>
   );

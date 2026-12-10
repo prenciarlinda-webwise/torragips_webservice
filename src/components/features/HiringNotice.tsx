@@ -11,33 +11,18 @@ const TEXT = {
   },
 };
 
-export default function HiringNotice({ locale, variant = 'footer' }: { locale: string; variant?: 'footer' | 'page' }) {
+export default function HiringNotice({ locale }: { locale: string }) {
   const order = locale === 'sq' ? [TEXT.sq, TEXT.en] : [TEXT.en, TEXT.sq];
 
-  if (variant === 'footer') {
-    return (
-      <div className="border-t border-white/10">
-        <div className="container-custom py-5 grid md:grid-cols-2 gap-3 text-xs text-neutral-400">
-          {order.map((t) => (
-            <p key={t.title}>
-              <strong className="text-neutral-300">{t.title}.</strong> {t.body}
-            </p>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <section className="py-10 bg-neutral-100 border-t border-neutral-200">
-      <div className="container-custom max-w-4xl grid md:grid-cols-2 gap-6">
+    <div className="border-t border-white/10">
+      <div className="container-custom py-5 grid md:grid-cols-2 gap-3 text-xs text-neutral-400">
         {order.map((t) => (
-          <div key={t.title}>
-            <h2 className="text-lg font-bold text-dark-800 mb-2">{t.title}</h2>
-            <p className="text-sm text-text-light">{t.body}</p>
-          </div>
+          <p key={t.title}>
+            <strong className="text-neutral-300">{t.title}.</strong> {t.body}
+          </p>
         ))}
       </div>
-    </section>
+    </div>
   );
 }

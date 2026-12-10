@@ -25,7 +25,7 @@ export default function FAQ({ items, title, subtitle }: FAQProps) {
     ? [
         {
           question: 'Çfarë shërbimesh ofron Torra Gips në Tiranë dhe Durrës?',
-          answer: 'Torra Gips ofron punime gipsi profesionale, patinim murash dhe lyerje për projekte komerciale dhe rezidenciale. Kemi përfunduar 100+ projekte përfshirë Aeroportin e Vlorës, Green Coast Resort dhe Rolling Hills.',
+          answer: 'Torra Gips ofron punime gipsi profesionale, patinim muresh dhe lyerje për projekte komerciale dhe rezidenciale. Kemi përfunduar 100+ projekte përfshirë Aeroportin e Vlorës, Green Coast Resort dhe Rolling Hills.',
         },
         {
           question: 'Sa kohë zgjat një projekt punimesh gipsi ose patinimi?',

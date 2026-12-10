@@ -1,3 +1,4 @@
+import { useLocale } from 'next-intl';
 import { COMPANY } from '@/lib/constants';
 import type { PageCta } from '@/content/pages/types';
 
@@ -8,18 +9,20 @@ export const whatsappHref = (message: string) =>
 export const defaultCta = (locale: string): PageCta =>
   locale === 'sq'
     ? {
-        call: `Telefono Tani: ${COMPANY.phone}`,
+        call: `Telefono Tani ${COMPANY.phone}`,
         whatsapp: 'Kërko Preventiv në WhatsApp',
         whatsappMessage: 'Përshëndetje Torra Gips, dua të kërkoj një preventiv falas.',
       }
     : {
-        call: `Call Now: ${COMPANY.phone}`,
+        call: `Call Now ${COMPANY.phone}`,
         whatsapp: 'Request a Quote on WhatsApp',
         whatsappMessage: 'Hello Torra Gips, I would like to request a free quote.',
       };
 
-// Mobile-only bottom bar with the page's two primary lead actions.
+// Mobile-only bottom bar with the page's two primary lead actions. The labels are fixed and
+// short so each fits one line; the page's own CTA only supplies the WhatsApp message.
 export default function StickyMobileCTA({ cta }: { cta: PageCta }) {
+  const locale = useLocale();
   return (
     <div
       id="sticky-mobile-cta"
@@ -29,7 +32,7 @@ export default function StickyMobileCTA({ cta }: { cta: PageCta }) {
         href={`tel:${COMPANY.whatsapp}`}
         className="flex min-h-[3.5rem] items-center justify-center bg-cta px-3 py-2.5 text-center text-sm font-bold leading-tight text-cta-ink"
       >
-        {cta.call}
+        {locale === 'sq' ? 'Telefono Tani' : 'Call Now'}
       </a>
       <a
         href={whatsappHref(cta.whatsappMessage)}
@@ -37,7 +40,7 @@ export default function StickyMobileCTA({ cta }: { cta: PageCta }) {
         rel="noopener noreferrer"
         className="flex min-h-[3.5rem] items-center justify-center bg-plaster-50 px-3 py-2.5 text-center text-sm font-bold leading-tight text-ink-900"
       >
-        {cta.whatsapp}
+        WhatsApp
       </a>
     </div>
   );

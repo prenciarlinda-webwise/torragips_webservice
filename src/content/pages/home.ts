@@ -6,17 +6,18 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Punime Gipsi - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Punime gipsi me materiale Knauf dhe Rigips për shtëpi, zyra dhe objekte komerciale. Matje dhe preventiv falas. Telefononi: +355 68 858 0058.',
+      'Punime gipsi me materiale Knauf dhe Rigips për shtëpi, zyra dhe objekte komerciale. Matje dhe preventiv falas. Telefononi në +355 68 858 0058.',
     h1: 'Punime Gipsi',
     answer:
       'Torra Gips realizon punime gipsi me materiale të certifikuara Knauf dhe Rigips, me matje në vend dhe preventiv falas brenda 48 orësh.',
     cta: {
-      call: 'Telefono Tani: +355 68 858 0058',
+      call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
       whatsappMessage: "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për punime gipsi.",
     },
     sections: [
       {
+        id: 'llojet-e-punimeve',
         title: 'Llojet e Punimeve të Gipsit që Realizojmë',
         paragraphs: [
           'Ekipi ynë ekzekuton sisteme të plota të ndërtimit të thatë për apartamente, vila private, zyra, klinika, hotele dhe objekte komerciale. Çdo projekt realizohet duke respektuar normat teknike të montimit, pa improvizime në konstruksion apo në materiale.',
@@ -127,17 +128,18 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'Gypsum Works Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Gypsum works with Knauf and Rigips materials for homes, offices and commercial buildings. Free measurement and quote. Call: +355 68 858 0058.',
+      'Gypsum works with Knauf and Rigips materials for homes, offices and commercial buildings. Free measurement and quote. Call +355 68 858 0058.',
     h1: 'Gypsum Works Albania',
     answer:
       'Torra Gips delivers gypsum works with certified Knauf and Rigips materials, with on-site measurement and a free quote within 48 hours.',
     cta: {
-      call: 'Call Now: +355 68 858 0058',
+      call: 'Call Now +355 68 858 0058',
       whatsapp: 'Send Your Floor Plan on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to send you my floor plan for gypsum works.',
     },
     sections: [
       {
+        id: 'llojet-e-punimeve',
         title: 'Types of Gypsum Works We Deliver',
         paragraphs: [
           'Our team builds complete drywall systems for apartments, private villas, offices, clinics, hotels and commercial buildings. Every project follows the technical installation standards, with no improvisation in the framing or the materials.',

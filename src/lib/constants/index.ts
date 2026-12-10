@@ -6,6 +6,10 @@ export const COMPANY = {
   email: 'torragips@gmail.com',
   whatsapp: '+355688580058',
   locations: ['Tiranë', 'Durrës'],
+  // Head office, identical to the Google Business Profile. Schema, footer and contact pages
+  // all read this, so the name, address and pin can never drift apart again.
+  address: { street: 'Vila Zogut', locality: 'Durrës', postalCode: '2001', country: 'AL' },
+  geo: { latitude: 41.3185, longitude: 19.4355 },
   domain: 'torragips.com',
   founded: 2020,
 } as const;
@@ -40,10 +44,14 @@ export const SERVICES = {
 export const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/torragips/',
   tiktok: 'https://www.tiktok.com/@torragips',
-  whatsapp: `https://wa.me/${COMPANY.whatsapp}`,
+  whatsapp: `https://wa.me/${COMPANY.whatsapp.replace('+', '')}`,
   google: 'https://maps.app.goo.gl/SwkbFHVFgjxNJZX28',
   youtube: 'https://www.youtube.com/@PunimeGipsi-TorraGips',
 } as const;
+
+// Embedded Google Map of the Business Profile, centred on the head office in Durrës.
+export const MAP_EMBED_URL =
+  `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d95800!2d${COMPANY.geo.longitude}!3d${COMPANY.geo.latitude}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xaa960a1e5eab1fc9%3A0xe0f1ec40292dfb0b!2sTorra%20Gips!5e0!3m2!1sen!2s!4v1770036082020!5m2!1sen!2s`;
 
 export const SITE_CONFIG = {
   url: `https://www.${COMPANY.domain}`,

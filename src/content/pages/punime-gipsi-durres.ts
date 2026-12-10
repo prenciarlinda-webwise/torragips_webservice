@@ -6,12 +6,12 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Punime Gipsi Durrës - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Punime gipsi në Durrës, Plazh, Golem dhe Gjiri i Lalzit. Pllaka kundër lagështirës Knauf dhe Rigips. Matje dhe preventiv falas: +355 68 858 0058.',
+      'Punime gipsi në Durrës, Plazh, Golem dhe Gjiri i Lalzit. Pllaka kundër lagështirës Knauf dhe Rigips. Matje dhe preventiv falas në +355 68 858 0058.',
     h1: 'Punime Gipsi Durrës',
     answer:
       'Torra Gips realizon punime gipsi në Durrës, Plazh, Golem dhe Gjirin e Lalzit me sisteme rezistente ndaj lagështirës bregdetare Knauf dhe Rigips, me matje falas dhe dorëzim në afat.',
     cta: {
-      call: 'Telefono Tani: +355 68 858 0058',
+      call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
       whatsappMessage: "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për punime gipsi në Durrës.",
     },
@@ -109,12 +109,12 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'Gypsum Works Durrës - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Gypsum works in Durrës, Plazh, Golem and the Gulf of Lalzi. Knauf and Rigips moisture-resistant boards. Free measurement and quote: +355 68 858 0058.',
+      'Gypsum works in Durrës, Plazh, Golem and the Gulf of Lalzi. Knauf and Rigips moisture-resistant boards. Free measurement and quote on +355 68 858 0058.',
     h1: 'Gypsum Works Durrës',
     answer:
       'Torra Gips delivers gypsum works in Durrës, Plazh, Golem and the Gulf of Lalzi with Knauf and Rigips systems that resist coastal humidity, with free measurement and on-time handover.',
     cta: {
-      call: 'Call Now: +355 68 858 0058',
+      call: 'Call Now +355 68 858 0058',
       whatsapp: 'Send Your Floor Plan on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to send you my floor plan for gypsum works in Durrës.',
     },

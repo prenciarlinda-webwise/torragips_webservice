@@ -4,12 +4,12 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Punime Gipsi Tiranë - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Punime gipsi në Tiranë me materiale Knauf dhe Rigips për apartamente, vila dhe zyra. Matje falas në të gjitha lagjet. Telefononi: +355 68 858 0058.',
+      'Punime gipsi në Tiranë me materiale Knauf dhe Rigips për apartamente, vila dhe zyra. Matje falas në të gjitha lagjet. Telefononi në +355 68 858 0058.',
     h1: 'Punime Gipsi Tiranë',
     answer:
       'Torra Gips ofron punime gipsi në Tiranë me materiale origjinale Knauf dhe Rigips, me ekip të dedikuar në kryeqytet, matje falas brenda ditës dhe preventiv të saktë brenda 48 orësh.',
     cta: {
-      call: 'Telefono Tani: +355 68 858 0058',
+      call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
       whatsappMessage: "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për punime gipsi në Tiranë.",
     },
@@ -109,12 +109,12 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'Gypsum Works Tirana - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Gypsum works in Tirana with Knauf and Rigips materials for apartments, villas and offices. Free measurement in every neighborhood. Call: +355 68 858 0058.',
+      'Gypsum works in Tirana with Knauf and Rigips materials for apartments, villas and offices. Free measurement in every neighborhood. Call +355 68 858 0058.',
     h1: 'Gypsum Works Tirana',
     answer:
       'Torra Gips delivers gypsum works in Tirana with original Knauf and Rigips materials, a dedicated team in the capital, same-day free measurement and an exact quote within 48 hours.',
     cta: {
-      call: 'Call Now: +355 68 858 0058',
+      call: 'Call Now +355 68 858 0058',
       whatsapp: 'Send Your Floor Plan on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to send you my floor plan for gypsum works in Tirana.',
     },

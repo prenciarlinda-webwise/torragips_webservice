@@ -29,14 +29,19 @@ export default function VideoShowcase({ locale, category, limit = 8 }: Props) {
 
   const title = (v: ShortVideo) => (isSq ? v.titleSq : v.titleEn);
   const heading = isSq ? 'Punët tona në video' : 'Our work on video';
-  const intro = isSq
-    ? 'Shikoni punime reale gipsi, tavane dhe lyerje nga kantieret tona në Tiranë dhe Durrës.'
-    : 'Watch real gypsum, ceiling and painting work from our job sites in Tirana and Durrës.';
+  const intro =
+    category === 'gips'
+      ? isSq
+        ? 'Shikoni punime reale gipsi dhe tavane nga kantieret tona në Tiranë dhe Durrës.'
+        : 'Watch real gypsum and ceiling work from our job sites in Tirana and Durrës.'
+      : isSq
+        ? 'Shikoni punime reale gipsi, tavane dhe lyerje nga kantieret tona në Tiranë dhe Durrës.'
+        : 'Watch real gypsum, ceiling and painting work from our job sites in Tirana and Durrës.';
 
   const schema = videos.map((v) => ({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    name: `${title(v)} | Torra Gips`,
+    name: `${title(v)} - Torra Gips`,
     description: isSq
       ? `${v.titleSq} nga Torra Gips, Tiranë dhe Durrës.`
       : `${v.titleEn} by Torra Gips, Tirana and Durrës.`,
