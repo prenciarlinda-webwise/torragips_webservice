@@ -61,13 +61,13 @@ export default async function AboutPage({ params }: Props) {
     {
       title: isAlbanian ? 'Ekip Profesional' : 'Professional Team',
       description: isAlbanian
-        ? 'Mjeshtër me përvojë të gjatë, të trajnuar për çdo lloj projekti komercial ose rezidencial.'
+        ? 'Mjeshtra me përvojë të gjatë, të trajnuar për çdo lloj projekti komercial ose rezidencial.'
         : 'Experienced craftsmen trained for any type of commercial or residential project.',
     },
     {
       title: isAlbanian ? 'Afate të Respektuara' : 'Deadlines Respected',
       description: isAlbanian
-        ? 'Punojmë sipas orarit tuaj, edhe natën dhe fundjavë për projekte komerciale.'
+        ? 'Punojmë sipas orarit tuaj, edhe natën dhe në fundjavë për projekte komerciale.'
         : 'We work according to your schedule, even nights and weekends for commercial projects.',
     },
     {
@@ -122,7 +122,7 @@ export default async function AboutPage({ params }: Props) {
               </p>
               <p className="copy mb-6 max-w-2xl">
                 {isAlbanian
-                  ? 'Ekipi ynë përbëhet nga mjeshtër me përvojë të gjatë, të trajnuar në teknikat më moderne dhe të pajisur me mjetet më të avancuara. Përdorim vetëm materiale cilësore nga prodhuesit më të njohur si Knauf dhe Rigips.'
+                  ? 'Ekipi ynë përbëhet nga mjeshtra me përvojë të gjatë, të trajnuar në teknikat më moderne dhe të pajisur me mjetet më të avancuara. Përdorim vetëm materiale cilësore nga prodhuesit më të njohur si Knauf dhe Rigips.'
                   : 'Our team consists of experienced craftsmen trained in the latest techniques and equipped with the most advanced tools. We use only quality materials from renowned manufacturers like Knauf and Rigips.'}
               </p>
               <p className="copy max-w-2xl">

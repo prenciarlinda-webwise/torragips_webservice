@@ -6,10 +6,10 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Patinim Muresh - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Patinim profesional për mure dhe tavane me cilësi Q3 dhe Q4. Sipërfaqe perfekte gati për lyerje, pa pluhur. Preventiv falas në +355 68 858 0058.',
-    h1: 'Patinim Muresh dhe Tavanesh',
+      'Patinim muresh në standardin Q3 dhe Q4, me zmerilim me vakum pa pluhur dhe kontroll me dritë anësore. Preventiv falas brenda 48 orësh në +355 68 858 0058.',
+    h1: 'Patinim Muresh',
     answer:
-      'Torra Gips kryen patinim profesional të mureve dhe tavaneve me standardin Q3 dhe Q4, me zmerilim me vakum pa pluhur dhe preventiv falas brenda 48 orësh.',
+      'Torra Gips kryen patinim muresh dhe tavanesh në Tiranë dhe Durrës sipas standardeve evropiane Q3 dhe Q4. Zmerilojmë me makina me vakum pa pluhur dhe kontrollojmë çdo sipërfaqe me dritë anësore përpara lyerjes. Matja në objekt është falas dhe merrni preventiv falas brenda 48 orësh.',
     cta: {
       call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Kërko Matje Falas në WhatsApp',
@@ -17,100 +17,117 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
     },
     sections: [
       {
-        title: 'Llojet e Patinimit që Realizojmë',
+        title: 'Llojet e Patinimit të Mureve',
         paragraphs: [
-          'Patinimi është faza vendimtare që përcakton se si do të duket muri pasi të ndizen dritat. Edhe boja më e shtrenjtë nuk mbulon dot valëzimet, gropat apo gjurmët e mallës nëse patinimi nuk është ekzekutuar me saktësi. Ekipi ynë aplikon sisteme të plota patinimi për apartamente, vila, zyra dhe objekte komerciale.',
+          'Patinimi është faza që përcakton si duket muri pasi ndizen dritat. Edhe boja më e mirë nuk i mbulon valëzimet, gropat apo gjurmët e mallës nëse patinimi nuk është ekzekutuar me saktësi. Torra Gips e zgjedh sistemin e patinimit sipas bazës së murit dhe ndriçimit që do të bjerë mbi të.',
         ],
         items: [
           {
             title: 'Patinim me Makinë Airless',
-            text: 'Për sipërfaqe të mëdha, pallate të reja, zyra dhe ambiente biznesi përdorim patinimin me makinë Airless. Sprucimi mekanik garanton trashësi uniforme të materialit në të gjithë murin, shpejtësi tre herë më të lartë se puna tradicionale dhe lidhje më të fortë me bazën. Pasi materiali aplikohet me presion, nivelohet me spatulat profesionale fleksibël (skimming blades) për një sipërfaqe plotësisht të rrafshët.',
+            text: 'Në sipërfaqe të mëdha, pallate të reja dhe ambiente biznesi e aplikojmë patinën me makinë airless. Sprucimi mekanik jep trashësi të njëtrajtshme të materialit në të gjithë murin dhe lidhje më të fortë me bazën. Pas aplikimit, materiali nivelohet me spatula të gjera fleksible derisa sipërfaqja të dalë plotësisht e rrafshët.',
             image: `${IMG}/patinimi-i-mureve-1.webp`,
-            alt: 'Patinim muresh me makinë Airless',
+            alt: 'Korridor me mure të patinuara gati për lyerje',
           },
           {
-            title: 'Patinimi i Mureve të Suvasë dhe Gipsit',
-            text: 'Muret e reja të suvatuara kërkojnë përgatitje të ndryshme nga pllakat e gipsit. Për muret me suva aplikojmë fillimisht astar fiksues (primer) që rregullon thithjen e ujit, më pas vendosim shtresën e parë niveluese (gips-patinë) dhe dy shtresa finale stukoje të imët. Për muret dhe tavanet e reja nga [punimet e gipsit](/), trajtojmë fillimisht fugat me shirit letre mikroperforuar dhe stukim elastik, pastaj kalojmë në patinimin e plotë të sipërfaqes për të eliminuar çdo ndryshim teksture mes pllakës dhe bashkimit.',
+            title: 'Patinim mbi Pllaka Gipsi',
+            text: 'Te muret dhe tavanet e reja nga [punimet e gipsit](/) trajtojmë së pari fugat me shirit letre të mikroperforuar dhe Knauf Uniflott. Më pas patinojmë të gjithë sipërfaqen, që tekstura e pllakës dhe e fugës të mos dallohen pas lyerjes. Kokat e vidave mbyllen me dy duar stuko përpara shtresës finale.',
             image: `${IMG}/patinimi-i-mureve-2.webp`,
-            alt: 'Patinim i mureve të suvasë dhe gipsit',
+            alt: 'Fuga të stukuara mbi pllaka gipsi përpara patinimit',
           },
           {
-            title: 'Riparim Plasaritjesh dhe Rikonstruksion Muresh të Vjetra',
-            text: 'Në apartamentet ekzistuese ku muret kanë çarje, lagështi të tharë ose shtresa të vjetra boje që po bien, nuk patinojmë kurrë mbi sipërfaqe të pasigurta. Kruajmë pjesët e shkëputura, hapim plasaritjet në formë V, vendosim rrjetë fibre xhami kundër çarjeve dhe aplikojmë astar kuarci ose lidhës para patinimit final. Kjo parandalon rishfaqjen e plasaritjeve pas disa muajsh.',
+            title: 'Riparim Plasaritjesh',
+            text: 'Në apartamentet ekzistuese nuk patinojmë kurrë mbi sipërfaqe të pasigurta. Kruajmë pjesët e shkëputura, i hapim plasaritjet në formë V, vendosim rrjetë fibre xhami dhe aplikojmë astar lidhës përpara patinimit. Kjo parandalon rishfaqjen e plasaritjeve pas disa muajsh.',
             image: `${IMG}/patinimi-i-mureve-3.webp`,
-            alt: 'Riparim plasaritjesh para patinimit',
+            alt: 'Mur me fuga të stukuara pranë dritares gjatë përgatitjes',
           },
           {
-            title: 'Zmerilim Mekanik me Vakum dhe Kontroll me Dritë Anësore',
-            text: 'Pas tharjes së shtresës finale, kryejmë zmerilimin me makina profesionale të lidhura me thithës industrial pluhuri (vakum). Ky proces mban ambientin të pastër dhe garanton lëmim uniform. Çdo mur dhe tavan kontrollohet me llambë anësore (grazing light) për të korrigjuar edhe mikro-defektet më të vogla përpara se të fillojë faza e lyerjes.',
+            title: 'Zmerilim me Vakum pa Pluhur',
+            text: 'Pas tharjes së shtresës finale zmerilojmë me makina të lidhura me thithës industrial pluhuri. Pluhuri i stukos thithet në burim dhe nuk përhapet në dhomat e tjera, në mobilie apo në sistemin e kondicionimit. Zmerilimi mekanik jep lëmim të njëtrajtshëm, pa gjurmët rrethore të letrës zmerile të dorës.',
             image: `${IMG}/patinimi-i-mureve-4.webp`,
-            alt: 'Zmerilim mekanik i patinimit me vakum',
+            alt: 'Mure gipsi të stukuara në kat të lartë përpara zmerilimit',
           },
         ],
       },
       {
-        title: 'Standardet e Patinimit (Q3 vs Q4) dhe Afatet',
+        title: 'Standardet e Patinimit Q3 dhe Q4',
+        paragraphs: [
+          'Nivelet Q1 deri në Q4 janë klasifikimi evropian i cilësisë së sipërfaqes mbi pllaka gipsi. Sa më i lartë niveli, aq më pak defekte duken nën dritë anësore.',
+        ],
         table: {
-          head: ['Standardi i Finiturës', 'Përshkrimi Teknik', 'Ku Rekomandohet', 'Afati Mesatar (Apartament 2+1)'],
+          head: ['Standardi', 'Çfarë Përfshin', 'Ku Rekomandohet', 'Afati Mesatar në Apartament 2+1'],
           rows: [
-            ['Standardi Q2', 'Stukim i bashkimeve të gipsit dhe vidave', 'Mure ku vendoset letër muri e trashë ose veshje druri', '1 - 2 ditë pune'],
-            ['Standardi Q3', 'Patinim i plotë me 2 shtresa dhe zmerilim', 'Mure standarde për bojë plastike mat', '3 - 4 ditë pune'],
-            ['Standardi Q4 (Ekstra)', 'Patinim 3-shtresor me stuko finale dhe kontroll me dritë anësore', 'Mure me ndriçim LED anësor, bojëra saten dhe dekorative', '4 - 5 ditë pune'],
-            ['Patinim me Makinë Airless', 'Aplikim mekanik i njëtrajtshëm në sipërfaqe të mëdha', 'Zyra, hotele, komplekse banimi dhe vila', 'Sipas sipërfaqes (m²)'],
+            ['Q2', 'Stukim i fugave dhe i kokave të vidave', 'Mure që vishen me letër muri të trashë ose pllaka', '1 deri në 2 ditë pune'],
+            ['Q3', 'Patinim i plotë me 2 shtresa dhe zmerilim', 'Mure për bojë mat në dhoma me dritë të shpërndarë', '3 deri në 4 ditë pune'],
+            ['Q4', 'Patinim me 3 shtresa dhe kontroll me dritë anësore', 'Mure me shirita LED, dritare të mëdha ose bojë saten', '4 deri në 5 ditë pune'],
           ],
         },
+      },
+      {
+        title: 'Kontrolli me Dritë Anësore',
+        paragraphs: [
+          'Një mur që duket i rrafshët nën dritën e ditës mund të tregojë valëzime sapo ndizet një shirit LED në tavan. Për këtë arsye, përpara dorëzimit kalojmë një llambë paralel me sipërfaqen e çdo muri dhe tavani.',
+          'Çdo hije që nxjerr llamba shënohet me laps, stukohet dhe zmerilohet sërish. Ky kontroll është pjesë e standardit Q4 dhe e zbatojmë në çdo mur ku projekti parashikon ndriçim LED anësor ose kanale drite.',
+        ],
+      },
+      {
+        title: 'Përgatitja e Mureve të Jashtme',
+        paragraphs: [
+          'Fasadat nuk patinohen me stuko të brendshme. Për muret e jashtme pastrojmë sipërfaqen nga boja e vjetër e shkëputur, mbyllim plasaritjet me material elastik dhe nivelojmë me stuko çimentoje për eksterier.',
+          'Mbi këtë bazë aplikohet astari depërtues dhe boja e fasadës, e cila përshkruhet te faqja [lyerje shtëpie](/lyerje/).',
+        ],
       },
       {
         title: 'Procesi i Punës për Patinim Muresh',
         steps: [
           {
-            title: 'Inspektimi i Bazës dhe Matja Falas',
-            text: 'Verifikojmë gjendjen e suvasë, lagështinë e murit dhe drejtësinë e këndeve me lazer për të zgjedhur sistemin e duhur të patinimit.',
+            title: 'Inspektimi i Bazës',
+            text: 'Vijmë falas në objekt, kontrollojmë gjendjen e suvasë, lagështinë e murit dhe drejtësinë e këndeve dhe zgjedhim standardin Q3 ose Q4.',
           },
           {
             title: 'Mbrojtja e Ambientit',
-            text: 'Mbulojmë dyshemetë, kornizat e dritareve dhe dyert me najlon dhe shirit mbrojtës për të shmangur njollat e stukos.',
+            text: 'Mbulojmë dyshemetë, kornizat e dritareve dhe dyert me najlon dhe shirit mbrojtës kundër njollave të stukos.',
           },
           {
-            title: 'Aplikimi Shtresor dhe Këndoret',
-            text: 'Vendosim këndore alumini ose PVC në çdo cep të ekspozuar për mbrojtje nga goditjet, aplikojmë astarin dhe shtresat e patinimit duke respektuar kohën e tharjes mes tyre.',
+            title: 'Aplikimi i Shtresave',
+            text: 'Vendosim këndore alumini ose PVC në çdo cep të ekspozuar, aplikojmë astarin dhe shtresat e patinës, duke respektuar kohën e tharjes mes tyre.',
           },
           {
-            title: 'Zmerilimi dhe Dorëzimi',
-            text: 'Lëmojmë sipërfaqen me vakum, kontrollojmë me dritë anësore dhe e dorëzojmë objektin plotësisht gati për [lyerje shtëpie](/lyerje/).',
+            title: 'Dorëzimi për Lyerje',
+            text: 'Zmerilojmë me vakum, kontrollojmë me dritë anësore dhe e dorëzojmë sipërfaqen gati për [lyerje shtëpie](/lyerje/).',
           },
         ],
-      },
-      {
-        title: 'Zonat ku Kryejmë Patinim',
-        paragraphs: [
-          'Operojmë me ekipe të dedikuara për patinim në Tiranë dhe Durrës, si dhe marrim përsipër projekte të mëdha në të gjithë Shqipërinë.',
-          'Në Tiranë punojmë në Bllok, Qendër, Komunën e Parisit, Astir, Don Bosko, Yzberisht, Fresk, Porcelan, Ali Demi, Laprakë, Kombinat, Kashar, Kamëz dhe Farkë. Në Durrës punojmë në Qendër, Currila, Shkozet, Plazh, Golem, Qerret dhe Gjirin e Lalzit.',
+        after: [
+          'Patinimi matet në m² të sipërfaqes reale të mureve dhe tavaneve. Si ndërtohet oferta shpjegohet te faqja [çmime gipsi](/cmime/).',
         ],
       },
     ],
     faq: {
-      title: 'Pyetje të Shpeshta për Patinimin',
+      title: 'Pyetje të Shpeshta për Patinim Muresh',
       items: [
         {
           question: 'Cili është ndryshimi mes patinimit Q3 dhe Q4?',
           answer:
-            'Standardi Q3 jep një sipërfaqe të lëmuar e të mjaftueshme për bojëra normale mat. Standardi Q4 përfshin një shtresë shtesë stukoje ekstra të imët dhe kontroll me dritë anësore, i domosdoshëm për mure ku bie dritë direkte nga shiritat LED ose dritare të mëdha.',
+            'Patinimi Q3 jep një sipërfaqe të lëmuar, të mjaftueshme për bojë mat në dhoma me dritë të shpërndarë. Patinimi Q4 shton një shtresë të tretë stukoje të imët dhe kontrollin me dritë anësore, i nevojshëm për mure ku bie dritë nga shirita LED ose dritare të mëdha.',
         },
         {
           question: 'Sa kohë duhet të thahet patinimi përpara lyerjes?',
           answer:
-            'Në kushte normale temperature dhe ajrosjeje, patinimi thahet plotësisht brenda 24 deri në 48 orësh. Lyerja nuk duhet të fillojë kurrë mbi patinë të lagur sepse shkakton fryrje të bojës.',
+            'Në kushte normale temperature dhe ajrosjeje, patinimi thahet plotësisht brenda 24 deri në 48 orësh. Lyerja nuk fillon kurrë mbi patinë të lagur, sepse boja fryhet dhe njolloset.',
         },
         {
-          question: 'A përdorni materiale të gatshme (në kovë) apo pluhur?',
+          question: 'A bën pluhur zmerilimi i patinimit?',
           answer:
-            'Për shtresën e parë mbushëse përdorim materiale profesionale pluhur (Knauf, Rigips ose Semin) për fortësi mekanike, ndërsa për shtresën finale përdorim stuko të gatshme ekstra të imët që jep lëmim si pasqyrë.',
+            'Torra Gips zmerilon me makina të lidhura me thithës industrial, që e thithin pluhurin e stukos në burim. Dyshemetë, dyert dhe dritaret mbulohen paraprakisht me najlon mbrojtës.',
         },
         {
-          question: 'Si mund të marr një preventiv për patinimin e mureve?',
+          question: 'A patinohet i gjithë muri apo vetëm fugat e gipsit?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë faktorët që ndikojnë në ofertë, vizitoni faqen e [çmimeve](/cmime/).',
+            'Vetëm stukimi i fugave i përgjigjet standardit Q2 dhe mjafton nën letër muri të trashë ose pllaka. Për mure që lyhen, Torra Gips patinon të gjithë sipërfaqen në standardin Q3 ose Q4, që fugat të mos duken pas lyerjes.',
+        },
+        {
+          question: 'Si mund të marr një preventiv për patinim muresh?',
+          answer:
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Pas matjes falas në objekt, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).',
         },
       ],
     },
@@ -119,10 +136,10 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'Wall Plastering Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Professional plastering for walls and ceilings to Q3 and Q4 quality. Perfect surfaces ready for painting, dust-free. Free quote on +355 68 858 0058.',
+      'Wall plastering to the Q3 and Q4 standard, with dust-free vacuum sanding and a raking light check. Free quote within 48 hours on +355 68 858 0058.',
     h1: 'Wall Plastering Albania',
     answer:
-      'Torra Gips delivers professional wall and ceiling plastering to the Q3 and Q4 standard, with dust-free vacuum sanding and a free quote within 48 hours.',
+      'Torra Gips carries out wall and ceiling plastering in Tirana and Durrës to the European Q3 and Q4 standards. We sand with dust-free vacuum machines and check every surface with raking light before painting. The on-site measurement is free and you receive a free quote within 48 hours.',
     cta: {
       call: 'Call Now +355 68 858 0058',
       whatsapp: 'Request a Free Measurement on WhatsApp',
@@ -130,100 +147,117 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
     },
     sections: [
       {
-        title: 'Types of Plastering We Deliver',
+        title: 'Types of Wall Plastering',
         paragraphs: [
-          'Plastering is the decisive phase that determines how a wall looks once the lights are on. Even the most expensive paint cannot hide waves, dents or trowel marks if the plastering is not executed precisely. Our team applies complete plastering systems for apartments, villas, offices and commercial buildings.',
+          'Plastering is the phase that decides how a wall looks once the lights are on. Even the best paint cannot hide waves, dents or trowel marks if the plastering was not carried out precisely. Torra Gips chooses the plastering system based on the wall base and the lighting that will fall on it.',
         ],
         items: [
           {
             title: 'Airless Machine Plastering',
-            text: 'For large surfaces, new apartment blocks, offices and business premises we use Airless machine plastering. Mechanical spraying guarantees uniform material thickness across the whole wall, three times the speed of traditional work and a stronger bond with the base. Once the material is applied under pressure, it is leveled with flexible professional skimming blades for a perfectly flat surface.',
+            text: 'On large surfaces, new apartment blocks and business premises we apply the skim with an Airless machine. Mechanical spraying gives a uniform material thickness across the whole wall and a stronger bond with the base. After application, the material is leveled with wide flexible blades until the surface is completely flat.',
             image: `${IMG}/patinimi-i-mureve-1.webp`,
-            alt: 'Wall plastering with an Airless machine',
+            alt: 'Corridor with plastered walls ready for painting',
           },
           {
-            title: 'Plastering Rendered and Gypsum Walls',
-            text: 'New rendered walls need different preparation from gypsum boards. On rendered walls we first apply a fixing primer that regulates water absorption, then a first leveling coat (gypsum skim) and two fine finishing coats. For new walls and ceilings from [gypsum works](/en/), we first treat the joints with micro-perforated paper tape and elastic compound, then skim the full surface to eliminate any texture difference between board and joint.',
+            title: 'Plastering over Gypsum Boards',
+            text: 'On new walls and ceilings from [gypsum works](/en/) we first treat the joints with micro-perforated paper tape and Knauf Uniflott. We then skim the whole surface, so the texture of board and joint cannot be told apart after painting. Screw heads are closed with two coats of compound before the final layer.',
             image: `${IMG}/patinimi-i-mureve-2.webp`,
-            alt: 'Plastering rendered and gypsum walls',
+            alt: 'Filled joints on gypsum boards before plastering',
           },
           {
-            title: 'Crack Repair and Renovation of Old Walls',
-            text: 'In existing apartments where walls have cracks, dried damp or old peeling paint layers, we never plaster over unsound surfaces. We scrape off loose areas, open cracks in a V shape, embed anti-crack fiberglass mesh and apply quartz or bonding primer before the final skim. This prevents cracks from reappearing after a few months.',
+            title: 'Crack Repair',
+            text: 'In existing apartments we never plaster over unsound surfaces. We scrape off loose areas, open the cracks in a V shape, embed fiberglass mesh and apply a bonding primer before plastering. This prevents the cracks from reappearing after a few months.',
             image: `${IMG}/patinimi-i-mureve-3.webp`,
-            alt: 'Crack repair before plastering',
+            alt: 'Wall with filled joints next to a window during preparation',
           },
           {
-            title: 'Mechanical Vacuum Sanding and Grazing Light Inspection',
-            text: 'Once the final coat has dried, we sand with professional machines connected to an industrial dust extractor (vacuum). This keeps the space clean and guarantees an even finish. Every wall and ceiling is checked with a grazing light to correct even the smallest micro-defects before the painting phase begins.',
+            title: 'Dust-Free Vacuum Sanding',
+            text: 'Once the final coat has dried we sand with machines connected to an industrial dust extractor. The compound dust is captured at the source and does not spread to other rooms, furniture or the air-conditioning system. Mechanical sanding gives an even finish, without the circular marks of hand sandpaper.',
             image: `${IMG}/patinimi-i-mureve-4.webp`,
-            alt: 'Mechanical vacuum sanding of plastered walls',
+            alt: 'Filled gypsum walls on an upper floor before sanding',
           },
         ],
       },
       {
-        title: 'Plastering Standards (Q3 vs Q4) and Timelines',
+        title: 'The Q3 and Q4 Plastering Standards',
+        paragraphs: [
+          'Levels Q1 to Q4 are the European classification of surface quality on gypsum boards. The higher the level, the fewer defects show under raking light.',
+        ],
         table: {
-          head: ['Finish Standard', 'Technical Description', 'Recommended For', 'Average Timeline (2-Bedroom Apartment)'],
+          head: ['Standard', 'What It Includes', 'Recommended For', 'Average Timeline in a 2-Bedroom Apartment'],
           rows: [
-            ['Q2 standard', 'Filling of gypsum joints and screws', 'Walls receiving heavy wallpaper or wood cladding', '1 - 2 working days'],
-            ['Q3 standard', 'Full 2-coat skim with sanding', 'Standard walls for matt emulsion paint', '3 - 4 working days'],
-            ['Q4 standard (Extra)', '3-coat skim with finishing compound and grazing light check', 'Walls with grazing LED light, satin and decorative paints', '4 - 5 working days'],
-            ['Airless machine plastering', 'Uniform mechanical application on large surfaces', 'Offices, hotels, residential complexes and villas', 'By surface area (m²)'],
+            ['Q2', 'Filling of joints and screw heads', 'Walls covered with heavy wallpaper or tiles', '1 to 2 working days'],
+            ['Q3', 'Full 2-coat skim with sanding', 'Walls for matt paint in rooms with diffused light', '3 to 4 working days'],
+            ['Q4', '3-coat skim with a raking light check', 'Walls with LED strips, large windows or satin paint', '4 to 5 working days'],
           ],
         },
+      },
+      {
+        title: 'The Raking Light Check',
+        paragraphs: [
+          'A wall that looks flat in daylight can show waves as soon as an LED strip in the ceiling is switched on. For that reason, before handover we pass a lamp parallel to the surface of every wall and ceiling.',
+          'Every shadow the lamp reveals is marked in pencil, filled and sanded again. This check is part of the Q4 standard and we apply it on every wall where the project includes side LED lighting or light channels.',
+        ],
+      },
+      {
+        title: 'Preparing Exterior Walls',
+        paragraphs: [
+          'Facades are not plastered with interior compound. On exterior walls we clean off loose old paint, close cracks with an elastic filler and level with an exterior cement-based compound.',
+          'A penetrating primer and the facade paint go over this base, as described on our [house painting](/en/painting/) page.',
+        ],
       },
       {
         title: 'Our Wall Plastering Process',
         steps: [
           {
-            title: 'Base Inspection and Free Measurement',
-            text: 'We check the condition of the render, the wall moisture and the straightness of corners with a laser to choose the right plastering system.',
+            title: 'Base Inspection',
+            text: 'We visit the property for free, check the condition of the render, the wall moisture and the straightness of the corners and choose the Q3 or Q4 standard.',
           },
           {
             title: 'Protecting the Space',
-            text: 'We cover floors, window frames and doors with plastic sheeting and protective tape to avoid compound stains.',
+            text: 'We cover floors, window frames and doors with plastic sheeting and protective tape against compound stains.',
           },
           {
-            title: 'Layered Application and Corner Beads',
-            text: 'We fit aluminium or PVC corner beads on every exposed edge for impact protection, then apply the primer and plaster coats, respecting the drying time between them.',
+            title: 'Applying the Coats',
+            text: 'We fit aluminium or PVC corner beads on every exposed edge, then apply the primer and the skim coats, respecting the drying time between them.',
           },
           {
-            title: 'Sanding and Handover',
-            text: 'We sand the surface with vacuum extraction, check it with grazing light and hand over the property fully ready for [house painting](/en/painting/).',
+            title: 'Handover for Painting',
+            text: 'We sand with vacuum extraction, check with raking light and hand the surface over ready for [house painting](/en/painting/).',
           },
         ],
-      },
-      {
-        title: 'Where We Carry Out Plastering',
-        paragraphs: [
-          'We operate dedicated plastering teams in Tirana and Durrës, and we take on large projects across Albania.',
-          'In Tirana we work in Blloku, the Center, Komuna e Parisit, Astir, Don Bosko, Yzberisht, Fresku, Porcelan, Ali Demi, Laprakë, Kombinat, Kashar, Kamëz and Farkë. In Durrës we work in the Center, Currila, Shkozet, Plazh, Golem, Qerret and the Gulf of Lalzi.',
+        after: [
+          'Plastering is measured in m² of real wall and ceiling surface. How a quote is built is explained on our [gypsum works prices](/en/pricing/) page.',
         ],
       },
     ],
     faq: {
-      title: 'Frequently Asked Questions About Plastering',
+      title: 'Frequently Asked Questions About Wall Plastering',
       items: [
         {
           question: 'What is the difference between Q3 and Q4 plastering?',
           answer:
-            'The Q3 standard gives a smooth surface suitable for normal matt paints. The Q4 standard adds an extra coat of extra-fine compound and a grazing light check, essential for walls hit by direct light from LED strips or large windows.',
+            'Q3 plastering gives a smooth surface that is sufficient for matt paint in rooms with diffused light. Q4 plastering adds a third coat of fine compound and the raking light check, needed for walls lit by LED strips or large windows.',
         },
         {
           question: 'How long does plaster need to dry before painting?',
           answer:
-            'In normal temperature and ventilation conditions, plaster dries fully within 24 to 48 hours. Painting should never start on wet plaster because it causes the paint to blister.',
+            'In normal temperature and ventilation conditions, plaster dries fully within 24 to 48 hours. Painting never starts on wet plaster, because the paint blisters and stains.',
         },
         {
-          question: 'Do you use ready-mixed (bucket) or powder materials?',
+          question: 'Does sanding the plaster create dust?',
           answer:
-            'For the first filling coat we use professional powder materials (Knauf, Rigips or Semin) for mechanical strength, while for the final coat we use extra-fine ready-mixed compound that gives a mirror-smooth finish.',
+            'Torra Gips sands with machines connected to an industrial extractor, which capture the compound dust at the source. Floors, doors and windows are covered with protective sheeting beforehand.',
+        },
+        {
+          question: 'Is the whole wall plastered or only the gypsum joints?',
+          answer:
+            'Filling only the joints corresponds to the Q2 standard and is enough under heavy wallpaper or tiles. For walls that will be painted, Torra Gips skims the whole surface to the Q3 or Q4 standard, so the joints do not show after painting.',
         },
         {
           question: 'How can I get a quote for wall plastering?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. To see the factors that affect the quote, visit our [pricing](/en/pricing/) page.',
+            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. After the free on-site measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
         },
       ],
     },

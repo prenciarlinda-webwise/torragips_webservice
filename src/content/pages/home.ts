@@ -6,10 +6,10 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Punime Gipsi - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Punime gipsi me materiale Knauf dhe Rigips për shtëpi, zyra dhe objekte komerciale. Matje dhe preventiv falas. Telefononi në +355 68 858 0058.',
+      'Punime gipsi me pllaka Knauf dhe Rigips 12.5mm dhe profile 0.6mm. Matje në objekt dhe preventiv falas brenda 48 orësh. Telefononi +355 68 858 0058.',
     h1: 'Punime Gipsi',
     answer:
-      'Torra Gips realizon punime gipsi me materiale të certifikuara Knauf dhe Rigips, me matje në vend dhe preventiv falas brenda 48 orësh.',
+      'Torra Gips realizon punime gipsi në Tiranë, Durrës dhe në të gjithë Shqipërinë, me pllaka Knauf dhe Rigips 12.5mm mbi profile të zinkuara 0.6mm. Montojmë tavane të varura, mure ndarëse dhe veshje muresh, me matje me lazer në objektin tuaj dhe preventiv falas brenda 48 orësh.',
     cta: {
       call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
@@ -18,78 +18,103 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
     sections: [
       {
         id: 'llojet-e-punimeve',
-        title: 'Llojet e Punimeve të Gipsit që Realizojmë',
+        title: 'Llojet e Punimeve të Gipsit',
         paragraphs: [
-          'Ekipi ynë ekzekuton sisteme të plota të ndërtimit të thatë për apartamente, vila private, zyra, klinika, hotele dhe objekte komerciale. Çdo projekt realizohet duke respektuar normat teknike të montimit, pa improvizime në konstruksion apo në materiale.',
+          'Torra Gips ekzekuton sisteme të plota të ndërtimit të thatë për apartamente, vila private, zyra, klinika, hotele dhe objekte komerciale. Çdo konstruksion montohet sipas normave teknike të prodhuesit, me profile 0.6mm dhe pllaka origjinale 12.5mm, pa improvizime në strukturë apo në materiale.',
         ],
         items: [
           {
             title: 'Tavane të Varura me Gips',
-            text: 'Montojmë tavane të varura të sheshta, akustike dhe me struktura të përforcuara. Përdorim profile metalike të zinkuara me trashësi 0.6mm (UD dhe CD) dhe varëse me fiksim të sigurt në soletë, duke eliminuar rrezikun e lëshimit ose çarjes me kalimin e kohës. Për banja, kuzhina dhe ambiente me lagështi të lartë aplikojmë pllaka gipsi jeshile (H2) rezistente ndaj ujit, ndërsa për zyra dhe lokale instalojmë panele akustike që thithin zhurmën.',
+            text: 'Montojmë tavane të varura të sheshta mbi profile metalike të zinkuara UD dhe CD me trashësi 0.6mm. Varëset fiksohen në soletë me upa metalike dhe distanca e profileve mbajtëse nuk kalon 50cm, gjë që eliminon lëshimin dhe çarjet me kalimin e kohës. Pllaka Knauf ose Rigips 12.5mm vidhoset në mënyrë të kryqëzuar dhe çdo hapje për spote, grila ajrimi apo kapakë inspektimi pritet sipas projektit elektrik.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-4.webp`,
             alt: 'Tavan i varur me gips me hapje për spote',
           },
           {
-            title: 'Punime Gipsi për Sallone dhe Ndriçim LED',
-            text: 'Salloni është hapësira ku saktësia e montimit duket menjëherë. Realizojmë tavane dekorative me nivele, kanale të fshehura për shirita LED, profile hije (shadow gap) rreth perimetrit të murit, kuti të fshehura për perde dhe mure televizori me gips. Çdo kënd dhe bashkim nivelohet me lazer 360 gradë dhe përforcohet me këndore alumini ose letre me metal, në mënyrë që drita anësore e LED-it të mos nxjerrë asnjë defekt.',
+            title: 'Tavane Dekorative me LED',
+            text: 'Realizojmë tavane me nivele, kanale të fshehura për shirita LED, profile hije (shadow gap) rreth perimetrit dhe kuti të fshehura për perde. Çdo kënd nivelohet me lazer 360 gradë dhe përforcohet me këndore alumini, sepse drita anësore e LED-it nxjerr në pah çdo valëzim të sipërfaqes. Kanalet LED dhe kutitë e perdeve maten në metër linear dhe pozicionohen bashkë me elektricistin përpara mbylljes së tavanit.',
             image: '/images/gallery/tavan-gipsi-dekorativ-kaseta-1.jpeg',
-            alt: 'Punime gipsi për sallon me ndriçim LED të fshehur',
+            alt: 'Tavan dekorativ gipsi me kaseta gjatë montimit',
           },
           {
-            title: 'Mure Ndarëse me Gips dhe Izolim Akustik e Termik',
-            text: 'Ndërtojmë mure ndarëse me gips që zëvendësojnë plotësisht muraturën tradicionale me tullë, me peshë më të ulët dhe izolim shumë më të lartë. Konstruksioni realizohet me profile CW dhe UW (50mm, 75mm ose 100mm), shirit akustik izolues në të gjithë perimetrin, mbushje me lesh guri me dendësi të lartë dhe veshje me pllakë gipsi të dyfishtë 12.5mm nga të dyja anët. Ky sistem garanton qetësi maksimale mes dhomave të gjumit, zyrave dhe ambienteve shëndetësore.',
+            title: 'Mure Ndarëse me Gips',
+            text: 'Ndërtojmë mure ndarëse me gips që zëvendësojnë muraturën me tullë, me peshë shumë më të ulët mbi soletë dhe montim disa herë më të shpejtë. Konstruksioni realizohet me profile CW dhe UW 50mm, 75mm ose 100mm, me shirit izolues në të gjithë perimetrin dhe pllakë 12.5mm nga të dyja anët. Brenda murit kalojnë pa prerje tubat elektrikë dhe hidraulikë, ndërsa kasat e dyerve përforcohen me profile UA.',
             image: '/images/gallery/tavan-gipsi-korridor-profil-led-1.jpeg',
-            alt: 'Tavan dhe mure gipsi në korridor me kanal për profil LED',
+            alt: 'Mure dhe tavan gipsi në korridor me kanal për profil LED',
           },
           {
-            title: 'Veshje Muresh me Gips dhe Sisteme Kundër Zjarrit',
-            text: 'Për mure të shtrembra prej betoni ose tulle, aplikojmë veshje me konstruksion metalik (kartonxhesi) dhe izolim termik të brendshëm, duke krijuar sipërfaqe plotësisht të drejta gati për finiturë. Për ambiente komerciale, kafaze shkallësh, dhoma teknike dhe oxhaqe montojmë pllaka gipsi të kuqe (DF) rezistente ndaj zjarrit, të certifikuara sipas standardeve evropiane të sigurisë.',
+            title: 'Veshje Muresh me Gips',
+            text: 'Për mure të shtrembra prej betoni ose tulle aplikojmë veshje me konstruksion metalik, e njohur edhe si kartonxhes. Veshja krijon një sipërfaqe plotësisht të drejtë, fsheh instalimet dhe lë hapësirë për izolim pas pllakës. Mbi të njëjtin konstruksion montojmë edhe mure televizori, niçe të ndriçuara dhe panele dekorative 3D.',
             image: '/images/gallery/panele-3d-mur-dekorativ-led-1.jpeg',
-            alt: 'Veshje muresh me gips në objekt komercial',
+            alt: 'Mur dekorativ me panele 3D dhe ndriçim LED anësor',
           },
         ],
       },
       {
-        title: 'Specifikimet Teknike, Materialet dhe Afatet',
+        title: 'Sistemet Speciale të Gipsit',
+        paragraphs: [
+          'Pllaka standarde e bardhë nuk mjafton për çdo ambient. Sipas funksionit të dhomës, Torra Gips zgjedh pllakën dhe izolimin që i përgjigjen lagështirës, zjarrit, nxehtësisë ose zhurmës.',
+        ],
+        items: [
+          {
+            title: 'Sisteme Kundër Lagështirës (H2)',
+            text: 'Në banja, kuzhina, lavanderi dhe kate përdhese montojmë pllaka gipsi jeshile H2, të impregnuara kundër lagështirës. Pllaka H2 thith shumë më pak ujë se pllaka standarde dhe montohet mbi profile të zinkuara, me vida të trajtuara kundër ndryshkut.',
+          },
+          {
+            title: 'Sisteme Kundër Zjarrit (DF)',
+            text: 'Për kafaze shkallësh, dhoma teknike, kanale oxhaqesh dhe ambiente komerciale montojmë pllaka gipsi të kuqe DF, me bërthamë të përforcuar me fibra xhami. Konstruksioni ndërtohet me një ose dy shtresa pllake, sipas klasës së rezistencës ndaj zjarrit që kërkon projekti.',
+          },
+          {
+            title: 'Izolim Termik me Lesh Guri',
+            text: 'Veshja e mureve të jashtme nga brenda me lesh guri 5cm ose 10cm ul humbjet e nxehtësisë në dimër dhe nxehjen e ambientit në verë. Leshi i gurit vendoset mes profileve pa lënë boshllëqe dhe mbulohet me pllakë gipsi 12.5mm.',
+          },
+          {
+            title: 'Izolim Akustik me Pllakë të Dyfishtë',
+            text: 'Mes dhomave të gjumit, zyrave dhe ambienteve shëndetësore ndërtojmë mure me lesh guri me dendësi të lartë, shirit akustik perimetral dhe pllakë të dyfishtë 12.5mm nga secila anë. Ky sistem ul ndjeshëm kalimin e zërit në krahasim me një mur me një shtresë pllake.',
+          },
+        ],
+      },
+      {
+        title: 'Specifikimet Teknike të Punimeve të Gipsit',
         table: {
-          head: ['Lloji i Punimit', 'Pllaka e Gipsit', 'Konstruksioni dhe Izolimi', 'Afati Mesatar (Apartament 2+1)'],
+          head: ['Lloji i Punimit', 'Pllaka e Gipsit', 'Konstruksioni', 'Afati Mesatar në Apartament 2+1'],
           rows: [
-            ['Tavan i varur i thjeshtë', 'Knauf / Rigips 12.5mm (E bardhë)', 'Profile UD/CD 0.6mm + varëse', '3 - 4 ditë pune'],
-            ['Tavan dekorativ me ndriçim LED', 'Knauf / Rigips 12.5mm', 'Profile të dyfishta + kanal LED', '5 - 7 ditë pune'],
-            ['Tavan për banjo dhe kuzhinë', 'Pllakë jeshile kundër lagështirës (H2)', 'Profile antikorrozion', '1 - 2 ditë pune'],
-            ['Mur ndarës me izolim akustik', 'Pllakë e dyfishtë 12.5mm', 'Profile CW/UW + Lesh Guri + Shirit akustik', '4 - 6 ditë pune'],
-            ['Sistem kundër zjarrit', 'Pllakë e kuqe (DF) 12.5mm / 15mm', 'Konstruksion i certifikuar + Lesh Guri', 'Sipas projektit'],
+            ['Tavan i varur i sheshtë', 'Knauf ose Rigips 12.5mm e bardhë', 'Profile UD dhe CD 0.6mm me varëse', '3 deri në 4 ditë pune'],
+            ['Tavan dekorativ me LED', 'Knauf ose Rigips 12.5mm', 'Profile të dyfishta me kanal LED', '5 deri në 7 ditë pune'],
+            ['Tavan për banjë dhe kuzhinë', 'Pllakë jeshile H2 kundër lagështirës', 'Profile të zinkuara antikorrozion', '1 deri në 2 ditë pune'],
+            ['Mur ndarës me izolim akustik', 'Pllakë e dyfishtë 12.5mm', 'Profile CW dhe UW me lesh guri', '4 deri në 6 ditë pune'],
+            ['Sistem kundër zjarrit', 'Pllakë e kuqe DF 12.5mm ose 15mm', 'Konstruksion i certifikuar me lesh guri', 'Sipas projektit'],
           ],
         },
         after: [
-          'Cilësia e një punimi gipsi nuk varet vetëm nga pllaka, por nga materialet e bashkimit. Për mbushjen e fugave përdorim stukim profesional (Knauf Uniflott ose Fugenfüller) të kombinuar me shirit letre mikroperforuar ose fibre xhami, duke parandaluar plasaritjet në nyjet e tavanit.',
+          'Cilësia e një punimi gipsi varet po aq nga bashkimet sa nga pllaka. Fugat i mbushim me Knauf Uniflott ose Fugenfüller dhe i përforcojmë me shirit letre të mikroperforuar ose shirit fibre xhami, që nyjet e tavanit të mos plasariten.',
         ],
       },
       {
-        title: 'Si Funksionon Procesi i Punës me Torra Gips',
+        title: 'Procesi i Punës me Torra Gips',
         steps: [
           {
-            title: 'Matja me Lazer dhe Kontrolli Teknik',
-            text: 'Ekipi ynë vjen falas në objektin tuaj, mat me saktësi sipërfaqet dhe kontrollon lartësitë, tubacionet e kondicionimit dhe pikën e instalimeve elektrike.',
+            title: 'Matja me Lazer në Objekt',
+            text: 'Vijmë falas në objektin tuaj, matim sipërfaqet me lazer dhe kontrollojmë lartësitë, tubacionet e kondicionimit dhe pikat e instalimeve elektrike.',
           },
           {
-            title: 'Preventivi i Detajuar brenda 48 Orësh',
-            text: 'Përgatisim ofertën e qartë me listën e materialeve Knauf/Rigips dhe afatin e saktë të përfundimit, pa kosto të fshehura.',
+            title: 'Preventivi Brenda 48 Orësh',
+            text: 'Brenda 48 orësh merrni preventivin e ndarë zë për zë, me listën e materialeve Knauf ose Rigips dhe datën e fillimit e të dorëzimit.',
           },
           {
-            title: 'Montimi dhe Koordinimi në Kantier',
-            text: 'Punojmë në koordinim të plotë me elektricistin dhe hidraulikun tuaj, duke lënë hapjet ekzakte për spote, shirita LED, grila ajrimi dhe kasa dyersh.',
+            title: 'Montimi në Kantier',
+            text: 'Punojmë në koordinim me elektricistin dhe hidraulikun tuaj dhe lëmë hapjet ekzakte për spote, shirita LED, grila ajrimi dhe kasa dyersh.',
           },
           {
-            title: 'Kontrolli Final dhe Dorëzimi i Pastër',
-            text: 'Përpara dorëzimit verifikojmë çdo nivel dhe bashkim me dritë anësore dhe pastrojmë mbetjet e punës, duke e lënë objektin gati për fazën e [patinimit](/patinim/) dhe [lyerjes](/lyerje/).',
+            title: 'Dorëzimi i Pastër',
+            text: 'Përpara dorëzimit kontrollojmë çdo nivel dhe bashkim me dritë anësore dhe largojmë mbetjet, që objekti të jetë gati për [patinim muresh](/patinim/) dhe [lyerje shtëpie](/lyerje/).',
           },
         ],
       },
       {
         title: 'Zonat e Shërbimit',
         paragraphs: [
-          'Operojmë me ekipe të dedikuara për [punime gipsi në Tiranë](/punime-gipsi-tirane/) dhe [punime gipsi në Durrës](/punime-gipsi-durres/), si dhe marrim përsipër projekte rezidenciale e komerciale në të gjithë Shqipërinë.',
+          'Torra Gips nuk ka zyrë pritjeje. Vijmë ne në objektin tuaj për matje, me ekipe të dedikuara për [punime gipsi në Tiranë](/punime-gipsi-tirane/) dhe [punime gipsi në Durrës](/punime-gipsi-durres/), si dhe për projekte rezidenciale e komerciale në të gjithë Shqipërinë.',
+          'Për të kuptuar si llogaritet oferta, njësitë e matjes dhe llojet e preventivit, shikoni faqen [çmime gipsi](/cmime/).',
         ],
       },
     ],
@@ -99,27 +124,27 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Cilin material përdorni për punime gipsi, Knauf apo Rigips?',
           answer:
-            'Punojmë me të dy sistemet e certifikuara, Knauf dhe Rigips. Zgjedhja bëhet sipas specifikimit të projektit tuaj ose preferencës së arkitektit, duke garantuar gjithmonë material origjinal me trashësi 12.5mm.',
+            'Torra Gips punon me të dy sistemet e certifikuara, Knauf dhe Rigips. Zgjedhja bëhet sipas specifikimit të projektit tuaj ose preferencës së arkitektit, gjithmonë me pllakë origjinale 12.5mm dhe profile 0.6mm.',
         },
         {
-          question: 'Pse çahen shpesh tavanet e gipsit dhe si e parandaloni këtë?',
+          question: 'Pse çahen tavanet e gipsit dhe si e parandaloni këtë?',
           answer:
-            'Çarjet ndodhin kur përdoren profile të holla (0.4mm), kur vidat vendosen në distanca të gabuara ose kur fugat mbushen pa shirit përforcues. Ne përdorim profile 0.6mm, montim të kryqëzuar dhe shirit letre me stukim elastik për të eliminuar çdo çarje.',
+            'Tavanet e gipsit çahen kur përdoren profile të holla 0.4mm, kur vidat vendosen në distanca të gabuara ose kur fugat mbushen pa shirit përforcues. Torra Gips përdor profile 0.6mm, montim të kryqëzuar të pllakave dhe shirit letre me Knauf Uniflott në çdo fugë.',
         },
         {
           question: 'Sa ditë zgjat montimi i gipsit në një apartament 2+1?',
           answer:
-            'Për një apartament standard 2+1, montimi i plotë i tavaneve të varura, kutive të perdeve dhe mureve ndarëse përfundon mesatarisht brenda 4 deri në 7 ditë pune.',
+            'Në një apartament standard 2+1, montimi i plotë i tavaneve të varura, kutive të perdeve dhe mureve ndarëse përfundon mesatarisht brenda 4 deri në 7 ditë pune.',
         },
         {
-          question: 'A realizoni punime gipsi edhe me materialin tuaj, edhe vetëm me krah pune?',
+          question: 'A realizoni punime gipsi vetëm me krah pune?',
           answer:
-            'Po. Mund të furnizojmë të gjithë paketën e materialeve direkt në objekt me çmime shumice, ose të kryejmë vetëm montimin profesional me materialet e siguruara nga ju.',
+            'Po. Torra Gips mund të furnizojë të gjithë paketën e materialeve direkt në objekt, ose të kryejë vetëm montimin profesional me materialet e siguruara nga ju.',
         },
         {
           question: 'Si mund të marr një preventiv për punime gipsi?',
           answer:
-            'Telefononi direkt në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë faktorët që ndikojnë në ofertë, vizitoni faqen e [çmimeve](/cmime/).',
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Pas matjes falas në objekt, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).',
         },
       ],
     },
@@ -128,10 +153,10 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'Gypsum Works Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Gypsum works with Knauf and Rigips materials for homes, offices and commercial buildings. Free measurement and quote. Call +355 68 858 0058.',
+      'Gypsum works with Knauf and Rigips 12.5mm boards on 0.6mm profiles. On-site measurement and a free quote within 48 hours. Call +355 68 858 0058.',
     h1: 'Gypsum Works Albania',
     answer:
-      'Torra Gips delivers gypsum works with certified Knauf and Rigips materials, with on-site measurement and a free quote within 48 hours.',
+      'Torra Gips delivers gypsum works in Tirana, Durrës and across Albania, with Knauf and Rigips 12.5mm boards on 0.6mm galvanized profiles. We install suspended ceilings, partition walls and wall linings, with a laser measurement at your property and a free quote within 48 hours.',
     cta: {
       call: 'Call Now +355 68 858 0058',
       whatsapp: 'Send Your Floor Plan on WhatsApp',
@@ -140,78 +165,103 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
     sections: [
       {
         id: 'llojet-e-punimeve',
-        title: 'Types of Gypsum Works We Deliver',
+        title: 'Types of Gypsum Works',
         paragraphs: [
-          'Our team builds complete drywall systems for apartments, private villas, offices, clinics, hotels and commercial buildings. Every project follows the technical installation standards, with no improvisation in the framing or the materials.',
+          'Torra Gips builds complete drywall systems for apartments, private villas, offices, clinics, hotels and commercial buildings. Every frame is installed to the manufacturer’s technical standards, with 0.6mm profiles and original 12.5mm boards, with no improvisation in the structure or the materials.',
         ],
         items: [
           {
             title: 'Suspended Gypsum Ceilings',
-            text: 'We install flat, acoustic and reinforced suspended ceilings. We use 0.6mm galvanized metal profiles (UD and CD) and hangers securely fixed to the slab, eliminating the risk of sagging or cracking over time. For bathrooms, kitchens and high-humidity spaces we fit green moisture-resistant (H2) gypsum boards, while for offices and venues we install sound-absorbing acoustic panels.',
+            text: 'We install flat suspended ceilings on 0.6mm galvanized UD and CD metal profiles. The hangers are fixed to the slab with metal anchors and the carrying profiles are spaced no more than 50cm apart, which removes sagging and cracking over time. The Knauf or Rigips 12.5mm board is screwed in a staggered pattern and every opening for spotlights, ventilation grilles or inspection hatches is cut to the electrical plan.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-4.webp`,
             alt: 'Flat suspended gypsum ceiling with recessed spotlight cutouts',
           },
           {
-            title: 'Gypsum Works for Living Rooms and LED Lighting',
-            text: 'The living room is where installation accuracy shows immediately. We build multi-level decorative ceilings, hidden LED strip channels, shadow gap profiles around the wall perimeter, concealed curtain pockets and gypsum TV walls. Every corner and joint is leveled with a 360-degree laser and reinforced with aluminium or metal-paper corner beads, so the grazing LED light reveals no defects.',
+            title: 'Decorative LED Ceilings',
+            text: 'We build multi-level ceilings, hidden channels for LED strips, shadow gap profiles around the perimeter and concealed curtain pockets. Every corner is leveled with a 360-degree laser and reinforced with aluminium corner beads, because the raking light of the LED shows every wave in the surface. LED channels and curtain pockets are measured per linear meter and positioned with the electrician before the ceiling is closed.',
             image: '/images/gallery/tavan-gipsi-dekorativ-kaseta-1.jpeg',
-            alt: 'Living room gypsum ceiling with hidden LED lighting',
+            alt: 'Decorative coffered gypsum ceiling during installation',
           },
           {
-            title: 'Gypsum Partition Walls with Acoustic and Thermal Insulation',
-            text: 'We build gypsum partition walls that fully replace traditional brick masonry, with lower weight and far better insulation. The framing uses CW and UW profiles (50mm, 75mm or 100mm), acoustic sealing tape around the entire perimeter, high-density rock wool infill and double 12.5mm gypsum boards on both sides. This system delivers maximum quiet between bedrooms, offices and healthcare spaces.',
+            title: 'Gypsum Partition Walls',
+            text: 'We build gypsum partition walls that replace brick masonry, with far less weight on the slab and installation several times faster. The framing uses 50mm, 75mm or 100mm CW and UW profiles, sealing tape around the whole perimeter and a 12.5mm board on both sides. Electrical and plumbing pipes run inside the wall without chasing, and door frames are reinforced with UA profiles.',
             image: '/images/gallery/tavan-gipsi-korridor-profil-led-1.jpeg',
-            alt: 'Gypsum ceiling and walls in a corridor with a channel for an LED profile',
+            alt: 'Gypsum walls and ceiling in a corridor with a channel for an LED profile',
           },
           {
-            title: 'Gypsum Wall Lining and Fire-Resistant Systems',
-            text: 'For uneven concrete or brick walls, we apply metal-framed drywall lining with internal thermal insulation, creating perfectly straight surfaces ready for finishing. For commercial spaces, stairwells, technical rooms and chimneys we install red fire-resistant (DF) gypsum boards, certified to European safety standards.',
+            title: 'Gypsum Wall Lining',
+            text: 'For uneven concrete or brick walls we apply a metal-framed drywall lining. The lining creates a perfectly straight surface, hides the services and leaves room for insulation behind the board. On the same framing we also build TV walls, lit niches and decorative 3D panels.',
             image: '/images/gallery/panele-3d-mur-dekorativ-led-1.jpeg',
-            alt: 'Gypsum wall lining in a commercial building',
+            alt: 'Decorative wall with 3D panels and side LED lighting',
           },
         ],
       },
       {
-        title: 'Technical Specifications, Materials and Timelines',
+        title: 'Special Gypsum Systems',
+        paragraphs: [
+          'A standard white board is not enough for every room. Depending on what the room is used for, Torra Gips chooses the board and insulation that deal with moisture, fire, heat or noise.',
+        ],
+        items: [
+          {
+            title: 'Moisture-Resistant Systems (H2)',
+            text: 'In bathrooms, kitchens, laundry rooms and ground floors we install green H2 gypsum boards, impregnated against moisture. The H2 board absorbs far less water than a standard board and is fitted on galvanized profiles with rust-treated screws.',
+          },
+          {
+            title: 'Fire-Resistant Systems (DF)',
+            text: 'For stairwells, technical rooms, chimney shafts and commercial spaces we install red DF gypsum boards with a glass-fiber reinforced core. The framing is built with one or two board layers, depending on the fire resistance class the project requires.',
+          },
+          {
+            title: 'Thermal Insulation with Rock Wool',
+            text: 'Lining external walls from the inside with 5cm or 10cm rock wool reduces heat loss in winter and overheating in summer. The rock wool is fitted between the profiles without gaps and covered with a 12.5mm gypsum board.',
+          },
+          {
+            title: 'Acoustic Insulation with Double Boards',
+            text: 'Between bedrooms, offices and healthcare rooms we build walls with high-density rock wool, perimeter acoustic tape and a double 12.5mm board on each side. This system clearly reduces sound transfer compared with a single-layer wall.',
+          },
+        ],
+      },
+      {
+        title: 'Technical Specifications of Gypsum Works',
         table: {
-          head: ['Type of Work', 'Gypsum Board', 'Framing and Insulation', 'Average Timeline (2-Bedroom Apartment)'],
+          head: ['Type of Work', 'Gypsum Board', 'Framing', 'Average Timeline in a 2-Bedroom Apartment'],
           rows: [
-            ['Simple suspended ceiling', 'Knauf / Rigips 12.5mm (white)', 'UD/CD 0.6mm profiles + hangers', '3 - 4 working days'],
-            ['Decorative ceiling with LED lighting', 'Knauf / Rigips 12.5mm', 'Double profiles + LED channel', '5 - 7 working days'],
-            ['Bathroom and kitchen ceiling', 'Green moisture-resistant board (H2)', 'Anti-corrosion profiles', '1 - 2 working days'],
-            ['Partition wall with acoustic insulation', 'Double 12.5mm board', 'CW/UW profiles + rock wool + acoustic tape', '4 - 6 working days'],
-            ['Fire-resistant system', 'Red (DF) board 12.5mm / 15mm', 'Certified framing + rock wool', 'Per project'],
+            ['Flat suspended ceiling', 'Knauf or Rigips 12.5mm white', 'UD and CD 0.6mm profiles with hangers', '3 to 4 working days'],
+            ['Decorative LED ceiling', 'Knauf or Rigips 12.5mm', 'Double profiles with LED channel', '5 to 7 working days'],
+            ['Bathroom and kitchen ceiling', 'Green H2 moisture-resistant board', 'Galvanized anti-corrosion profiles', '1 to 2 working days'],
+            ['Partition wall with acoustic insulation', 'Double 12.5mm board', 'CW and UW profiles with rock wool', '4 to 6 working days'],
+            ['Fire-resistant system', 'Red DF board 12.5mm or 15mm', 'Certified framing with rock wool', 'Per project'],
           ],
         },
         after: [
-          'The quality of gypsum work depends not only on the board but on the jointing materials. For filling joints we use professional compound (Knauf Uniflott or Fugenfüller) combined with micro-perforated paper tape or fiberglass tape, preventing cracks at the ceiling joints.',
+          'The quality of gypsum work depends as much on the joints as on the board. We fill joints with Knauf Uniflott or Fugenfüller and reinforce them with micro-perforated paper tape or fiberglass tape, so the ceiling joints do not crack.',
         ],
       },
       {
-        title: 'How the Work Process with Torra Gips Works',
+        title: 'The Work Process with Torra Gips',
         steps: [
           {
-            title: 'Laser Measurement and Technical Check',
-            text: 'Our team visits your property for free, measures the surfaces precisely and checks ceiling heights, air-conditioning ducts and electrical points.',
+            title: 'Laser Measurement on Site',
+            text: 'We visit your property for free, measure the surfaces with a laser and check ceiling heights, air-conditioning ducts and electrical points.',
           },
           {
-            title: 'Detailed Quote within 48 Hours',
-            text: 'We prepare a clear quote with the list of Knauf/Rigips materials and the exact completion timeline, with no hidden costs.',
+            title: 'Quote Within 48 Hours',
+            text: 'Within 48 hours you receive an itemized quote with the list of Knauf or Rigips materials and the start and handover dates.',
           },
           {
-            title: 'Installation and On-Site Coordination',
-            text: 'We work in full coordination with your electrician and plumber, leaving exact openings for spotlights, LED strips, ventilation grilles and door frames.',
+            title: 'Installation on Site',
+            text: 'We work in coordination with your electrician and plumber and leave exact openings for spotlights, LED strips, ventilation grilles and door frames.',
           },
           {
-            title: 'Final Inspection and Clean Handover',
-            text: 'Before handover we check every level and joint with grazing light and clear away all work debris, leaving the property ready for the [plastering](/en/wall-plastering/) and [painting](/en/painting/) phase.',
+            title: 'Clean Handover',
+            text: 'Before handover we check every level and joint with raking light and clear the debris, so the property is ready for [wall plastering](/en/wall-plastering/) and [house painting](/en/painting/).',
           },
         ],
       },
       {
         title: 'Service Areas',
         paragraphs: [
-          'We operate dedicated teams for [gypsum works in Tirana](/en/gypsum-works-tirana/) and [gypsum works in Durrës](/en/gypsum-works-durres/), and we take on residential and commercial projects across Albania.',
+          'Torra Gips has no walk-in office. We come to your property to measure, with dedicated teams for [gypsum works in Tirana](/en/gypsum-works-tirana/) and [gypsum works in Durrës](/en/gypsum-works-durres/), and for residential and commercial projects across Albania.',
+          'To understand how a quote is calculated, the measurement units and the quote types, see our [gypsum works prices](/en/pricing/) page.',
         ],
       },
     ],
@@ -221,27 +271,27 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Which material do you use for gypsum works, Knauf or Rigips?',
           answer:
-            "We work with both certified systems, Knauf and Rigips. The choice follows your project specification or your architect's preference, always with original 12.5mm material.",
+            "Torra Gips works with both certified systems, Knauf and Rigips. The choice follows your project specification or your architect's preference, always with an original 12.5mm board and 0.6mm profiles.",
         },
         {
-          question: 'Why do gypsum ceilings often crack and how do you prevent it?',
+          question: 'Why do gypsum ceilings crack and how do you prevent it?',
           answer:
-            'Cracks happen when thin profiles (0.4mm) are used, when screws are placed at the wrong spacing or when joints are filled without reinforcing tape. We use 0.6mm profiles, cross-braced installation and paper tape with elastic compound to eliminate cracking.',
+            'Gypsum ceilings crack when thin 0.4mm profiles are used, when screws are placed at the wrong spacing or when joints are filled without reinforcing tape. Torra Gips uses 0.6mm profiles, staggered board installation and paper tape with Knauf Uniflott in every joint.',
         },
         {
           question: 'How many days does gypsum installation take in a 2-bedroom apartment?',
           answer:
-            'For a standard 2-bedroom apartment, full installation of suspended ceilings, curtain pockets and partition walls is completed on average within 4 to 7 working days.',
+            'In a standard 2-bedroom apartment, full installation of suspended ceilings, curtain pockets and partition walls is completed on average within 4 to 7 working days.',
         },
         {
-          question: 'Do you do gypsum works with your own materials, or labor only?',
+          question: 'Do you carry out gypsum works as labor only?',
           answer:
-            'Yes, both. We can supply the full material package directly to the site at wholesale prices, or carry out only the professional installation with materials you provide.',
+            'Yes. Torra Gips can supply the full material package directly to the site, or carry out only the professional installation with materials you provide.',
         },
         {
           question: 'How can I get a quote for gypsum works?',
           answer:
-            'Call us directly on [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. To see the factors that affect the quote, visit our [pricing](/en/pricing/) page.',
+            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. After the free on-site measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
         },
       ],
     },

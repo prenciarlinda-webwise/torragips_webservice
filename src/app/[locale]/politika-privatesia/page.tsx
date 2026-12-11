@@ -53,7 +53,7 @@ export default async function PrivacyPolicyPage({ params }: Props) {
 
       <PageHeader title={t('title')} breadcrumbs={breadcrumbs}>
         <p className="mt-6 text-sm text-ink-500">
-          {t('lastUpdated')}: Janar 2024
+          {t('lastUpdated')}: janar 2024
         </p>
       </PageHeader>
 
@@ -75,9 +75,9 @@ export default async function PrivacyPolicyPage({ params }: Props) {
             <h2>2. Si e Përdorim Informacionin</h2>
             <p>Informacioni i mbledhur përdoret për:</p>
             <ul>
-              <li>Të ju kontaktuar në lidhje me kërkesën tuaj</li>
-              <li>Të ju ofruar informacion për shërbimet tona</li>
-              <li>Të ju dërguar oferta nëse keni shprehur interes</li>
+              <li>T&apos;ju kontaktuar në lidhje me kërkesën tuaj</li>
+              <li>T&apos;ju ofruar informacion për shërbimet tona</li>
+              <li>T&apos;ju dërguar oferta nëse keni shprehur interes</li>
             </ul>
 
             <h2>3. Ruajtja e të Dhënave</h2>

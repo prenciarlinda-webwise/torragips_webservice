@@ -4,10 +4,10 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Lyerje Shtëpie - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Lyerje shtëpie, apartamentesh dhe fasadash me bojëra Dulux, Jotun dhe Caparol. Ekzekutim i pastër dhe i shpejtë. Telefononi në +355 68 858 0058.',
-    h1: 'Lyerje Shtëpie dhe Fasadash',
+      'Lyerje shtëpie me bojëra Dulux, Jotun dhe Caparol, me mbrojtje të mobilieve dhe dorëzim të pastër. Preventiv falas brenda 48 orësh në +355 68 858 0058.',
+    h1: 'Lyerje Shtëpie',
     answer:
-      'Torra Gips ofron lyerje shtëpie, apartamentesh dhe fasadash me bojëra origjinale Dulux, Jotun dhe Caparol, me mbrojtje të plotë të mobiljeve dhe dorëzim të pastër brenda 2 deri në 3 ditësh.',
+      'Torra Gips kryen lyerje shtëpie në Tiranë dhe Durrës me bojëra origjinale Dulux, Jotun dhe Caparol. Lyejmë mure të brendshme me bojë të lashme dhe fasada me bojë silikoni, me mbrojtje të plotë të mobilieve dhe dorëzim të pastër. Matja është falas dhe merrni preventiv falas brenda 48 orësh.',
     cta: {
       call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Kërko Preventiv në WhatsApp',
@@ -15,100 +15,112 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
     },
     sections: [
       {
-        title: 'Shërbimet Tona të Lyerjes',
+        title: 'Llojet e Lyerjes së Shtëpisë',
         paragraphs: [
-          'Lyerja profesionale nuk është thjesht vendosja e një ngjyre mbi mur. Ajo kërkon përgatitje të saktë të bazës, zgjedhje të bojës së duhur për çdo ambient (banjo, kuzhinë, sallon apo fasadë) dhe aplikim pa gjurmë ruli apo pika mbi dysheme. Ekipi ynë kryen lyerje të brendshme dhe të jashtme me standarde të larta pastërtie.',
+          'Lyerja profesionale fillon me bazën, jo me ngjyrën. Ajo kërkon mur të përgatitur, bojën e duhur për çdo ambient dhe aplikim pa gjurmë ruli e pa pika mbi dysheme. Torra Gips zgjedh sistemin e bojës sipas funksionit të dhomës dhe ekspozimit të murit.',
         ],
         items: [
           {
-            title: 'Lyerje e Brendshme për Shtëpi dhe Apartamente',
-            text: 'Lyejmë mure dhe tavane me bojëra plastike, akrilike dhe super të lashme (washable) me mbulim të lartë dhe pa erë të rëndë (VOC i ulët). Për kuzhina dhe banja aplikojmë bojëra speciale kundër mykut dhe lagështirës. Përpara çdo pune mbulojmë parketin, pllakat, dritaret, prizat dhe mobiljet me plastmasë mbrojtëse dhe shirit letre preciz, në mënyrë që vijat mes tavanit dhe murit të dalin perfekte.',
+            title: 'Lyerje e Brendshme me Bojë të Lashme',
+            text: 'Muret dhe tavanet e brendshme i lyejmë me bojëra të lashme Dulux, Jotun ose Caparol, me mbulim të lartë dhe erë të lehtë. Boja e lashme pastrohet me leckë të njomë pa lënë njollë, prandaj e rekomandojmë për korridore, dhoma fëmijësh dhe sallone. Në banja dhe kuzhina aplikojmë bojë akrilike kundër mykut.',
             image: '/images/services/plastering/bedroom-finish.webp',
-            alt: 'Lyerje e brendshme e dhomës së gjumit',
+            alt: 'Dhomë gjumi me mure dhe tavan të lyer rishtas',
           },
           {
-            title: 'Lyerje Fasadash dhe Aplikim Grafiato',
-            text: 'Fasada e shtëpisë përballet çdo ditë me shiun, diellin e fortë dhe ndryshimet e temperaturës. Për lyerjen e jashtme përdorim bojëra silikoni dhe elastomere nga marka si Caparol dhe Jotun, të cilat lejojnë murin të marrë frymë ndërsa bllokojnë depërtimin e ujit. Realizojmë gjithashtu aplikimin e grafiatos dhe trajtimin e fasadave të vjetra me astar depërtues para lyerjes.',
+            title: 'Lyerje Fasade me Bojë Silikoni',
+            text: 'Fasada përballet çdo ditë me shiun, diellin dhe ndryshimet e temperaturës. Për muret e jashtme përdorim bojëra silikoni Caparol ose Jotun, që e lënë murin të marrë frymë ndërsa e largojnë ujin e shiut nga sipërfaqja. Fasadat e vjetra i trajtojmë më parë me astar depërtues, që boja e re të mos shkëputet.',
             image: '/images/services/gypsum/ngjyra-fasada-e-jashtme-1.webp',
-            alt: 'Lyerje fasade e jashtme',
+            alt: 'Fasadë vile e lyer me të bardhë dhe kafe',
           },
           {
-            title: 'Lyerje Komerciale me Makinë Airless',
-            text: 'Për zyra, dyqane, klinika, hotele dhe magazina ofrojmë lyerje me sprucim Airless. Kjo teknologji shpërndan bojën në mënyrë plotësisht të njëtrajtshme, pa lënë strukturën "lëkurë portokalli" të rulit tradicional. Për bizneset që nuk mund ta ndërpresin aktivitetin gjatë ditës, planifikojmë lyerjen edhe jashtë orarit zyrtar ose gjatë fundjavës.',
+            title: 'Lyerje me Makinë Airless',
+            text: 'Në zyra, dyqane, klinika, hotele dhe magazina lyejmë me sprucim airless. Makina e shpërndan bojën në mënyrë të njëtrajtshme, pa teksturën e rulit, dhe mbulon sipërfaqe të mëdha në pak kohë. Për bizneset që nuk mund ta ndërpresin aktivitetin, lyerjen e planifikojmë jashtë orarit të punës.',
             image: '/images/services/painting/commercial-exterior-1.webp',
-            alt: 'Lyerje komerciale me makinë Airless',
+            alt: 'Lyerje e fasadës së një objekti komercial në të zezë dhe të bardhë',
           },
           {
-            title: 'Lyerje Dekorative dhe Stukime Speciale',
-            text: 'Për mure fokale në sallone, dhoma gjumi ose recepsione biznesesh aplikojmë bojëra dekorative moderne (efekt betoni, efekt kadifeje, saten mat dhe kombinime dy-ngjyrëshe) mbi sipërfaqe të përgatitura më parë me [patinim muresh](/patinim/) në standardin Q4.',
+            title: 'Lyerje Dekorative',
+            text: 'Për mure fokale në sallone, dhoma gjumi dhe recepsione aplikojmë bojëra dekorative me efekt betoni, efekt kadifeje ose saten. Këto bojëra e nxjerrin në pah çdo defekt të bazës, prandaj aplikohen vetëm mbi mure të përgatitura me [patinim muresh](/patinim/) në standardin Q4.',
             image: '/images/services/plastering/ceiling-pendant.webp',
-            alt: 'Lyerje dekorative e murit fokal',
+            alt: 'Mur i lyer me ngjyrë të ngrohtë nën një llambadar të varur',
           },
         ],
       },
       {
-        title: 'Bojërat e Përdorura dhe Afatet e Lyerjes',
+        title: 'Sistemet e Bojërave sipas Ambientit',
         table: {
-          head: ['Lloji i Lyerjes', 'Sistemi i Bojrave', 'Numri i Duarve', 'Afati Mesatar'],
+          head: ['Ambienti', 'Sistemi i Bojës', 'Numri i Duarve', 'Afati Mesatar'],
           rows: [
-            ['Lyerje e brendshme (Apartament 2+1)', 'Dulux / Jotun / Caparol (E lashme)', '1 astar + 2 duar bojë', '2 - 3 ditë pune'],
-            ['Lyerje kundër lagështirës (Banjo / Kuzhinë)', 'Bojë akrilike antimyk', '1 astar + 2 duar bojë', '1 ditë pune'],
-            ['Lyerje me makinë Airless (Zyra / Biznese)', 'Bojë plastike / akrilike profesionale', '1 astar + 2 duar bojë', '1 - 3 ditë pune'],
-            ['Lyerje fasade (Vilë / Objekt)', 'Bojë silikoni kundër agjentëve atmosferikë', '1 astar + 2 duar bojë', '3 - 6 ditë pune'],
+            ['Mure të brendshme në apartament 2+1', 'Bojë e lashme Dulux, Jotun ose Caparol', '1 astar dhe 2 duar bojë', '2 deri në 3 ditë pune'],
+            ['Banjë dhe kuzhinë', 'Bojë akrilike kundër mykut', '1 astar dhe 2 duar bojë', '1 ditë pune'],
+            ['Zyra dhe ambiente biznesi', 'Bojë akrilike me makinë airless', '1 astar dhe 2 duar bojë', '1 deri në 3 ditë pune'],
+            ['Fasadë vile ose objekti', 'Bojë silikoni për eksterier', '1 astar depërtues dhe 2 duar bojë', '3 deri në 6 ditë pune'],
           ],
         },
+        after: [
+          'Astari nuk është i negociueshëm. Ai barazon thithjen e murit dhe bën që dy duart e bojës të mbulojnë njëtrajtësisht, pa njolla më të errëta mbi zonat e stukuara.',
+        ],
+      },
+      {
+        title: 'Mbrojtja e Mobilieve gjatë Lyerjes',
+        paragraphs: [
+          'Shumica e shtëpive lyhen të mobiluara. Mobiliet e mëdha i mbledhim në qendër të dhomës dhe i mbulojmë plotësisht me najlon, ndërsa parketin dhe pllakat i mbrojmë me karton dhe najlon të ngjitur në perimetër.',
+          'Dritaret, prizat, çelësat dhe kornizat e dyerve izolohen me shirit letre preciz, që vija mes murit dhe tavanit të dalë e drejtë. Kondicionerët dhe ndriçuesit mbulohen përpara se të hapet kova e parë e bojës.',
+          'Pas lyerjes i kthejmë mobiliet në vend dhe largojmë najlonin e përdorur, kovat bosh dhe çdo mbetje tjetër, që dhoma të jetë gati për përdorim që në mbrëmje.',
+        ],
       },
       {
         title: 'Procesi i Punës për Lyerje Shtëpie',
         steps: [
           {
-            title: 'Matja dhe Zgjedhja e Ngjyrave',
-            text: 'Vijmë falas në objekt për matje dhe ju ndihmojmë të zgjidhni tipin e bojës (mat, saten apo e lashme) sipas ndriçimit dhe funksionit të dhomës.',
+            title: 'Zgjedhja e Ngjyrave',
+            text: 'Vijmë falas në objekt për matje dhe ju ndihmojmë të zgjidhni bojën mat, saten ose të lashme sipas ndriçimit dhe funksionit të çdo dhome.',
           },
           {
-            title: 'Mbrojtja e Plotë e Ambientit',
-            text: 'Izolojmë dyshemetë, dyert, dritaret, kondicionerët dhe mobiljet para se të hapet kova e parë e bojës.',
+            title: 'Mbrojtja e Ambientit',
+            text: 'Izolojmë dyshemetë, dyert, dritaret, kondicionerët dhe mobiliet përpara se të fillojë puna.',
           },
           {
-            title: 'Përgatitja dhe Astarimi',
-            text: 'Kontrollojmë muret për gërvishtje të vogla, i stukojmë lokalisht, aplikojmë astarin fiksues për kapje maksimale dhe lyejmë me 2 deri në 3 duar bojë.',
+            title: 'Astarimi i Mureve',
+            text: 'Stukojmë lokalisht gërvishtjet e vogla, aplikojmë astarin fiksues dhe lyejmë me 2 duar bojë, ose me 3 kur kalohet nga ngjyrë e errët në të çelët.',
           },
           {
-            title: 'Pastrimi dhe Dorëzimi',
-            text: 'Heqim të gjitha shiritat dhe mbulesat mbrojtëse, pastrojmë ambientin dhe bëjmë kontrollin final së bashku me ju.',
+            title: 'Dorëzimi i Pastër',
+            text: 'Heqim shiritat dhe mbulesat, pastrojmë ambientin dhe bëjmë kontrollin final së bashku me ju, dhomë pas dhome.',
           },
         ],
-      },
-      {
-        title: 'Zonat ku Kryejmë Lyerje',
-        paragraphs: [
-          'Ekipet tona ofrojnë shërbim të shpejtë dhe të pastër për lyerje në Tiranë dhe Durrës, me matje falas në objekt.',
-          'Në Tiranë punojmë në Bllok, Qendër, Komunën e Parisit, Astir, Don Bosko, Yzberisht, Fresk, Porcelan, Ali Demi, Laprakë, Kombinat, Kashar, Kamëz dhe Farkë. Në Durrës punojmë në Qendër, Currila, Shkozet, Plazh, Golem, Qerret dhe Gjirin e Lalzit.',
+        after: [
+          'Lyerja është faza e fundit pas [punimeve të gipsit](/) dhe patinimit, dhe të tria mund të kryhen nga i njëjti ekip. Si llogaritet oferta shpjegohet te faqja [çmime gipsi](/cmime/).',
         ],
       },
     ],
     faq: {
-      title: 'Pyetje të Shpeshta për Lyerjen e Shtëpisë',
+      title: 'Pyetje të Shpeshta për Lyerje Shtëpie',
       items: [
         {
           question: 'Sa duar bojë duhen për një mbulim të plotë?',
           answer:
-            'Standardi profesional është 1 dorë astar fiksues dhe 2 duar bojë origjinale. Në rastet kur kalojmë nga një ngjyrë shumë e errët në të bardhë ose ngjyrë të çelët, aplikohet edhe dora e tretë për mbulim 100% uniform.',
+            'Standardi i Torra Gips është 1 dorë astar fiksues dhe 2 duar bojë. Kur kalohet nga një ngjyrë shumë e errët në të bardhë ose në ngjyrë të çelët, aplikohet edhe dora e tretë për mbulim të njëtrajtshëm.',
         },
         {
-          question: "A punoni me bojërat tuaja apo mund t'i blej vetë?",
+          question: 'Cila bojë është më e mirë, Dulux, Jotun apo Caparol?',
           answer:
-            'Punojmë në të dyja mënyrat. Mund të furnizojmë bojëra origjinale Dulux, Jotun dhe Caparol direkt nga distributori me çmime shumice, ose të kryejmë vetëm procesin e lyerjes me bojën e siguruar nga ju.',
+            'Të tria markat kanë linja profesionale për interier dhe eksterier. Torra Gips zgjedh produktin sipas ambientit, bojë të lashme për mure të brendshme, akrilike kundër mykut për banja dhe silikoni për fasada.',
         },
         {
-          question: 'A duhet të zbraz apartamentin para se të fillojë lyerja?',
+          question: 'A duhet të zbraz apartamentin përpara lyerjes?',
           answer:
-            'Nuk është e domosdoshme. Mjafton që mobiljet e mëdha të grumbullohen në qendër të dhomës, ku ekipi ynë i mbulon plotësisht me plastmasë mbrojtëse përpara fillimit të punës.',
+            'Jo. Mjafton që mobiliet e mëdha të mblidhen në qendër të dhomës, ku ekipi i Torra Gips i mbulon plotësisht me najlon mbrojtës përpara fillimit të punës.',
         },
         {
-          question: 'Si mund të marr një preventiv për lyerjen e shtëpisë?',
+          question: 'A mund ta blej bojën vetë?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni sipërfaqen dhe fotot e objektit në WhatsApp. Për më shumë detaje mbi llogaritjen e ofertës, vizitoni faqen e [çmimeve](/cmime/).',
+            'Po. Torra Gips punon si me paketë të plotë, ku furnizon bojërat origjinale Dulux, Jotun ose Caparol, ashtu edhe vetëm me krah pune, me bojën e siguruar nga ju.',
+        },
+        {
+          question: 'Si mund të marr një preventiv për lyerje shtëpie?',
+          answer:
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni sipërfaqen dhe fotot e objektit në WhatsApp. Pas matjes falas, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).',
         },
       ],
     },
@@ -117,10 +129,10 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'House Painting Albania - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'House, apartment and facade painting with Dulux, Jotun and Caparol paints. Clean and fast execution. Call +355 68 858 0058.',
+      'House painting with Dulux, Jotun and Caparol paints, with furniture protection and a clean handover. Free quote within 48 hours on +355 68 858 0058.',
     h1: 'House Painting Albania',
     answer:
-      'Torra Gips paints houses, apartments and facades with original Dulux, Jotun and Caparol paints, with full furniture protection and a clean handover within 2 to 3 days.',
+      'Torra Gips carries out house painting in Tirana and Durrës with original Dulux, Jotun and Caparol paints. We paint interior walls with washable paint and facades with silicone paint, with full furniture protection and a clean handover. The measurement is free and you receive a free quote within 48 hours.',
     cta: {
       call: 'Call Now +355 68 858 0058',
       whatsapp: 'Request a Quote on WhatsApp',
@@ -128,75 +140,82 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
     },
     sections: [
       {
-        title: 'Our Painting Services',
+        title: 'Types of House Painting',
         paragraphs: [
-          'Professional painting is not just putting a color on a wall. It takes precise base preparation, the right paint for each space (bathroom, kitchen, living room or facade) and application without roller marks or drips on the floor. Our team carries out interior and exterior painting to high standards of cleanliness.',
+          'Professional painting starts with the base, not the color. It needs a prepared wall, the right paint for each space and application without roller marks or drips on the floor. Torra Gips chooses the paint system based on what the room is used for and how exposed the wall is.',
         ],
         items: [
           {
-            title: 'Interior Painting for Houses and Apartments',
-            text: 'We paint walls and ceilings with emulsion, acrylic and super-washable paints with high coverage and no heavy smell (low VOC). For kitchens and bathrooms we apply special anti-mold and moisture-resistant paints. Before any work we cover parquet, tiles, windows, sockets and furniture with protective plastic and precise masking tape, so the lines between ceiling and wall come out perfect.',
+            title: 'Interior Painting with Washable Paint',
+            text: 'We paint interior walls and ceilings with washable Dulux, Jotun or Caparol paints, with high coverage and a light smell. Washable paint wipes clean with a damp cloth without leaving a mark, so we recommend it for corridors, children’s rooms and living rooms. In bathrooms and kitchens we apply anti-mold acrylic paint.',
             image: '/images/services/plastering/bedroom-finish.webp',
-            alt: 'Interior bedroom painting',
+            alt: 'Bedroom with freshly painted walls and ceiling',
           },
           {
-            title: 'Facade Painting and Graffiato Application',
-            text: 'A house facade faces rain, strong sun and temperature changes every day. For exterior painting we use silicone and elastomeric paints from brands such as Caparol and Jotun, which let the wall breathe while blocking water penetration. We also apply graffiato textured finishes and treat old facades with penetrating primer before painting.',
+            title: 'Facade Painting with Silicone Paint',
+            text: 'A facade faces rain, sun and temperature changes every day. On exterior walls we use Caparol or Jotun silicone paints, which let the wall breathe while shedding rainwater from the surface. We treat old facades with a penetrating primer first, so the new paint does not peel.',
             image: '/images/services/gypsum/ngjyra-fasada-e-jashtme-1.webp',
-            alt: 'Exterior facade painting',
+            alt: 'Villa facade painted in white and brown',
           },
           {
-            title: 'Commercial Painting with Airless Machines',
-            text: 'For offices, shops, clinics, hotels and warehouses we offer Airless spray painting. This technology spreads the paint perfectly evenly, without the "orange peel" texture of a traditional roller. For businesses that cannot pause during the day, we also schedule painting outside office hours or at weekends.',
+            title: 'Airless Machine Painting',
+            text: 'In offices, shops, clinics, hotels and warehouses we paint with Airless spraying. The machine spreads the paint evenly, without roller texture, and covers large surfaces in a short time. For businesses that cannot pause their activity, we schedule the painting outside working hours.',
             image: '/images/services/painting/commercial-exterior-1.webp',
-            alt: 'Commercial painting with an Airless machine',
+            alt: 'Painting the facade of a commercial building in black and white',
           },
           {
-            title: 'Decorative Painting and Special Finishes',
-            text: 'For feature walls in living rooms, bedrooms or business receptions we apply modern decorative paints (concrete effect, velvet effect, satin matt and two-tone combinations) on surfaces prepared beforehand with Q4 [wall plastering](/en/wall-plastering/).',
+            title: 'Decorative Painting',
+            text: 'For feature walls in living rooms, bedrooms and receptions we apply decorative paints with a concrete effect, velvet effect or satin finish. These paints show up every defect in the base, so they are applied only on walls prepared with Q4 [wall plastering](/en/wall-plastering/).',
             image: '/images/services/plastering/ceiling-pendant.webp',
-            alt: 'Decorative feature wall painting',
+            alt: 'Wall painted in a warm color under a pendant lamp',
           },
         ],
       },
       {
-        title: 'Paints Used and Painting Timelines',
+        title: 'Paint Systems by Space',
         table: {
-          head: ['Type of Painting', 'Paint System', 'Number of Coats', 'Average Timeline'],
+          head: ['Space', 'Paint System', 'Number of Coats', 'Average Timeline'],
           rows: [
-            ['Interior painting (2-bedroom apartment)', 'Dulux / Jotun / Caparol (washable)', '1 primer + 2 coats', '2 - 3 working days'],
-            ['Moisture-resistant painting (bathroom / kitchen)', 'Anti-mold acrylic paint', '1 primer + 2 coats', '1 working day'],
-            ['Airless machine painting (offices / businesses)', 'Professional emulsion / acrylic paint', '1 primer + 2 coats', '1 - 3 working days'],
-            ['Facade painting (villa / building)', 'Weather-resistant silicone paint', '1 primer + 2 coats', '3 - 6 working days'],
+            ['Interior walls in a 2-bedroom apartment', 'Washable Dulux, Jotun or Caparol paint', '1 primer and 2 coats', '2 to 3 working days'],
+            ['Bathroom and kitchen', 'Anti-mold acrylic paint', '1 primer and 2 coats', '1 working day'],
+            ['Offices and business premises', 'Acrylic paint with an Airless machine', '1 primer and 2 coats', '1 to 3 working days'],
+            ['Villa or building facade', 'Exterior silicone paint', '1 penetrating primer and 2 coats', '3 to 6 working days'],
           ],
         },
+        after: [
+          'The primer is not negotiable. It evens out the wall’s absorption and lets the two coats of paint cover uniformly, with no darker patches over filled areas.',
+        ],
+      },
+      {
+        title: 'Furniture Protection During Painting',
+        paragraphs: [
+          'Most homes are painted while furnished. We gather large furniture in the middle of the room and cover it completely with plastic sheeting, and we protect parquet and tiles with cardboard and sheeting taped around the perimeter.',
+          'Windows, sockets, switches and door frames are masked with precise paper tape, so the line between wall and ceiling comes out straight. Air conditioners and light fittings are covered before the first can of paint is opened.',
+          'After painting we move the furniture back and remove the used sheeting, empty cans and any other debris, so the room is ready to use the same evening.',
+        ],
       },
       {
         title: 'Our House Painting Process',
         steps: [
           {
-            title: 'Measurement and Color Selection',
-            text: 'We visit for free to measure and help you choose the paint type (matt, satin or washable) based on the lighting and function of each room.',
+            title: 'Color Selection',
+            text: 'We visit for free to measure and help you choose matt, satin or washable paint based on the lighting and use of each room.',
           },
           {
-            title: 'Full Protection of the Space',
-            text: 'We cover floors, doors, windows, air conditioners and furniture before the first can of paint is opened.',
+            title: 'Protecting the Space',
+            text: 'We mask and cover floors, doors, windows, air conditioners and furniture before work starts.',
           },
           {
-            title: 'Preparation and Priming',
-            text: 'We check the walls for small scratches, fill them locally, apply a fixing primer for maximum adhesion and paint with 2 to 3 coats.',
+            title: 'Priming the Walls',
+            text: 'We fill small scratches locally, apply the fixing primer and paint with 2 coats, or 3 when going from a dark color to a light one.',
           },
           {
-            title: 'Cleaning and Handover',
-            text: 'We remove all tapes and protective covers, clean the space and do the final inspection together with you.',
+            title: 'Clean Handover',
+            text: 'We remove the tapes and covers, clean the space and do the final inspection together with you, room by room.',
           },
         ],
-      },
-      {
-        title: 'Where We Carry Out Painting',
-        paragraphs: [
-          'Our teams offer a fast and clean painting service in Tirana and Durrës, with a free on-site measurement.',
-          'In Tirana we work in Blloku, the Center, Komuna e Parisit, Astir, Don Bosko, Yzberisht, Fresku, Porcelan, Ali Demi, Laprakë, Kombinat, Kashar, Kamëz and Farkë. In Durrës we work in the Center, Currila, Shkozet, Plazh, Golem, Qerret and the Gulf of Lalzi.',
+        after: [
+          'Painting is the last phase after [gypsum works](/en/) and plastering, and all three can be carried out by the same team. How a quote is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
         ],
       },
     ],
@@ -206,22 +225,27 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How many coats of paint are needed for full coverage?',
           answer:
-            'The professional standard is 1 coat of fixing primer and 2 coats of original paint. When going from a very dark color to white or a light color, a third coat is applied for 100% even coverage.',
+            'The Torra Gips standard is 1 coat of fixing primer and 2 coats of paint. When going from a very dark color to white or a light color, a third coat is applied for even coverage.',
         },
         {
-          question: 'Do you work with your own paints, or can I buy them myself?',
+          question: 'Which paint is best, Dulux, Jotun or Caparol?',
           answer:
-            'We work both ways. We can supply original Dulux, Jotun and Caparol paints directly from the distributor at wholesale prices, or carry out only the painting with paint you provide.',
+            'All three brands have professional lines for interiors and exteriors. Torra Gips chooses the product by space, washable paint for interior walls, anti-mold acrylic for bathrooms and silicone for facades.',
         },
         {
-          question: 'Do I need to empty the apartment before painting starts?',
+          question: 'Do I need to empty the apartment before painting?',
           answer:
-            'It is not necessary. It is enough to gather large furniture in the middle of the room, where our team fully covers it with protective plastic before work begins.',
+            'No. It is enough to gather large furniture in the middle of the room, where the Torra Gips team covers it completely with protective sheeting before work begins.',
+        },
+        {
+          question: 'Can I buy the paint myself?',
+          answer:
+            'Yes. Torra Gips works both as a full package, supplying original Dulux, Jotun or Caparol paints, and as labor only, with paint you provide.',
         },
         {
           question: 'How can I get a quote for house painting?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send the area and photos of the property on WhatsApp. For more detail on how the quote is calculated, visit our [pricing](/en/pricing/) page.',
+            'Call [+355 68 858 0058](tel:+355688580058) or send the area and photos of the property on WhatsApp. After the free measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
         },
       ],
     },

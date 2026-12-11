@@ -4,10 +4,10 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Punime Gipsi Tiranë - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Punime gipsi në Tiranë me materiale Knauf dhe Rigips për apartamente, vila dhe zyra. Matje falas në të gjitha lagjet. Telefononi në +355 68 858 0058.',
+      'Punime gipsi në Tiranë me pllaka Knauf dhe Rigips për apartamente, vila dhe zyra. Matje falas dhe preventiv brenda 48 orësh. Telefononi +355 68 858 0058.',
     h1: 'Punime Gipsi Tiranë',
     answer:
-      'Torra Gips ofron punime gipsi në Tiranë me materiale origjinale Knauf dhe Rigips, me ekip të dedikuar në kryeqytet, matje falas brenda ditës dhe preventiv të saktë brenda 48 orësh.',
+      'Torra Gips realizon punime gipsi në Tiranë për apartamente, vila dhe ambiente komerciale, me pllaka Knauf dhe Rigips 12.5mm mbi profile të zinkuara 0.6mm. Ekipi ynë vjen në çdo lagje të kryeqytetit për matje me lazer dhe ju dorëzon preventiv falas brenda 48 orësh.',
     cta: {
       call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
@@ -15,68 +15,83 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
     },
     sections: [
       {
-        title: 'Punime Gipsi në Tiranë për Apartamente, Vila dhe Biznese',
+        title: 'Punime Gipsi në Tiranë sipas Llojit të Objektit',
         paragraphs: [
-          'Ndërtimet e reja dhe rikonstruksionet në Tiranë kanë kërkesa teknike shumë specifike: apartamentet në pallatet e reja kërkojnë izolim të fortë akustik mes komshinjve dhe fshehje të tubacioneve të kondicionimit qendror, ndërsa pallatet ekzistuese në zonat qendrore kërkojnë nivelim të saktë të tavaneve dhe mureve të shtrembra. Ekipi ynë në Tiranë ekzekuton sisteme të plota të ndërtimit të thatë me standarde evropiane, duke respektuar rregullat e pallateve dhe oraret e qetësisë.',
+          'Objektet në Tiranë kanë kërkesa teknike që ndryshojnë nga lagjja në lagje. Apartamentet në pallatet e reja kërkojnë izolim akustik mes fqinjëve dhe fshehje të tubacioneve të kondicionimit qendror, vilat në periferi kanë tavane të larta dhe sipërfaqe të mëdha, ndërsa zyrat dhe klinikat duhet të dorëzohen pa ndërprerë aktivitetin.',
         ],
         items: [
           {
-            title: 'Tavane të Varura dhe Ndriçim LED në Pallatet e Reja të Tiranës',
-            text: 'Në komplekset e reja rezidenciale, tavani i varur me gips zgjidh njëkohësisht estetikën dhe funksionalitetin. Realizojmë tavane të sheshta me profile hije (shadow gap), kanale të fshehura për ndriçim LED, kuti të fshehura për perde dhe hapje teknike inspektimi për sistemet e kondicionimit (fan-coil ose chiller). Përdorim vetëm profile të zinkuara 0.6mm (UD/CD) dhe pllaka Knauf ose Rigips 12.5mm, të niveluara me lazer 360 gradë.',
+            title: 'Punime Gipsi për Apartamente',
+            text: 'Realizojmë punime gipsi për apartamente në çdo lagje të Tiranës. Montojmë tavane të sheshta me profile hije (shadow gap), kanale të fshehura për shirita LED dhe kuti perdesh. Lëmë kapakë inspektimi për njësitë fan-coil të kondicionimit qendror që kanë shumica e pallateve të reja. Përdorim profile UD dhe CD 0.6mm dhe pllaka 12.5mm, të niveluara me lazer 360 gradë.',
             image: '/images/gallery/tavan-gipsi-sallon-proces-1.jpeg',
-            alt: 'Punime gipsi në Tiranë: tavan i varur me ndriçim LED',
+            alt: 'Tavan i varur me gips në sallon gjatë montimit të profileve LED',
           },
           {
-            title: 'Izolim Akustik dhe Mure Ndarëse për Apartamente dhe Zyra',
-            text: 'Zhurma urbane dhe izolimi i dobët mes apartamenteve janë ndër problemet më të shpeshta në Tiranë. Ndërtojmë mure ndarëse dhe veshje akustike me konstruksion metalik të dyfishtë, shirit izolues perimetral, lesh guri me dendësi të lartë dhe pllakë gipsi të dyfishtë 12.5mm. Ky sistem përdoret gjerësisht për ndarje dhomash në apartamente, zyra korporatash, klinika dentare dhe ambiente shërbimi ku privatësia akustike është kritike.',
+            title: 'Izolim Akustik mes Apartamenteve',
+            text: 'Zhurma urbane dhe muret e holla mes apartamenteve janë ankesa më e shpeshtë e pronarëve në Tiranë. Ndërtojmë veshje akustike me konstruksion metalik të shkëputur nga muri ekzistues, shirit izolues perimetral, lesh guri me dendësi të lartë dhe pllakë të dyfishtë 12.5mm. I njëjti sistem përdoret për ndarjen e dhomave të gjumit nga salloni.',
             image: '/images/services/plastering/hallway-modern.webp',
-            alt: 'Punime gipsi në Tiranë: mur ndarës me izolim akustik',
+            alt: 'Korridor me mure gipsi dhe ndriçim linear në tavan',
           },
           {
-            title: 'Rikonstruksion Tavanesh dhe Muresh në Pallatet Ekzistuese',
-            text: 'Për apartamentet e ndërtuara para viteve 2000 në zonat e brendshme të Tiranës, ku suvatimet janë të valëzuara ose tavanet kanë plasaritje, aplikojmë veshje muresh me kartonxhesi dhe tavane të varura pa ngarkuar strukturën e pallatit. Kjo shmang thyerjet e rënda, minimizon mbetjet inerte dhe e bën shtëpinë gati për [patinim muresh](/patinim/) dhe [lyerje shtëpie](/lyerje/) brenda pak ditësh.',
+            title: 'Punime Gipsi për Vila',
+            text: 'Realizojmë punime gipsi për vila në Tiranë dhe zonat përreth, si dhe në Durrës. Punojmë me tavane mbi 3 metra, nivele të shumëfishta dhe ndriçim LED indirekt në sallone me hapësirë të hapur. Muret e jashtme i veshim nga brenda me lesh guri 5cm ose 10cm, që ul nxehjen e verës në katet e sipërme. Furnizimi bëhet direkt në oborrin e vilës, pa kufizimet e ashensorit.',
+            image: '/images/gallery/tavan-gipsi-i-lakuar-ndricim-led-1.webp',
+            alt: 'Tavan gipsi me ndriçim LED indirekt dhe spote në ambient të hapur',
           },
+          {
+            title: 'Punime Gipsi për Ambiente Komerciale',
+            text: 'Për zyra, klinika dentare, sallone bukurie dhe dyqane në Tiranë montojmë mure ndarëse me izolim akustik, tavane me kapakë inspektimi dhe elemente dekorative si harqe e banakë të lakuar. Në kafazet e shkallëve dhe dhomat teknike përdorim pllakë të kuqe DF kundër zjarrit. Punën e planifikojmë me faza, që biznesi të hapet në datën e caktuar.',
+            image: '/images/gallery/sallon-bukurie-banak-rrethor-ndricim-led-1.webp',
+            alt: 'Banak i lakuar dhe harqe gipsi me ndriçim LED në sallon bukurie',
+          },
+        ],
+      },
+      {
+        title: 'Rikonstruksion në Pallatet Ekzistuese të Tiranës',
+        paragraphs: [
+          'Në apartamentet e ndërtuara para viteve 2000 në zonat e brendshme të Tiranës, suvatë janë shpesh të valëzuara dhe tavanet kanë plasaritje. Në vend të prishjes së suvasë, veshim muret me kartonxhes dhe montojmë tavan të varur, pa ngarkuar strukturën e pallatit dhe me shumë më pak mbetje inerte.',
+          'Në këto pallate respektojmë rregulloren e administratorit për oraret e punës dhe përdorimin e ashensorit. Pas mbylljes së gipsit, apartamenti është gati për [patinim muresh](/patinim/) dhe [lyerje shtëpie](/lyerje/) nga i njëjti ekip.',
         ],
       },
       {
         title: 'Zonat ku Operojmë në Tiranë',
         paragraphs: [
-          'Ekipet tona mobile mbulojnë çdo lagje të Tiranës dhe rrethinat pa asnjë kosto shtesë për vizitën dhe matjen në objekt:',
+          'Torra Gips nuk ka zyrë pritjeje në Tiranë. Ekipet tona vijnë në objektin tuaj në çdo lagje dhe në rrethina, pa kosto për vizitën dhe matjen.',
         ],
         table: {
           head: ['Zona në Tiranë', 'Lloji Kryesor i Projekteve', 'Koha e Matjes në Vend'],
           rows: [
-            ['Blloku, Qendra, Myslym Shyri, 21 Dhjetori', 'Rikonstruksion apartamentesh, zyra, klinika dhe dyqane', 'Brenda 48 orësh'],
-            ['Komuna e Parisit, Liqeni i Thatë, Selitë', 'Tavane moderne me LED, izolim akustik dhe mure TV', 'Brenda 48 orësh'],
-            ['Astir (Unaza e Re), Don Bosko, Yzberisht', 'Punime të plota gipsi për apartamente të reja 1+1 dhe 2+1', 'Brenda 48 orësh'],
+            ['Blloku, Qendra, Myslym Shyri, 21 Dhjetori', 'Rikonstruksion apartamentesh, zyra dhe klinika', 'Brenda 48 orësh'],
+            ['Komuna e Parisit, Liqeni i Thatë, Selitë', 'Tavane me LED, izolim akustik dhe mure televizori', 'Brenda 48 orësh'],
+            ['Astir, Don Bosko, Yzberisht', 'Punime të plota gipsi për apartamente të reja 1+1 dhe 2+1', 'Brenda 48 orësh'],
             ['Fresku, Porcelan, Ali Demi, Shkozë', 'Tavane të varura, kuti perdesh dhe veshje muresh', 'Brenda 48 orësh'],
-            ['Lundër, TEG, Farkë, Sauk, Mjull-Bathore', 'Vila private, tavane me lartësi të madhe dhe izolim termik', 'Brenda 48 orësh'],
-            ['Kashar, Kamëz, Vorë, Autostrada Tiranë-Durrës', 'Projekte komerciale, showroom-e, magazina dhe zyra', 'Brenda 48 orësh'],
+            ['Sauk, Lundër, Farkë, Rolling Hills, Long Hill', 'Vila private, tavane të larta dhe izolim termik', 'Brenda 48 orësh'],
+            ['Kashar, Kamëz, Vorë', 'Showroom-e, magazina dhe zyra', 'Brenda 48 orësh'],
           ],
         },
       },
       {
-        title: 'Si Funksionon Shërbimi Ynë në Tiranë',
+        title: 'Si Funksionon Shërbimi në Tiranë',
         steps: [
           {
             title: 'Matja Falas në Lagjen Tuaj',
-            text: 'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni lokacionin dhe planimetrinë në WhatsApp. Tekniku ynë vjen në objekt për matje me lazer.',
+            text: 'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni vendndodhjen dhe planimetrinë në WhatsApp. Tekniku ynë vjen në objekt për matje me lazer.',
           },
           {
-            title: 'Preventiv i Qartë brenda 48 Orësh',
-            text: 'Merrni ofertën me specifikimin e materialeve Knauf/Rigips (paketë e plotë me transport ose vetëm krah pune) dhe datën e saktë të fillimit.',
+            title: 'Preventivi Brenda 48 Orësh',
+            text: 'Merrni preventivin me specifikimin e pllakave dhe profileve, si paketë e plotë ose vetëm krah pune. Si llogaritet oferta shpjegohet te faqja [çmime gipsi](/cmime/).',
           },
           {
-            title: 'Furnizim dhe Logjistikë e Organizuar',
-            text: 'Për pallatet në zonat e ngarkuara të Tiranës koordinojmë furnizimin me materiale në oraret e lejuara, pa bllokuar hyrjen apo ashensorin.',
+            title: 'Furnizimi i Materialeve',
+            text: 'Për pallatet në zonat e ngarkuara të Tiranës e planifikojmë furnizimin në oraret e lejuara, pa bllokuar hyrjen apo ashensorin.',
           },
           {
-            title: 'Montim i Pastër dhe Dorëzim në Afat',
-            text: 'Punojmë në koordinim me elektricistin për pozicionimin e spoteve dhe shiritave LED, dhe pastrojmë kantierin para dorëzimit.',
+            title: 'Montimi i Pastër',
+            text: 'Punojmë në koordinim me elektricistin për pozicionin e spoteve dhe shiritave LED dhe pastrojmë kantierin para dorëzimit.',
           },
         ],
         after: [
-          'Për të parë listën e plotë teknike të sistemeve tona të ndërtimit të thatë, vizitoni faqen kryesore [punime gipsi](/).',
+          'Specifikimet e plota të sistemeve tona, nga pllakat H2 dhe DF te izolimi me lesh guri, gjenden te faqja kryesore [punime gipsi](/).',
         ],
       },
     ],
@@ -84,23 +99,29 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
       title: 'Pyetje të Shpeshta për Punime Gipsi në Tiranë',
       items: [
         {
-          question: 'Sa shpejt mund të vini për matje në Tiranë?',
-          answer: 'Për të gjitha lagjet e Tiranës, matja në objekt realizohet brenda 48 orësh nga momenti i kontaktit, 100% falas dhe pa detyrim.',
+          question: 'Sa shpejt vini për matje në Tiranë?',
+          answer:
+            'Torra Gips e kryen matjen në objekt brenda 48 orësh nga kontakti, në çdo lagje të Tiranës, falas dhe pa detyrim. Preventivi dorëzohet brenda 48 orësh pas matjes.',
         },
         {
-          question: 'A merrni përsipër edhe apartamente të vogla (1+1) apo vetëm objekte të mëdha?',
+          question: 'A merrni përsipër apartamente të vogla 1+1 në Tiranë?',
           answer:
-            'Realizojmë si apartamente individuale (1+1, 2+1, 3+1) dhe vila private në Tiranë, ashtu edhe projekte komerciale, zyra dhe hotele.',
+            'Po. Torra Gips punon në apartamente 1+1, 2+1 dhe 3+1, në vila private dhe në projekte komerciale si zyra, klinika dhe hotele në Tiranë.',
         },
         {
-          question: 'A e kryeni ju transportin e pllakave të gipsit deri në katet e larta?',
+          question: 'A e kryeni ju transportin e pllakave deri në katet e larta?',
           answer:
-            'Po. Kur zgjidhni paketën me material dhe montim, ne menaxhojmë plotësisht furnizimin, transportin dhe ngjitjen e pllakave Knauf/Rigips në objekt.',
+            'Po. Kur zgjidhni paketën e plotë, Torra Gips menaxhon furnizimin, transportin dhe ngjitjen e pllakave Knauf ose Rigips deri në apartament, në oraret që lejon administratori i pallatit.',
+        },
+        {
+          question: 'Si izolohet zhurma mes apartamenteve në Tiranë?',
+          answer:
+            'Zhurma mes apartamenteve ulet me një veshje akustike të shkëputur nga muri ekzistues, me lesh guri me dendësi të lartë, shirit izolues perimetral dhe pllakë të dyfishtë 12.5mm.',
         },
         {
           question: 'Si llogaritet preventivi për punime gipsi në Tiranë?',
           answer:
-            'Preventivi bazohet në matjen reale në m², tipin e pllakës (standarde, jeshile kundër lagështirës ose e kuqe kundër zjarrit) dhe detajet e dizajnit LED. Shikoni detajet te faqja e [çmimeve](/cmime/).',
+            'Preventivi bazohet në matjen reale në m² dhe metër linear, në llojin e pllakës dhe në detajet e dizajnit LED. Njësitë e matjes dhe llojet e ofertës shpjegohen te faqja [çmime gipsi](/cmime/).',
         },
       ],
     },
@@ -109,10 +130,10 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'Gypsum Works Tirana - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Gypsum works in Tirana with Knauf and Rigips materials for apartments, villas and offices. Free measurement in every neighborhood. Call +355 68 858 0058.',
+      'Gypsum works in Tirana with Knauf and Rigips boards for apartments, villas and offices. Free measurement and quote within 48 hours. Call +355 68 858 0058.',
     h1: 'Gypsum Works Tirana',
     answer:
-      'Torra Gips delivers gypsum works in Tirana with original Knauf and Rigips materials, a dedicated team in the capital, same-day free measurement and an exact quote within 48 hours.',
+      'Torra Gips delivers gypsum works in Tirana for apartments, villas and commercial spaces, with Knauf and Rigips 12.5mm boards on 0.6mm galvanized profiles. Our team comes to every neighborhood of the capital for a laser measurement and hands you a free quote within 48 hours.',
     cta: {
       call: 'Call Now +355 68 858 0058',
       whatsapp: 'Send Your Floor Plan on WhatsApp',
@@ -120,67 +141,84 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
     },
     sections: [
       {
-        title: 'Gypsum Works in Tirana for Apartments, Villas and Businesses',
+        title: 'Gypsum Works in Tirana by Property Type',
         paragraphs: [
-          'New builds and renovations in Tirana have very specific technical requirements: apartments in new blocks need strong acoustic insulation between neighbors and concealed central air-conditioning ducts, while older buildings in central areas need precise leveling of uneven ceilings and walls. Our Tirana team builds complete drywall systems to European standards, respecting building rules and quiet hours.',
+          'Properties in Tirana have technical requirements that change from one neighborhood to the next. Apartments in new blocks need acoustic insulation between neighbors and concealed central air-conditioning ducts, villas on the outskirts have high ceilings and large surfaces, while offices and clinics must be handed over without interrupting business.',
         ],
         items: [
           {
-            title: "Suspended Ceilings and LED Lighting in Tirana's New Apartment Blocks",
-            text: 'In new residential complexes, a suspended gypsum ceiling solves aesthetics and function at the same time. We build flat ceilings with shadow gap profiles, hidden LED lighting channels, concealed curtain pockets and technical inspection hatches for air-conditioning systems (fan-coil or chiller). We use only 0.6mm galvanized profiles (UD/CD) and Knauf or Rigips 12.5mm boards, leveled with a 360-degree laser.',
+            title: 'Gypsum Works for Apartments',
+            text: 'We carry out gypsum works for apartments in every neighborhood of Tirana. We install flat ceilings with shadow gap profiles, hidden channels for LED strips and curtain pockets. We leave inspection hatches for the fan-coil units of the central air conditioning found in most new blocks. We use 0.6mm UD and CD profiles and 12.5mm boards, leveled with a 360-degree laser.',
             image: '/images/gallery/tavan-gipsi-sallon-proces-1.jpeg',
-            alt: 'Gypsum works in Tirana: suspended ceiling with LED lighting',
+            alt: 'Suspended gypsum ceiling in a living room during LED profile installation',
           },
           {
-            title: 'Acoustic Insulation and Partition Walls for Apartments and Offices',
-            text: 'Urban noise and poor insulation between apartments are among the most common problems in Tirana. We build partition walls and acoustic linings with double metal framing, perimeter sealing tape, high-density rock wool and double 12.5mm gypsum boards. This system is widely used for room divisions in apartments, corporate offices, dental clinics and service spaces where acoustic privacy is critical.',
+            title: 'Acoustic Insulation Between Apartments',
+            text: 'Urban noise and thin walls between apartments are the most common complaint from owners in Tirana. We build acoustic linings with metal framing decoupled from the existing wall, perimeter sealing tape, high-density rock wool and a double 12.5mm board. The same system is used to separate bedrooms from the living room.',
             image: '/images/services/plastering/hallway-modern.webp',
-            alt: 'Gypsum works in Tirana: partition wall with acoustic insulation',
+            alt: 'Corridor with gypsum walls and linear ceiling lighting',
           },
           {
-            title: 'Ceiling and Wall Renovation in Existing Buildings',
-            text: 'For apartments built before 2000 in central Tirana, where plaster is wavy or ceilings are cracked, we apply drywall wall linings and suspended ceilings without loading the building structure. This avoids heavy demolition, minimizes rubble and gets the home ready for [wall plastering](/en/wall-plastering/) and [house painting](/en/painting/) within a few days.',
+            title: 'Gypsum Works for Villas',
+            text: 'We carry out gypsum works for villas in Tirana and the surrounding areas, as well as in Durrës. We work with ceilings above 3 meters, multiple levels and indirect LED lighting in open-plan living rooms. We line external walls from the inside with 5cm or 10cm rock wool, which reduces summer overheating on upper floors. Materials are delivered straight to the villa yard, with no elevator restrictions.',
+            image: '/images/gallery/tavan-gipsi-i-lakuar-ndricim-led-1.webp',
+            alt: 'Gypsum ceiling with indirect LED lighting and spotlights in an open-plan space',
           },
+          {
+            title: 'Gypsum Works for Commercial Spaces',
+            text: 'For offices, dental clinics, beauty salons and shops in Tirana we install partition walls with acoustic insulation, ceilings with inspection hatches and decorative elements such as arches and curved counters. In stairwells and technical rooms we use red DF fire-resistant board. We plan the work in phases so the business opens on the agreed date.',
+            image: '/images/gallery/sallon-bukurie-banak-rrethor-ndricim-led-1.webp',
+            alt: 'Curved counter and gypsum arches with LED lighting in a beauty salon',
+          },
+        ],
+      },
+      {
+        title: 'Renovation in Existing Tirana Buildings',
+        paragraphs: [
+          'In apartments built before 2000 in central Tirana, the render is often wavy and the ceilings are cracked. Instead of stripping the render, we line the walls with drywall and install a suspended ceiling, without loading the building structure and with far less rubble.',
+          'In these buildings we follow the building manager’s rules on working hours and elevator use. Once the gypsum is closed, the apartment is ready for [wall plastering](/en/wall-plastering/) and [house painting](/en/painting/) by the same team.',
         ],
       },
       {
         title: 'Where We Work in Tirana',
         paragraphs: [
-          'Our mobile teams cover every neighborhood of Tirana and the surrounding area, with no extra charge for the visit and on-site measurement:',
+          'Torra Gips has no walk-in office in Tirana. Our teams come to your property in every neighborhood and the surrounding area, with no charge for the visit and the measurement.',
         ],
         table: {
           head: ['Area in Tirana', 'Main Project Types', 'On-Site Measurement Time'],
           rows: [
-            ['Blloku, Center, Myslym Shyri, 21 Dhjetori', 'Apartment renovations, offices, clinics and shops', 'Within 48 hours'],
-            ['Komuna e Parisit, Liqeni i Thatë, Selitë', 'Modern LED ceilings, acoustic insulation and TV walls', 'Within 48 hours'],
-            ['Astir (New Ring Road), Don Bosko, Yzberisht', 'Full gypsum works for new 1-bedroom and 2-bedroom apartments', 'Within 48 hours'],
+            ['Blloku, Center, Myslym Shyri, 21 Dhjetori', 'Apartment renovations, offices and clinics', 'Within 48 hours'],
+            ['Komuna e Parisit, Liqeni i Thatë, Selitë', 'LED ceilings, acoustic insulation and TV walls', 'Within 48 hours'],
+            ['Astir, Don Bosko, Yzberisht', 'Full gypsum works for new 1-bedroom and 2-bedroom apartments', 'Within 48 hours'],
             ['Fresku, Porcelan, Ali Demi, Shkozë', 'Suspended ceilings, curtain pockets and wall linings', 'Within 48 hours'],
-            ['Lundër, TEG, Farkë, Sauk, Mjull-Bathore', 'Private villas, high ceilings and thermal insulation', 'Within 48 hours'],
-            ['Kashar, Kamëz, Vorë, Tirana-Durrës Highway', 'Commercial projects, showrooms, warehouses and offices', 'Within 48 hours'],
+            ['Sauk, Lundër, Farkë, Rolling Hills, Long Hill', 'Private villas, high ceilings and thermal insulation', 'Within 48 hours'],
+            ['Kashar, Kamëz, Vorë', 'Showrooms, warehouses and offices', 'Within 48 hours'],
           ],
         },
       },
       {
-        title: 'How Our Service Works in Tirana',
+        title: 'How the Service Works in Tirana',
         steps: [
           {
             title: 'Free Measurement in Your Neighborhood',
             text: 'Call [+355 68 858 0058](tel:+355688580058) or send your location and floor plan on WhatsApp. Our technician visits the property for a laser measurement.',
           },
           {
-            title: 'Clear Quote within 48 Hours',
-            text: 'Receive a quote with the Knauf/Rigips material specification (full package with delivery, or labor only) and the exact start date.',
+            title: 'Quote Within 48 Hours',
+            text: 'You receive a quote with the board and profile specification, as a full package or labor only. How the quote is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
           },
           {
-            title: 'Organized Supply and Logistics',
-            text: 'For buildings in busy areas of Tirana we schedule material deliveries within permitted hours, without blocking the entrance or the elevator.',
+            title: 'Material Delivery',
+            text: 'For buildings in busy areas of Tirana we schedule deliveries within permitted hours, without blocking the entrance or the elevator.',
           },
           {
-            title: 'Clean Installation and On-Time Handover',
-            text: 'We coordinate with your electrician on the positioning of spotlights and LED strips, and clean the site before handover.',
+            title: 'Clean Installation',
+            text: 'We coordinate with the electrician on the position of spotlights and LED strips and clean the site before handover.',
           },
         ],
-        after: ['To see the full technical list of our drywall systems, visit our main [gypsum works](/en/) page.'],
+        after: [
+          'The full specifications of our systems, from H2 and DF boards to rock wool insulation, are on our main [gypsum works](/en/) page.',
+        ],
       },
     ],
     faq: {
@@ -188,22 +226,28 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
       items: [
         {
           question: 'How quickly can you come to measure in Tirana?',
-          answer: 'For every neighborhood in Tirana, the on-site measurement takes place within 48 hours of contact, 100% free and with no obligation.',
+          answer:
+            'Torra Gips carries out the on-site measurement within 48 hours of contact, in every neighborhood of Tirana, free and with no obligation. The quote is delivered within 48 hours of the measurement.',
         },
         {
-          question: 'Do you take on small apartments (1-bedroom) or only large projects?',
+          question: 'Do you take on small 1-bedroom apartments in Tirana?',
           answer:
-            'We work on individual apartments (1, 2 and 3-bedroom) and private villas in Tirana, as well as commercial projects, offices and hotels.',
+            'Yes. Torra Gips works in 1, 2 and 3-bedroom apartments, in private villas and on commercial projects such as offices, clinics and hotels in Tirana.',
         },
         {
-          question: 'Do you handle carrying the gypsum boards up to high floors?',
+          question: 'Do you carry the boards up to high floors?',
           answer:
-            'Yes. When you choose the materials and installation package, we fully manage the supply, delivery and lifting of the Knauf/Rigips boards to the property.',
+            'Yes. When you choose the full package, Torra Gips manages the supply, delivery and lifting of the Knauf or Rigips boards up to the apartment, within the hours the building manager allows.',
+        },
+        {
+          question: 'How is noise between apartments in Tirana insulated?',
+          answer:
+            'Noise between apartments is reduced with an acoustic lining decoupled from the existing wall, with high-density rock wool, perimeter sealing tape and a double 12.5mm board.',
         },
         {
           question: 'How is the quote for gypsum works in Tirana calculated?',
           answer:
-            'The quote is based on the real measurement in m², the board type (standard, green moisture-resistant or red fire-resistant) and the LED design details. See the details on our [pricing](/en/pricing/) page.',
+            'The quote is based on the real measurement in m² and linear meters, the board type and the LED design details. The measurement units and quote types are explained on our [gypsum works prices](/en/pricing/) page.',
         },
       ],
     },

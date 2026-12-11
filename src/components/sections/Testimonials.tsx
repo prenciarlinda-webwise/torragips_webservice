@@ -179,16 +179,16 @@ export default function Testimonials() {
         {/* Local profile: what we do and the areas we cover (mirrors the Google Business profile) */}
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <div className="card p-6 md:p-8">
-            <h3 className="h3 mb-3">{locale === 'sq' ? 'Torra Gips - Punime Gipsi' : 'Torra Gips - Gypsum Works'}</h3>
+            <h3 className="h3 mb-3">Torra Gips</h3>
             <p className="copy">
               {locale === 'sq'
-                ? 'Ne jemi lider në instalim, riparim dhe punime gipsi për shtëpi dhe biznese. Me përvojë të gjatë dhe një ekip profesionistësh, ne garantojmë punime të cilësisë së lartë dhe përkushtim ndaj çdo detaji. Për çfarëdo projekti të madh ose të vogël, jemi këtu për t’ju ndihmuar të realizoni vizionin tuaj.'
-                : 'We are a leader in installation, repair and gypsum works for homes and businesses. With long experience and a team of professionals, we guarantee high-quality work and attention to every detail. For any project, large or small, we are here to help you realise your vision.'}
+                ? 'Torra Gips monton tavane të varura, mure ndarëse dhe veshje muresh me pllaka Knauf dhe Rigips 12.5mm mbi profile të zinkuara 0.6mm. Çdo sipërfaqe nivelohet me lazer 360 gradë dhe fugat mbyllen me shirit përforcues.'
+                : 'Torra Gips installs suspended ceilings, partition walls and wall linings with Knauf and Rigips 12.5mm boards on 0.6mm galvanized profiles. Every surface is leveled with a 360-degree laser and the joints are closed with reinforcing tape.'}
             </p>
             <p className="copy mt-4">
               {locale === 'sq'
-                ? 'Ekipi ynë ekzekuton sisteme të plota të ndërtimit të thatë për apartamente, vila private, zyra, klinika, hotele dhe objekte komerciale. Ofrojmë shërbime gipsi në Tiranë, Durrës dhe qytetet përreth. Nuk kemi zyrë pritjeje: vijmë ne në objektin tuaj.'
-                : 'Our team delivers complete dry-construction systems for apartments, private villas, offices, clinics, hotels and commercial buildings. We offer gypsum services in Tirana, Durrës and the surrounding towns. We have no walk-in office: we come to your site.'}
+                ? 'Punojmë në apartamente, vila private, zyra, klinika, hotele dhe objekte komerciale në Tiranë, Durrës dhe qytetet përreth. Nuk kemi zyrë pritjeje, vijmë ne në objektin tuaj për matje falas dhe dorëzojmë preventivin brenda 48 orësh.'
+                : 'We work in apartments, private villas, offices, clinics, hotels and commercial buildings in Tirana, Durrës and the surrounding towns. We have no walk-in office, we come to your property for a free measurement and deliver the quote within 48 hours.'}
             </p>
           </div>
 

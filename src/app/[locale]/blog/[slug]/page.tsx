@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { remark } from 'remark';
 import html from 'remark-html';
+import remarkGfm from 'remark-gfm';
 import { Breadcrumbs } from '@/components/layout';
 import { CTA } from '@/components/sections';
 import { BreadcrumbSchema, ArticleSchema, FAQSchema } from '@/components/seo';
@@ -63,7 +64,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `${post.title} - ${COMPANY.name}`,
+    // Post titles are written to 50-60 characters on their own, so no brand suffix.
+    title: post.title,
     description: post.excerpt,
     alternates: {
       canonical: `${pathPrefix(locale)}/blog/${slug}/`,
@@ -90,8 +92,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 async function markdownToHtml(markdown: string): Promise<string> {
-  const result = await remark().use(html).process(markdown);
-  return result.toString();
+  const result = await remark().use(remarkGfm).use(html).process(markdown);
+  // A photo followed by its italic caption line becomes <figure> + <figcaption>; a photo
+  // without one gets its alt text as the caption.
+  return result
+    .toString()
+    .replace(/<p>(<img [^>]*>)\s*(?:<\/p>\s*<p>)?<em>([^<]*)<\/em><\/p>/g, '<figure>$1<figcaption>$2</figcaption></figure>')
+    .replace(/<p>(<img [^>]*alt="([^"]*)"[^>]*>)<\/p>/g, '<figure>$1<figcaption>$2</figcaption></figure>');
 }
 
 export default async function BlogPostPage({ params }: Props) {
@@ -216,7 +223,7 @@ export default async function BlogPostPage({ params }: Props) {
               {/* Tags */}
               {post.tags.length > 0 && (
                 <div className="mt-12 max-w-3xl border-t border-line pt-6">
-                  <h3 className="mb-3 text-sm font-semibold text-ink-900">{t('tags')}:</h3>
+                  <h3 className="mb-3 text-sm font-semibold text-ink-900">{t('tags')}</h3>
                   <div className="flex flex-wrap gap-x-4 gap-y-1">
                     {post.tags.map((tag) => (
                       <span

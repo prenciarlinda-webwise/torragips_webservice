@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Gypsum Works Albania - +355 68 858 0058 - Torra Gips",
-    "description": "Gypsum works with Knauf and Rigips materials for homes, offices and commercial buildings. Free measurement and quote. Call +355 68 858 0058.",
+    "description": "Gypsum works with Knauf and Rigips 12.5mm boards on 0.6mm profiles. On-site measurement and a free quote within 48 hours. Call +355 68 858 0058.",
     "keywords": "gypsum works, plastering, painting, gypsum, Tirana, Durrës, construction, renovation"
   },
   "common": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "title": "Gypsum Works Albania",
-    "subtitle": "Torra Gips delivers gypsum works with certified Knauf and Rigips materials, with on-site measurement and a free quote within 48 hours.",
+    "subtitle": "Torra Gips delivers gypsum works with Knauf and Rigips 12.5mm boards, with on-site measurement and a free quote within 48 hours.",
     "cta": "Get Free Quote",
     "secondaryCta": "View Our Work",
     "trustedBy": "Satisfied clients in Tirana and Durrës",
@@ -51,20 +51,20 @@
   },
   "services": {
     "title": "What Services Does Torra Gips Offer?",
-    "subtitle": "Professional solutions for every construction and renovation project",
+    "subtitle": "Gypsum works, wall plastering and house painting from one team, measured at your property",
     "gypsum": {
       "title": "Gypsum Works",
-      "shortDescription": "Ceilings, room partitions, decorations and acoustic insulation with quality gypsum.",
+      "shortDescription": "Suspended ceilings, partition walls and wall linings with Knauf and Rigips 12.5mm boards on 0.6mm galvanized profiles.",
       "description": "We offer complete solutions for gypsum works including suspended ceilings, room partitions, modern decorations and acoustic insulation. We use quality materials and advanced techniques for excellent results."
     },
     "plastering": {
       "title": "Wall Plastering",
-      "shortDescription": "Interior and exterior plastering with quality materials for smooth surfaces.",
+      "shortDescription": "Wall plastering to the Q3 and Q4 standard, with dust-free vacuum sanding and a raking light check.",
       "description": "Professional plastering services for interior and exterior surfaces. We use traditional and modern techniques to achieve perfect and durable finishes."
     },
     "painting": {
       "title": "Painting",
-      "shortDescription": "Professional painting of interior and exterior walls with quality paints.",
+      "shortDescription": "House painting with Dulux, Jotun and Caparol paints, with furniture protection and a clean handover.",
       "description": "We offer interior and exterior painting services using high-quality paints. Clean and durable finishes for any type of surface."
     },
     "features": {
@@ -76,30 +76,30 @@
   },
   "whyUs": {
     "title": "Why Choose Torra Gips?",
-    "subtitle": "Quality, reliability and professionalism in every project",
+    "subtitle": "Six technical standards we apply on every site",
     "experience": {
-      "title": "Years of Experience",
-      "description": "Years of experience in the construction and renovation sector"
+      "title": "100+ Completed Projects",
+      "description": "Since 2020 we have handed over more than 100 projects, including Vlora International Airport, Green Coast and Rolling Hills."
     },
     "quality": {
-      "title": "Quality Materials",
-      "description": "We use only certified and high-quality materials"
+      "title": "12.5mm Gypsum Boards",
+      "description": "We install only original Knauf and Rigips 12.5mm boards, green H2 for moisture and red DF for fire."
     },
     "team": {
-      "title": "Professional Team",
-      "description": "Qualified workers with extensive experience"
+      "title": "0.6mm Galvanized Profiles",
+      "description": "The framing is carried by 0.6mm UD, CD, CW and UW profiles, not the thin 0.4mm profiles that cause cracks."
     },
     "pricing": {
-      "title": "Competitive Prices",
-      "description": "We offer high quality at reasonable prices"
+      "title": "360-Degree Laser Leveling",
+      "description": "Every ceiling and wall is leveled with a 360-degree laser, so the raking light from LED strips reveals no waves."
     },
     "warranty": {
-      "title": "Work Guarantee",
-      "description": "We guarantee the quality of our work"
+      "title": "Tape-Reinforced Joints",
+      "description": "Joints are filled with Knauf Uniflott or Fugenfüller and paper or fiberglass tape, then plastered to the Q3 or Q4 standard."
     },
     "support": {
-      "title": "24/7 Support",
-      "description": "We are always ready for our clients"
+      "title": "Quote Within 48 Hours",
+      "description": "After the free on-site measurement you receive an itemized quote within 48 hours, with the start and handover dates."
     }
   },
   "testimonials": {
@@ -132,7 +132,7 @@
   },
   "cta": {
     "title": "Ready to Start Your Project?",
-    "subtitle": "Contact us today for a free consultation and no-obligation quote",
+    "subtitle": "Contact us today for a free on-site measurement and a quote within 48 hours",
     "button": "Contact Us Now"
   },
   "areas": {
@@ -143,7 +143,7 @@
   },
   "contact": {
     "title": "Contact Us",
-    "subtitle": "We are here to help you with your project",
+    "subtitle": "Call, message us on WhatsApp or fill in the form. We come to your property for a free measurement.",
     "form": {
       "name": "Your Name",
       "namePlaceholder": "Enter your name",
@@ -221,7 +221,7 @@
     }
   },
   "footer": {
-    "description": "Professional gypsum works, plastering and painting services in Tirana and Durrës.",
+    "description": "Torra Gips delivers gypsum works, wall plastering and house painting in Tirana and Durrës.",
     "quickLinks": "Quick Links",
     "services": "Services",
     "contact": "Contact",

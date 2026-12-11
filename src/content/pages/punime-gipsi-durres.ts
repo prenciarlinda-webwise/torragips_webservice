@@ -6,10 +6,10 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
     metaTitle: 'Punime Gipsi Durrës - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Punime gipsi në Durrës, Plazh, Golem dhe Gjiri i Lalzit. Pllaka kundër lagështirës Knauf dhe Rigips. Matje dhe preventiv falas në +355 68 858 0058.',
+      'Punime gipsi në Durrës me pllaka jeshile H2 Knauf dhe Rigips kundër lagështirës bregdetare. Preventiv falas brenda 48 orësh. Telefononi +355 68 858 0058.',
     h1: 'Punime Gipsi Durrës',
     answer:
-      'Torra Gips realizon punime gipsi në Durrës, Plazh, Golem dhe Gjirin e Lalzit me sisteme rezistente ndaj lagështirës bregdetare Knauf dhe Rigips, me matje falas dhe dorëzim në afat.',
+      'Torra Gips realizon punime gipsi në Durrës, Plazh, Golem dhe Gjirin e Lalzit me pllaka jeshile H2 Knauf dhe Rigips dhe profile të zinkuara 0.6mm, që i rezistojnë lagështirës dhe kripës së detit. Vijmë në pronën tuaj për matje falas dhe dorëzojmë preventiv falas brenda 48 orësh.',
     cta: {
       call: 'Telefono Tani +355 68 858 0058',
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
@@ -17,90 +17,115 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
     },
     sections: [
       {
-        title: 'Punime Gipsi të Përshtatura për Klimën Bregdetare të Durrësit',
+        title: 'Punime Gipsi për Klimën Bregdetare të Durrësit',
         paragraphs: [
-          "Punimet e gipsit në një qytet bregdetar si Durrësi nuk mund të ekzekutohen me të njëjtat standarde të lira që përdoren larg detit. Lagështia e lartë ajrore dhe kripa detare në zonat e Plazhit, Currilave, Golemit dhe Gjirit të Lalzit dëmtojnë shpejt profilet metalike të holla (duke shkaktuar ndryshk) dhe deformojnë pllakat standarde të gipsit. Ekipi ynë në Durrës përdor sisteme të certifikuara antilagështi dhe profile të trajtuara kundër korrozionit për t'ju garantuar tavane dhe mure që nuk fryhen dhe nuk çahen.",
+          'Punimet e gipsit në një qytet bregdetar nuk mund të ekzekutohen me të njëjtat materiale që përdoren larg detit. Lagështia e lartë e ajrit dhe kripa në zonat e Plazhit, Currilave, Golemit dhe Gjirit të Lalzit ndryshkin profilet e holla dhe deformojnë pllakat standarde. Ekipi ynë në Durrës përdor pllaka të impregnuara dhe profile të trajtuara kundër korrozionit, që tavanet dhe muret të mos fryhen e të mos çahen.',
         ],
         items: [
           {
-            title: 'Tavane dhe Mure Kundër Lagështirës (Pllaka Jeshile H2)',
-            text: 'Për apartamentet buzë detit, vilat e pushimit që qëndrojnë të mbyllura gjatë dimrit, banjat dhe kuzhinat, instalojmë pllaka gipsi të impregnura kundër lagështirës (Knauf/Rigips H2) me konstruksion metalik të zinkuar 0.6mm dhe vida fosfatuese rezistente ndaj ndryshkut. Kjo mbron strukturën e brendshme nga kondensimi dhe myku gjatë gjithë vitit.',
+            title: 'Sisteme Kundër Lagështirës (H2)',
+            text: 'Në apartamentet buzë detit, në banja, kuzhina dhe kate përdhese montojmë pllaka gipsi jeshile H2 Knauf ose Rigips 12.5mm. Pllaka H2 thith shumë më pak ujë se pllaka standarde dhe nuk fryhet nga kondensimi. Në pronat që rrinë të mbyllura gjatë dimrit, ky sistem mbron strukturën e brendshme nga myku gjatë gjithë vitit.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-4.webp`,
-            alt: 'Punime gipsi në Durrës: tavan i varur me hapje për spote',
+            alt: 'Tavan i varur me gips me hapje për spote në apartament',
           },
           {
-            title: 'Punime Gipsi për Apartamente Pushimi, Airbnb dhe Hotele',
-            text: 'Zonat turistike të Durrësit dhe Golemit kërkojnë punime moderne dhe afate të rrepta dorëzimi përpara sezonit veror. Realizojmë tavane të varura me ndriçim LED të fshehur, kuti perdesh, ndarje dhomash me izolim akustik mes dhomave të hotelit dhe mure dekorative për recepsione e sallone. Ekzekutimi i shpejtë dhe i pastër ju lejon ta fusni pronën në qira ose shfrytëzim pa vonesa.',
+            title: 'Profile Kundër Korrozionit',
+            text: 'Ajri i kripur i ndryshk shpejt profilet e holla 0.4mm dhe vidat e zakonshme, dhe njollat e ndryshkut dalin më pas mbi bojë. Përdorim vetëm profile të zinkuara UD, CD, CW dhe UW me trashësi 0.6mm dhe vida të fosfatuara. Në zonat pranë dritareve dhe ballkoneve i mbyllim bashkimet me shirit izolues, që lagështia të mos hyjë pas pllakës.',
+            image: '/images/gallery/mur-gipsi-i-lakuar-montim-1.webp',
+            alt: 'Mur gipsi i lakuar gjatë montimit mbi profile metalike',
+          },
+          {
+            title: 'Punime Gipsi për Apartamente Pushimi',
+            text: 'Apartamentet e pushimit në Plazh dhe Golem duhet të jenë gati përpara sezonit veror. Realizojmë tavane të varura me ndriçim LED të fshehur, kuti perdesh dhe mure televizori, me një kalendar pune që mbyllet përpara datës së qiradhënies. Periudha tetor deri në maj është koha më e mirë për këto punime.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-5.webp`,
-            alt: 'Punime gipsi në Durrës: tavan me LED për apartament pushimi',
+            alt: 'Dhomë me tavan gipsi dhe mure të lëmuara gati për lyerje',
           },
           {
-            title: 'Izolim Termik me Lesh Guri për Vila dhe Pallate në Durrës',
-            text: 'Në vilat e Gjirit të Lalzit, Qerretit dhe kodrave të Currilave, veshja e mureve të jashtme nga brenda dhe izolimi i tavanit me lesh guri ul ndjeshëm nxehtësinë e verës dhe kostot e kondicionimit. Kombinojmë sistemet e kartonxhesit me lesh guri 5cm ose 10cm dhe membranë avulli aty ku është e nevojshme, duke krijuar komoditet termik dhe akustik.',
+            title: 'Punime Gipsi për Hotele',
+            text: 'Në hotelet e vijës bregdetare ndërtojmë mure ndarëse me lesh guri dhe pllakë të dyfishtë 12.5mm mes dhomave, që mysafirët të mos dëgjojnë njëri-tjetrin. Në recepsione dhe sallone realizojmë harqe, niçe të ndriçuara dhe mure dekorative. Në korridore dhe kafaze shkallësh përdorim pllakë të kuqe DF kundër zjarrit.',
+            image: '/images/gallery/nike-gipsi-rafte-harqe-ndricim-led-1.webp',
+            alt: 'Niçe gipsi me rafte dhe harqe me ndriçim LED',
           },
         ],
       },
       {
-        title: 'Zonat ku Operojmë në Qarkun e Durrësit',
-        paragraphs: ['Mbulojmë të gjithë qytetin e Durrësit dhe vijën bregdetare me matje falas në objekt:'],
+        title: 'Izolim Termik me Lesh Guri',
+        paragraphs: [
+          'Në vilat e Gjirit të Lalzit, Qerretit dhe kodrave të Currilave, dielli i verës nxeh fort muret e jashtme dhe tavanin e katit të fundit. Veshja e mureve nga brenda me lesh guri 5cm ose 10cm dhe izolimi i tavanit ulin nxehtësinë që hyn në dhomë dhe orët e punës së kondicionerit.',
+          'Leshin e gurit e vendosim mes profileve pa lënë boshllëqe dhe e mbulojmë me pllakë 12.5mm. Në muret e ekspozuara ndaj lagështirës shtojmë membranë avulli, që kondensimi të mos mblidhet brenda murit.',
+        ],
+      },
+      {
+        title: 'Zonat ku Operojmë në Durrës',
+        paragraphs: [
+          'Selia e Torra Gips ndodhet në Durrës, por nuk është zyrë pritjeje. Vijmë ne në pronën tuaj në qytet dhe përgjatë vijës bregdetare, me matje falas në objekt.',
+        ],
         table: {
           head: ['Zona në Durrës', 'Fokusi i Punimeve', 'Koha e Matjes në Vend'],
           rows: [
-            ['Qendra e Durrësit, Vollga, Currila, Lagjja 1-18', 'Rikonstruksion apartamentesh, tavane LED dhe mure ndarëse', 'Brenda 48 orësh'],
-            ['Plazh (Iliria, Hekurudha, Plepa)', 'Sisteme kundër lagështirës H2, apartamente pushimi dhe hotele', 'Brenda 48 orësh'],
-            ['Golem, Mali i Robit, Qerret', 'Resorte, apartamente turistike, izolim akustik dhe tavane moderne', 'Brenda 48 orësh'],
-            ['Gjiri i Lalzit, Hamallaj, San Pietro', 'Vila luksoze, tavane me nivele, izolim termik dhe akustik', 'Brenda 48 orësh'],
-            ['Shkozet, Spitalle, Sukth, Shijak', 'Objekte komerciale, zyra, shtëpi private dhe magazina', 'Brenda 48 orësh'],
+            ['Qendra e Durrësit, Vollga, Currila', 'Rikonstruksion apartamentesh, tavane LED dhe mure ndarëse', 'Brenda 48 orësh'],
+            ['Plazh (Iliria, Hekurudha, Plepa)', 'Sisteme H2 kundër lagështirës dhe apartamente pushimi', 'Brenda 48 orësh'],
+            ['Golem, Mali i Robit, Qerret', 'Hotele, apartamente turistike dhe izolim akustik', 'Brenda 48 orësh'],
+            ['Gjiri i Lalzit, Hamallaj', 'Vila, tavane me nivele dhe izolim termik', 'Brenda 48 orësh'],
+            ['Shkozet, Spitallë, Sukth, Shijak', 'Objekte komerciale, zyra dhe shtëpi private', 'Brenda 48 orësh'],
           ],
         },
       },
       {
-        title: 'Procesi i Punës në Durrës (Edhe për Pronarët nga Diaspora)',
+        title: 'Procesi i Punës për Pronarët nga Diaspora',
         paragraphs: [
-          'Shumë pronarë apartamentesh në Durrës, Plazh dhe Golem jetojnë jashtë Shqipërisë ose në qytete të tjera. Kemi strukturuar një proces transparent që ju lejon të ndiqni projektin pa stres:',
+          'Shumë pronarë apartamentesh në Durrës, Plazh dhe Golem jetojnë jashtë Shqipërisë. Procesi ynë ju lejon ta ndiqni projektin nga larg, pa qenë të pranishëm në kantier.',
         ],
         steps: [
           {
-            title: 'Matja Falas dhe Konsulta Teknike',
-            text: 'Vijmë në pronën tuaj në Durrës për matje me lazer dhe ju rekomandojmë materialet e duhura kundër lagështirës.',
+            title: 'Matja Falas në Pronë',
+            text: 'Vijmë në pronën tuaj në Durrës për matje me lazer. Mjafton që një i afërm ose administratori të na hapë derën.',
           },
           {
-            title: 'Preventivi i Detajuar në WhatsApp',
-            text: 'Brenda 48 orësh merrni ofertën e qartë (material + montim ose vetëm krah pune) me datën fikse të dorëzimit.',
+            title: 'Preventivi në WhatsApp',
+            text: 'Brenda 48 orësh merrni në WhatsApp preventivin e ndarë zë për zë, si paketë e plotë ose vetëm krah pune, me datën e dorëzimit.',
           },
           {
             title: 'Raportim me Foto dhe Video',
-            text: 'Për klientët që nuk ndodhen fizikisht në Durrës, dërgojmë përditësime ditore me foto dhe video nga çdo fazë e montimit.',
+            text: 'Dërgojmë përditësime me foto dhe video nga çdo fazë e montimit, nga konstruksioni metalik deri te mbyllja e fugave.',
           },
           {
-            title: 'Finitura e Plotë në një Dorë',
-            text: 'Pasi mbyllim gipsin, ekipi ynë mund të vazhdojë menjëherë me [patinim muresh](/patinim/) dhe [lyerje shtëpie](/lyerje/) me bojëra antimyk.',
+            title: 'Finitura nga i Njëjti Ekip',
+            text: 'Pas mbylljes së gipsit vazhdojmë me [patinim muresh](/patinim/) dhe [lyerje shtëpie](/lyerje/) me bojëra antimyk, që prona të dorëzohet gati për banim.',
           },
         ],
-        after: ['Për të parë specifikimet e plota të materialeve tona, vizitoni faqen kryesore [punime gipsi](/).'],
+        after: [
+          'Specifikimet e plota të sistemeve tona gjenden te faqja kryesore [punime gipsi](/), ndërsa mënyra e llogaritjes së ofertës te faqja [çmime gipsi](/cmime/).',
+        ],
       },
     ],
     faq: {
       title: 'Pyetje të Shpeshta për Punime Gipsi në Durrës',
       items: [
         {
-          question: 'A duhet përdorur gjithmonë pllakë jeshile (kundër lagështirës) në Plazh dhe Golem?',
+          question: 'A duhet përdorur gjithmonë pllakë jeshile H2 në Plazh dhe Golem?',
           answer:
-            'Për banjat, kuzhinat dhe apartamentet në vijën e parë buzë detit ose në katet përdhese, pllaka jeshile (H2) është e domosdoshme. Për katet e larta me izolim të mirë të jashtëm mund të kombinohet pllaka standarde në dhomat e thata me pllakën H2 në zonat e lagështa.',
+            'Pllaka jeshile H2 është e domosdoshme në banja, kuzhina, kate përdhese dhe apartamente në vijën e parë buzë detit. Në katet e larta me izolim të mirë të jashtëm, pllaka standarde në dhomat e thata mund të kombinohet me pllakën H2 në zonat e lagështa.',
         },
         {
-          question: 'A punoni në Durrës edhe gjatë muajve të dimrit dhe pranverës para sezonit?',
+          question: 'Pse ndryshken profilet e gipsit pranë detit?',
           answer:
-            'Po, operojmë gjatë gjithë vitit. Periudha tetor-maj është ideale për rikonstruksionin e hoteleve dhe apartamenteve turistike në Plazh, Golem dhe Gjirin e Lalzit.',
+            'Profilet e holla 0.4mm kanë shtresë të dobët zinku dhe ndryshken shpejt nga ajri i kripur i bregdetit. Torra Gips përdor në Durrës vetëm profile të zinkuara 0.6mm dhe vida të fosfatuara.',
         },
         {
-          question: 'A e siguroni ju transportin e materialeve Knauf/Rigips në Durrës dhe Golem?',
-          answer: 'Po. Furnizojmë dhe transportojmë të gjithë materialin direkt në objekt, duke ju kursyer kohë dhe kosto logjistike.',
+          question: 'A punoni në Durrës gjatë dimrit?',
+          answer:
+            'Po, Torra Gips punon në Durrës gjatë gjithë vitit. Periudha tetor deri në maj është më e përshtatshmja për hotelet dhe apartamentet e pushimit në Plazh, Golem dhe Gjirin e Lalzit, sepse prona dorëzohet përpara sezonit.',
+        },
+        {
+          question: 'Si e ndjek projektin nëse jetoj jashtë Shqipërisë?',
+          answer:
+            'Torra Gips ju dërgon preventivin në WhatsApp dhe më pas foto e video nga çdo fazë e montimit. Matja bëhet në prani të një të afërmi ose të administratorit të pallatit.',
         },
         {
           question: 'Si mund të marr një preventiv për punime gipsi në Durrës?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Për të parë çfarë përfshihet në llogaritjen e kostos, vizitoni faqen e [çmimeve](/cmime/).',
+            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Pas matjes falas, preventivi dorëzohet brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).',
         },
       ],
     },
@@ -109,10 +134,10 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
   en: {
     metaTitle: 'Gypsum Works Durrës - +355 68 858 0058 - Torra Gips',
     metaDescription:
-      'Gypsum works in Durrës, Plazh, Golem and the Gulf of Lalzi. Knauf and Rigips moisture-resistant boards. Free measurement and quote on +355 68 858 0058.',
+      'Gypsum works in Durrës with green H2 Knauf and Rigips boards that resist coastal humidity. Free quote within 48 hours. Call +355 68 858 0058.',
     h1: 'Gypsum Works Durrës',
     answer:
-      'Torra Gips delivers gypsum works in Durrës, Plazh, Golem and the Gulf of Lalzi with Knauf and Rigips systems that resist coastal humidity, with free measurement and on-time handover.',
+      'Torra Gips delivers gypsum works in Durrës, Plazh, Golem and the Gulf of Lalzi with green H2 Knauf and Rigips boards and 0.6mm galvanized profiles that resist humidity and sea salt. We come to your property for a free measurement and deliver a free quote within 48 hours.',
     cta: {
       call: 'Call Now +355 68 858 0058',
       whatsapp: 'Send Your Floor Plan on WhatsApp',
@@ -120,90 +145,115 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
     },
     sections: [
       {
-        title: "Gypsum Works Adapted to Durrës's Coastal Climate",
+        title: 'Gypsum Works for the Coastal Climate of Durrës',
         paragraphs: [
-          'Gypsum works in a coastal city like Durrës cannot be done to the same cheap standards used far from the sea. High air humidity and sea salt in Plazh, Currila, Golem and the Gulf of Lalzi quickly damage thin metal profiles (causing rust) and warp standard gypsum boards. Our Durrës team uses certified moisture-resistant systems and corrosion-treated profiles to guarantee ceilings and walls that do not swell or crack.',
+          'Gypsum works in a coastal city cannot be carried out with the same materials used far from the sea. High air humidity and salt in Plazh, Currila, Golem and the Gulf of Lalzi rust thin profiles and warp standard boards. Our Durrës team uses impregnated boards and corrosion-treated profiles, so ceilings and walls do not swell or crack.',
         ],
         items: [
           {
-            title: 'Moisture-Resistant Ceilings and Walls (Green H2 Boards)',
-            text: 'For seafront apartments, holiday villas that stay closed over winter, bathrooms and kitchens, we install moisture-impregnated gypsum boards (Knauf/Rigips H2) on 0.6mm galvanized metal framing with rust-resistant phosphated screws. This protects the internal structure from condensation and mold all year round.',
+            title: 'Moisture-Resistant Systems (H2)',
+            text: 'In seafront apartments, bathrooms, kitchens and ground floors we install green H2 Knauf or Rigips 12.5mm gypsum boards. The H2 board absorbs far less water than a standard board and does not swell from condensation. In properties that stay closed over winter, this system protects the internal structure from mold all year round.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-4.webp`,
-            alt: 'Gypsum works in Durrës: suspended ceiling with recessed spotlight cutouts',
+            alt: 'Suspended gypsum ceiling with spotlight cutouts in an apartment',
           },
           {
-            title: 'Gypsum Works for Holiday Apartments, Airbnb and Hotels',
-            text: 'The tourist areas of Durrës and Golem need modern work and strict handover deadlines before the summer season. We build suspended ceilings with hidden LED lighting, curtain pockets, acoustically insulated partitions between hotel rooms and decorative walls for receptions and lounges. Fast, clean execution lets you rent out or use the property without delays.',
+            title: 'Corrosion-Resistant Profiles',
+            text: 'Salty air quickly rusts thin 0.4mm profiles and ordinary screws, and the rust stains later show through the paint. We use only galvanized UD, CD, CW and UW profiles 0.6mm thick and phosphated screws. Near windows and balconies we seal the junctions with sealing tape, so moisture cannot get behind the board.',
+            image: '/images/gallery/mur-gipsi-i-lakuar-montim-1.webp',
+            alt: 'Curved gypsum wall during installation on metal profiles',
+          },
+          {
+            title: 'Gypsum Works for Holiday Apartments',
+            text: 'Holiday apartments in Plazh and Golem must be ready before the summer season. We build suspended ceilings with hidden LED lighting, curtain pockets and TV walls, on a work schedule that closes before the rental date. October to May is the best time for this work.',
             image: `${IMG}/dhome-gjumi-tavan-gipsi-5.webp`,
-            alt: 'Gypsum works in Durrës: LED ceiling for a holiday apartment',
+            alt: 'Room with a gypsum ceiling and smooth walls ready for painting',
           },
           {
-            title: 'Rock Wool Thermal Insulation for Villas and Apartment Blocks in Durrës',
-            text: 'In villas in the Gulf of Lalzi, Qerret and the Currila hills, lining external walls from the inside and insulating the ceiling with rock wool significantly reduces summer heat and air-conditioning costs. We combine drywall systems with 5cm or 10cm rock wool and a vapor membrane where needed, creating thermal and acoustic comfort.',
+            title: 'Gypsum Works for Hotels',
+            text: 'In hotels along the coast we build partition walls with rock wool and a double 12.5mm board between rooms, so guests do not hear each other. In receptions and lounges we build arches, lit niches and decorative walls. In corridors and stairwells we use red DF fire-resistant board.',
+            image: '/images/gallery/nike-gipsi-rafte-harqe-ndricim-led-1.webp',
+            alt: 'Gypsum niche with shelves and arches with LED lighting',
           },
         ],
       },
       {
-        title: 'Where We Work in the Durrës Region',
-        paragraphs: ['We cover the whole city of Durrës and the coastline with free on-site measurement:'],
+        title: 'Thermal Insulation with Rock Wool',
+        paragraphs: [
+          'In villas in the Gulf of Lalzi, Qerret and the Currila hills, the summer sun heats the external walls and the top-floor ceiling strongly. Lining the walls from the inside with 5cm or 10cm rock wool and insulating the ceiling reduce the heat entering the room and the hours the air conditioner runs.',
+          'We fit the rock wool between the profiles without gaps and cover it with a 12.5mm board. On walls exposed to moisture we add a vapor membrane, so condensation does not collect inside the wall.',
+        ],
+      },
+      {
+        title: 'Where We Work in Durrës',
+        paragraphs: [
+          'The Torra Gips head office is in Durrës, but it is not a walk-in office. We come to your property in the city and along the coastline, with a free on-site measurement.',
+        ],
         table: {
           head: ['Area in Durrës', 'Work Focus', 'On-Site Measurement Time'],
           rows: [
-            ['Durrës Center, Vollga, Currila, Neighborhoods 1-18', 'Apartment renovations, LED ceilings and partition walls', 'Within 48 hours'],
-            ['Plazh (Iliria, Hekurudha, Plepa)', 'H2 moisture-resistant systems, holiday apartments and hotels', 'Within 48 hours'],
-            ['Golem, Mali i Robit, Qerret', 'Resorts, tourist apartments, acoustic insulation and modern ceilings', 'Within 48 hours'],
-            ['Gulf of Lalzi, Hamallaj, San Pietro', 'Luxury villas, multi-level ceilings, thermal and acoustic insulation', 'Within 48 hours'],
-            ['Shkozet, Spitalle, Sukth, Shijak', 'Commercial buildings, offices, private houses and warehouses', 'Within 48 hours'],
+            ['Durrës Center, Vollga, Currila', 'Apartment renovations, LED ceilings and partition walls', 'Within 48 hours'],
+            ['Plazh (Iliria, Hekurudha, Plepa)', 'H2 moisture-resistant systems and holiday apartments', 'Within 48 hours'],
+            ['Golem, Mali i Robit, Qerret', 'Hotels, tourist apartments and acoustic insulation', 'Within 48 hours'],
+            ['Gulf of Lalzi, Hamallaj', 'Villas, multi-level ceilings and thermal insulation', 'Within 48 hours'],
+            ['Shkozet, Spitallë, Sukth, Shijak', 'Commercial buildings, offices and private houses', 'Within 48 hours'],
           ],
         },
       },
       {
-        title: 'Our Work Process in Durrës (Including for Owners Abroad)',
+        title: 'The Work Process for Owners Abroad',
         paragraphs: [
-          'Many apartment owners in Durrës, Plazh and Golem live outside Albania or in other cities. We have set up a transparent process that lets you follow the project without stress:',
+          'Many apartment owners in Durrës, Plazh and Golem live outside Albania. Our process lets you follow the project from a distance, without being present on site.',
         ],
         steps: [
           {
-            title: 'Free Measurement and Technical Consultation',
-            text: 'We visit your property in Durrës for a laser measurement and recommend the right moisture-resistant materials.',
+            title: 'Free Measurement at the Property',
+            text: 'We visit your property in Durrës for a laser measurement. A relative or the building manager only needs to open the door for us.',
           },
           {
-            title: 'Detailed Quote on WhatsApp',
-            text: 'Within 48 hours you receive a clear quote (materials + installation, or labor only) with a fixed handover date.',
+            title: 'Quote on WhatsApp',
+            text: 'Within 48 hours you receive an itemized quote on WhatsApp, as a full package or labor only, with the handover date.',
           },
           {
             title: 'Photo and Video Reporting',
-            text: 'For clients who are not physically in Durrës, we send daily updates with photos and videos from every installation phase.',
+            text: 'We send updates with photos and videos from every installation phase, from the metal framing to the closing of the joints.',
           },
           {
-            title: 'Complete Finishing from One Team',
-            text: 'Once the gypsum work is closed, our team can continue straight away with [wall plastering](/en/wall-plastering/) and [house painting](/en/painting/) using anti-mold paints.',
+            title: 'Finishing by the Same Team',
+            text: 'Once the gypsum is closed we continue with [wall plastering](/en/wall-plastering/) and [house painting](/en/painting/) using anti-mold paints, so the property is handed over ready to live in.',
           },
         ],
-        after: ['To see the full specifications of our materials, visit our main [gypsum works](/en/) page.'],
+        after: [
+          'The full specifications of our systems are on our main [gypsum works](/en/) page, and how a quote is calculated is on our [gypsum works prices](/en/pricing/) page.',
+        ],
       },
     ],
     faq: {
       title: 'Frequently Asked Questions About Gypsum Works in Durrës',
       items: [
         {
-          question: 'Should green (moisture-resistant) board always be used in Plazh and Golem?',
+          question: 'Should green H2 board always be used in Plazh and Golem?',
           answer:
-            'For bathrooms, kitchens and apartments on the seafront or on ground floors, green (H2) board is essential. On upper floors with good external insulation, standard board in dry rooms can be combined with H2 board in wet areas.',
+            'Green H2 board is essential in bathrooms, kitchens, ground floors and seafront apartments. On upper floors with good external insulation, standard board in dry rooms can be combined with H2 board in wet areas.',
         },
         {
-          question: 'Do you work in Durrës during the winter and spring before the season?',
+          question: 'Why do gypsum profiles rust near the sea?',
           answer:
-            'Yes, we operate all year round. October to May is ideal for renovating hotels and tourist apartments in Plazh, Golem and the Gulf of Lalzi.',
+            'Thin 0.4mm profiles have a weak zinc coating and rust quickly in salty coastal air. In Durrës, Torra Gips uses only 0.6mm galvanized profiles and phosphated screws.',
         },
         {
-          question: 'Do you handle delivery of Knauf/Rigips materials in Durrës and Golem?',
-          answer: 'Yes. We supply and deliver all materials directly to the property, saving you time and logistics costs.',
+          question: 'Do you work in Durrës during winter?',
+          answer:
+            'Yes, Torra Gips works in Durrës all year round. October to May suits hotels and holiday apartments in Plazh, Golem and the Gulf of Lalzi best, because the property is handed over before the season.',
+        },
+        {
+          question: 'How do I follow the project if I live outside Albania?',
+          answer:
+            'Torra Gips sends you the quote on WhatsApp and then photos and videos from every installation phase. The measurement takes place with a relative or the building manager present.',
         },
         {
           question: 'How can I get a quote for gypsum works in Durrës?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. To see what goes into the cost calculation, visit our [pricing](/en/pricing/) page.',
+            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. After the free measurement, the quote is delivered within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
         },
       ],
     },

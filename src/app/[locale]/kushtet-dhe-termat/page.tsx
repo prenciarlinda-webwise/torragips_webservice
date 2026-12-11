@@ -53,7 +53,7 @@ export default async function TermsPage({ params }: Props) {
 
       <PageHeader title={t('title')} breadcrumbs={breadcrumbs}>
         <p className="mt-6 text-sm text-ink-500">
-          {t('lastUpdated')}: Janar 2024
+          {t('lastUpdated')}: janar 2024
         </p>
       </PageHeader>
 

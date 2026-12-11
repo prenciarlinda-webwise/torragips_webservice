@@ -309,6 +309,26 @@
   --tw-prose-td-borders: rgb(var(--line));
 }
 
+/* Tables inside blog posts scroll sideways on phones instead of squeezing their columns. */
+@media (max-width: 639px) {
+  .site .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .site .prose th,
+  .site .prose td {
+    min-width: 9rem;
+  }
+}
+
+/* Photos inside blog posts: one landscape shape, whatever the source orientation. */
+.site .prose img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 10px;

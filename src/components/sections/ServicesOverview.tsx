@@ -26,7 +26,7 @@ export default function ServicesOverview() {
       image: '/images/services/gypsum/patinimi-i-mureve-1.webp',
       imageAlt: locale === 'sq' ? 'Patinim i mureve të brendshme nga Torra Gips' : 'Interior wall plastering by Torra Gips',
       features: locale === 'sq'
-        ? ['Patinim brendshëm', 'Patinim jashtëm', 'Suva dekorative', 'Riparime muraturash']
+        ? ['Patinim i brendshëm', 'Patinim i jashtëm', 'Suva dekorative', 'Riparime muraturash']
         : ['Interior plastering', 'Exterior plastering', 'Decorative plaster', 'Wall repairs'],
     },
     {
@@ -35,7 +35,7 @@ export default function ServicesOverview() {
       image: '/images/services/painting/commercial-exterior-1.webp',
       imageAlt: locale === 'sq' ? 'Lyerje fasade të jashtme nga Torra Gips' : 'Exterior facade painting by Torra Gips',
       features: locale === 'sq'
-        ? ['Lyerje brendshme', 'Lyerje jashtme', 'Bojëra ekologjike', 'Efekte dekorative']
+        ? ['Lyerje e brendshme', 'Lyerje e jashtme', 'Bojëra ekologjike', 'Efekte dekorative']
         : ['Interior painting', 'Exterior painting', 'Eco-friendly paints', 'Decorative effects'],
     },
   ];

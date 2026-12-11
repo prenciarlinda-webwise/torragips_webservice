@@ -64,7 +64,7 @@ const projects: Project[] = [
     nameEn: 'Classic SHPK Automotive',
     nameSq: 'Classic SHPK Automotive',
     categoryEn: 'Automotive & Showroom',
-    categorySq: 'Automjetë & Showroom',
+    categorySq: 'Automjete & Showroom',
     locationEn: 'Tirana-Durres Highway',
     locationSq: 'Autostrada Tiranë-Durrës',
     image: '/images/gallery/projekt_komercial_torra_gips.webp',
@@ -108,7 +108,7 @@ export default function FeaturedProjects() {
           <div className="contents">
             <p className="lead">
               {sq
-                ? 'Kemi pasur nderin të punojmë në disa nga projektet më prestigjioze në Shqipëri. Nga aeroportet tek resortet luksoze, ne sjellim cilësi profesionale.'
+                ? 'Kemi pasur nderin të punojmë në disa nga projektet më prestigjioze në Shqipëri. Nga aeroportet te resortet luksoze, ne sjellim cilësi profesionale.'
                 : "We've had the privilege of working on some of Albania's most prestigious projects. From airports to luxury resorts, we deliver professional quality."}
             </p>
           </div>

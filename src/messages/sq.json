@@ -1,7 +1,7 @@
 {
   "metadata": {
     "title": "Punime Gipsi - +355 68 858 0058 - Torra Gips",
-    "description": "Punime gipsi me materiale Knauf dhe Rigips për shtëpi, zyra dhe objekte komerciale. Matje dhe preventiv falas. Telefononi në +355 68 858 0058.",
+    "description": "Punime gipsi me pllaka Knauf dhe Rigips 12.5mm dhe profile 0.6mm. Matje në objekt dhe preventiv falas brenda 48 orësh. Telefononi +355 68 858 0058.",
     "keywords": "punime gipsi, patinim, lyerje, gips, Tiranë, Durrës, ndërtim, rinovim"
   },
   "common": {
@@ -40,7 +40,7 @@
   },
   "hero": {
     "title": "Punime Gipsi",
-    "subtitle": "Torra Gips realizon punime gipsi me materiale të certifikuara Knauf dhe Rigips, me matje në vend dhe preventiv falas brenda 48 orësh.",
+    "subtitle": "Torra Gips realizon punime gipsi me pllaka Knauf dhe Rigips 12.5mm, me matje në objekt dhe preventiv falas brenda 48 orësh.",
     "cta": "Merr Ofertë Falas",
     "secondaryCta": "Shiko Punimet Tona",
     "trustedBy": "Klientë të kënaqur në Tiranë dhe Durrës",
@@ -51,21 +51,21 @@
   },
   "services": {
     "title": "Cilat Shërbime Ofron Torra Gips?",
-    "subtitle": "Zgjidhje profesionale për çdo projekt ndërtimi dhe rinovimi",
+    "subtitle": "Punime gipsi, patinim muresh dhe lyerje shtëpie nga i njëjti ekip, me matje në objektin tuaj",
     "gypsum": {
       "title": "Punime Gipsi",
-      "shortDescription": "Tavane, ndarja dhomash, dekorime dhe izolime akustike me gips cilësor.",
-      "description": "Ofrojmë zgjidhje të plota për punime gipsi duke përfshirë tavane të varura, ndarja dhomash, dekorime moderne dhe izolime akustike. Përdorim materiale cilësore dhe teknika të avancuara për rezultate të shkëlqyera."
+      "shortDescription": "Tavane të varura, mure ndarëse dhe veshje muresh me pllaka Knauf dhe Rigips 12.5mm mbi profile të zinkuara 0.6mm.",
+      "description": "Ofrojmë zgjidhje të plota për punime gipsi duke përfshirë tavane të varura, ndarje dhomash, dekorime moderne dhe izolime akustike. Përdorim materiale cilësore dhe teknika të avancuara për rezultate të shkëlqyera."
     },
     "plastering": {
       "title": "Patinim",
-      "shortDescription": "Patinim i brendshëm dhe i jashtëm me material cilësor për sipërfaqe të lëmuara.",
-      "description": "Shërbime profesionale patinimit për sipërfaqe të brendshme dhe të jashtme. Përdorim teknika tradicionale dhe moderne për të arritur përfundime të përsosura dhe të qëndrueshme."
+      "shortDescription": "Patinim muresh në standardin Q3 dhe Q4, me zmerilim me vakum pa pluhur dhe kontroll me dritë anësore.",
+      "description": "Shërbime profesionale patinimi për sipërfaqe të brendshme dhe të jashtme. Përdorim teknika tradicionale dhe moderne për të arritur përfundime të përsosura dhe të qëndrueshme."
     },
     "painting": {
       "title": "Lyerje",
-      "shortDescription": "Lyerje profesionale e mureve të brendshme dhe të jashtme me bojëra cilësore.",
-      "description": "Ofrojmë shërbime lyerjeje të brendshme dhe të jashtme duke përdorur bojëra të cilësisë së lartë. Përfundime të pastëra dhe të qëndrueshme për çdo lloj sipërfaqeje."
+      "shortDescription": "Lyerje shtëpie me bojëra Dulux, Jotun dhe Caparol, me mbrojtje të mobilieve dhe dorëzim të pastër.",
+      "description": "Ofrojmë shërbime lyerjeje të brendshme dhe të jashtme duke përdorur bojëra të cilësisë së lartë. Përfundime të pastra dhe të qëndrueshme për çdo lloj sipërfaqeje."
     },
     "features": {
       "quality": "Cilësi e Lartë",
@@ -76,30 +76,30 @@
   },
   "whyUs": {
     "title": "Pse të Zgjidhni Torra Gips?",
-    "subtitle": "Cilësi, besueshmëri dhe profesionalizëm në çdo projekt",
+    "subtitle": "Gjashtë standarde teknike që zbatojmë në çdo objekt",
     "experience": {
-      "title": "Eksperiencë e Gjatë",
-      "description": "Vite eksperiencë në sektorin e ndërtimit dhe rinovimit"
+      "title": "100+ Projekte të Përfunduara",
+      "description": "Që nga viti 2020 kemi dorëzuar mbi 100 projekte, mes tyre Aeroporti Ndërkombëtar i Vlorës, Green Coast dhe Rolling Hills."
     },
     "quality": {
-      "title": "Materiale Cilësore",
-      "description": "Përdorim vetëm materiale të certifikuara dhe të cilësisë së lartë"
+      "title": "Pllaka Gipsi 12.5mm",
+      "description": "Montojmë vetëm pllaka origjinale Knauf dhe Rigips 12.5mm, jeshile H2 për lagështirë dhe të kuqe DF për zjarr."
     },
     "team": {
-      "title": "Ekip Profesional",
-      "description": "Punëtorë të kualifikuar dhe me eksperiencë të gjatë"
+      "title": "Profile të Zinkuara 0.6mm",
+      "description": "Konstruksioni mbahet nga profile UD, CD, CW dhe UW me trashësi 0.6mm, jo nga profilet e holla 0.4mm që shkaktojnë çarje."
     },
     "pricing": {
-      "title": "Çmime Konkurruese",
-      "description": "Ofrojmë cilësi të lartë me çmime të arsyeshme"
+      "title": "Nivelim me Lazer 360 Gradë",
+      "description": "Çdo tavan dhe mur nivelohet me lazer 360 gradë, që drita anësore e shiritave LED të mos nxjerrë asnjë valëzim."
     },
     "warranty": {
-      "title": "Garanci Pune",
-      "description": "Garantojmë cilësinë e punës sonë"
+      "title": "Fuga me Shirit Përforcues",
+      "description": "Fugat mbushen me Knauf Uniflott ose Fugenfüller dhe shirit letre ose fibre xhami, pastaj patinohen në standardin Q3 ose Q4."
     },
     "support": {
-      "title": "Mbështetje 24/7",
-      "description": "Jemi gjithmonë të gatshëm për klientët tanë"
+      "title": "Preventiv Brenda 48 Orësh",
+      "description": "Pas matjes falas në objekt merrni preventivin e ndarë zë për zë brenda 48 orësh, me datën e fillimit dhe të dorëzimit."
     }
   },
   "testimonials": {
@@ -132,7 +132,7 @@
   },
   "cta": {
     "title": "Gati për të Filluar Projektin Tuaj?",
-    "subtitle": "Na kontaktoni sot për një konsultë falas dhe ofertë pa detyrim",
+    "subtitle": "Na kontaktoni sot për matje falas në objekt dhe preventiv brenda 48 orësh",
     "button": "Na Kontaktoni Tani"
   },
   "areas": {
@@ -143,7 +143,7 @@
   },
   "contact": {
     "title": "Na Kontaktoni",
-    "subtitle": "Jemi këtu për t'ju ndihmuar me projektin tuaj",
+    "subtitle": "Telefononi, shkruani në WhatsApp ose plotësoni formularin. Vijmë ne në objektin tuaj për matje falas.",
     "form": {
       "name": "Emri Juaj",
       "namePlaceholder": "Shkruani emrin tuaj",
@@ -165,7 +165,7 @@
       "phone": "Telefoni",
       "email": "Email",
       "hours": "Orari",
-      "hoursValue": "E Hënë - E Diel, 08:00 - 19:00"
+      "hoursValue": "E hënë - e diel, 08:00 - 19:00"
     }
   },
   "whatsapp": {
@@ -179,7 +179,7 @@
     "subtitle": "Njihuni me ekipin tonë profesional",
     "story": {
       "title": "Historia Jonë",
-      "content": "Torra Gips u themelua nga Arditi, një i ri ambicioz me vizion të qartë: të ofronte shërbime gipsi, patinimi dhe lyerje me standartin më të lartë në Shqipëri. I udhëhequr nga vlerat dhe ambicia, Arditi investoi që në fillim në njohuritë më të mira, materialet më cilësore dhe mjetet më të avancuara të menaxhimit. Sot, Torra Gips ka realizuar mbi 100 projekte, duke përfshirë punime në Aeroportin Ndërkombëtar të Vlorës, resortin Green Coast dhe kompleksin Rolling Hills."
+      "content": "Torra Gips u themelua nga Arditi, një i ri ambicioz me vizion të qartë: të ofronte shërbime gipsi, patinimi dhe lyerjeje me standardin më të lartë në Shqipëri. I udhëhequr nga vlerat dhe ambicia, Arditi investoi që në fillim në njohuritë më të mira, materialet më cilësore dhe mjetet më të avancuara të menaxhimit. Sot, Torra Gips ka realizuar mbi 100 projekte, duke përfshirë punime në Aeroportin Ndërkombëtar të Vlorës, resortin Green Coast dhe kompleksin Rolling Hills."
     },
     "founder": {
       "title": "Themeluesi",
@@ -221,7 +221,7 @@
     }
   },
   "footer": {
-    "description": "Shërbime profesionale të punimeve të gipsit, patinimit dhe lyerjes në Tiranë dhe Durrës.",
+    "description": "Torra Gips realizon punime gipsi, patinim muresh dhe lyerje shtëpie në Tiranë dhe Durrës.",
     "quickLinks": "Lidhje të Shpejta",
     "services": "Shërbimet",
     "contact": "Kontakti",

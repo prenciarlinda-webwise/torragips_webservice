@@ -28,7 +28,7 @@ const SECTIONS = {
   },
   sq: {
     services: [
-      ['Punime Gipsi', '/', 'Tavane të varura, ndarja hapësirash, dekorime arkitekturore dhe izolim akustik e termik.'],
+      ['Punime Gipsi', '/', 'Tavane të varura, ndarje hapësirash, dekorime arkitekturore dhe izolim akustik e termik.'],
       ['Patinim', '/patinim/', 'Patinim i brendshëm dhe i jashtëm, suva dekorative, riparime dhe restaurime muraturash.'],
       ['Lyerje', '/lyerje/', 'Lyerje e brendshme dhe e jashtme, efekte dekorative dhe përfundime të qëndrueshme.'],
       ['Çmime', '/cmime/', 'Çfarë përcakton çmimin e punimeve të gipsit, patinimit dhe lyerjes, dhe si të merrni preventiv falas brenda 48 orësh.'],
@@ -60,7 +60,7 @@ function blogList(locale: 'en' | 'sq', limit: number): string {
 
 export function GET() {
   const summary =
-    `${COMPANY.name} is a professional interior-finishing contractor based in Tirana, Albania, ` +
+    `${COMPANY.name} is a professional interior-finishing contractor with its head office in Durrës, Albania, ` +
     `serving Tirana and Durrës. We provide gypsum works (punime gipsi), wall plastering (patinim) ` +
     `and painting (lyerje) for residential and commercial projects. 100+ completed projects including ` +
     `Vlora International Airport, Green Coast Resort, Rolling Hills and Lion Park. We use Knauf and Rigips ` +

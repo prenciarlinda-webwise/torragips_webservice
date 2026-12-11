@@ -22,8 +22,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: 'Contact Torra Gips - Free Measurement - +355 68 858 0058',
-    description: 'Contact Torra Gips for gypsum works, plastering and painting in Tirana and Durrës. Call +355 68 858 0058 or send a message for a free consultation.',
+    title: 'Contact - +355 68 858 0058 - Torra Gips',
+    description: 'Contact Torra Gips on +355 68 858 0058 or on WhatsApp. We come to your property for a free measurement and deliver the quote within 48 hours.',
     alternates: {
       canonical: `${pathPrefix(locale)}/contact/`,
       languages: {
@@ -115,14 +115,17 @@ export default async function ContactPage({ params }: Props) {
               </h2>
               <p className="lead mt-5 max-w-md">
                 {isAlbanian
-                  ? 'Na kontaktoni për një konsultë falas dhe ofertë të personalizuar.'
-                  : 'Contact us for a free consultation and personalized quote.'}
+                  ? 'Na kontaktoni për matje falas në objekt dhe preventiv brenda 48 orësh.'
+                  : 'Contact us for a free on-site measurement and a quote within 48 hours.'}
               </p>
 
               <div className="mt-10 border-t border-line">
                 <div className="grid grid-cols-3 gap-4 border-b border-line py-5">
                   <h3 className="text-sm font-medium text-ink-500">{t('info.address')}</h3>
-                  <p className="col-span-2 font-semibold text-ink-900">{`${COMPANY.address.street}, ${COMPANY.address.locality} ${COMPANY.address.postalCode}`}</p>
+                  <div className="col-span-2">
+                    <p className="font-semibold text-ink-900">{`Head office ${COMPANY.address.street}, ${COMPANY.address.locality} ${COMPANY.address.postalCode}`}</p>
+                    <p className="mt-1 text-sm text-ink-500">We have no walk-in office. We come to your property for a free measurement.</p>
+                  </div>
                 </div>
                 <div className="grid grid-cols-3 gap-4 border-b border-line py-5">
                   <h3 className="text-sm font-medium text-ink-500">{t('info.hours')}</h3>
@@ -130,7 +133,7 @@ export default async function ContactPage({ params }: Props) {
                     <p className="font-semibold text-ink-900">{t('info.hoursValue')}</p>
                     <p className="mt-1 text-sm text-tint">
                       {isAlbanian
-                        ? 'Për projekte komerciale: orare fleksibël'
+                        ? 'Për projekte komerciale: orare fleksible'
                         : 'For commercial projects: flexible hours'}
                     </p>
                   </div>
@@ -147,7 +150,7 @@ export default async function ContactPage({ params }: Props) {
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Location"
+                  title="Torra Gips on Google Maps"
                 />
               </div>
             </div>

@@ -29,22 +29,26 @@ export default function SpecSections({ sections }: { sections: ContentSection[] 
               </div>
 
               {s.items && hasImages && (
-                // Two columns (four items form 2 rows x 2 columns); on wide screens each
-                // card puts the uncropped photo beside its text.
+                // Two columns (four items form 2 rows x 2 columns). Every photo is cropped to
+                // the same 4:3 landscape shape and sits above its text.
                 <div className="grid gap-6 md:grid-cols-2">
                   {s.items.map((item) => (
-                    <article key={item.title} className="card group flex flex-col xl:flex-row">
+                    <article key={item.title} className="card group flex flex-col">
                       {item.image && (
-                        <div className="shrink-0 xl:w-[42%]">
-                          <div className="frame aspect-[3/4]">
+                        <figure>
+                          <div className="frame aspect-[4/3]">
                             <Image
                               src={item.image}
                               alt={item.alt ?? item.title}
                               fill
-                              sizes="(min-width: 1280px) 20vw, (min-width: 768px) 45vw, 100vw"
+                              sizes="(min-width: 768px) 45vw, 100vw"
+                              className="!object-cover"
                             />
                           </div>
-                        </div>
+                          <figcaption className="border-b border-line px-5 py-3 text-sm text-ink-500 md:px-7">
+                            {item.alt ?? item.title}
+                          </figcaption>
+                        </figure>
                       )}
                       <div className="p-5 md:p-7">
                         <h3 className="h3 mb-3">{item.title}</h3>

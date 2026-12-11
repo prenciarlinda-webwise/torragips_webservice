@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
     title: locale === 'sq'
-      ? 'Blog - Punime Gipsi, Patinim & Lyerje Këshilla - Torra Gips'
+      ? 'Këshilla për Punime Gipsi, Patinim e Lyerje - Torra Gips'
       : 'Blog - Gypsum Works, Plastering & Painting Tips - Torra Gips',
     description: locale === 'sq'
-      ? 'Këshilla dhe udhëzues profesionale për punime gipsi, patinim muresh dhe lyerje. Mësoni më shumë nga ekspertët e Torra Gips.'
+      ? 'Këshilla dhe udhëzues profesionalë për punime gipsi, patinim muresh dhe lyerje. Mësoni më shumë nga ekspertët e Torra Gips.'
       : 'Professional tips and guides for gypsum works, wall plastering and painting. Learn more from Torra Gips experts.',
     alternates: {
       canonical: `${pathPrefix(locale)}/blog/`,
@@ -67,11 +67,12 @@ export default async function BlogPage({ params }: Props) {
                   className={`group flex flex-col ${index === 0 ? 'md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-12' : ''}`}
                 >
                   {post.image && (
-                    <div className={`frame ${index === 0 ? 'aspect-[3/4] lg:col-span-4' : 'aspect-[3/4]'}`}>
+                    <div className={`frame aspect-[4/3] ${index === 0 ? 'lg:col-span-7' : ''}`}>
                       <Image
                         src={post.image}
                         alt=""
                         fill
+                        className="!object-cover"
                         sizes={index === 0 ? '(min-width: 1024px) 55vw, 100vw' : '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw'}
                       />
                     </div>

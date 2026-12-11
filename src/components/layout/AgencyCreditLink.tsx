@@ -3,7 +3,7 @@
 import { trackEvent } from '@/lib/analytics';
 
 const AGENCY_URL =
-  'https://www.bytriad.com/seo/seo-lokal?utm_source=torragips.com&utm_medium=referral&utm_campaign=footer_credit';
+  'https://klikoom.com/?utm_source=client_footer&utm_medium=referral&utm_campaign=torra-gips';
 
 export default function AgencyCreditLink() {
   const handleClick = () => {
