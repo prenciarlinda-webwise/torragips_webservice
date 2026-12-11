@@ -16,19 +16,19 @@ import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
 // Where each post sends its readers (frontmatter `funnelTarget`), and how the link reads.
 const FUNNEL: Record<FunnelTarget, Record<'sq' | 'en', { href: string; anchor: string; topic: string }>> = {
   gypsum: {
-    sq: { href: '/', anchor: 'shërbimet tona të punimeve të gipsit', topic: 'punime gipsi' },
+    sq: { href: '/', anchor: 'punime gipsi', topic: 'punime gipsi' },
     en: { href: '/en/', anchor: 'gypsum works services', topic: 'gypsum works' },
   },
   plastering: {
-    sq: { href: '/patinim/', anchor: 'shërbimet tona të patinimit profesional', topic: 'patinim' },
+    sq: { href: '/patinim/', anchor: 'patinim muresh', topic: 'patinim muresh' },
     en: { href: '/en/wall-plastering/', anchor: 'professional plastering services', topic: 'wall plastering' },
   },
   painting: {
-    sq: { href: '/lyerje/', anchor: 'shërbimet tona të lyerjes', topic: 'lyerje' },
+    sq: { href: '/lyerje/', anchor: 'lyerje shtëpie', topic: 'lyerje shtëpie' },
     en: { href: '/en/painting/', anchor: 'painting services', topic: 'painting' },
   },
   pricing: {
-    sq: { href: '/cmime/', anchor: 'si të merrni preventiv falas', topic: 'një preventiv' },
+    sq: { href: '/cmime/', anchor: 'çmime gipsi', topic: 'një preventiv' },
     en: { href: '/en/pricing/', anchor: 'how to get a free quote', topic: 'a quote' },
   },
 };
@@ -64,7 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    // Post titles are written to 50-60 characters on their own, so no brand suffix.
+    // The frontmatter title is the complete <title> tag; nothing is appended to it.
     title: post.title,
     description: post.excerpt,
     alternates: {
@@ -116,20 +116,25 @@ export default async function BlogPostPage({ params }: Props) {
   // Strip first # heading from content to prevent duplicate H1
   const contentWithoutH1 = post.content.replace(/^#\s+.+\n+/, '');
   const contentHtml = await markdownToHtml(contentWithoutH1);
+  // The call and WhatsApp box sits directly under the first paragraph, so split there.
+  const leadEnd = contentHtml.indexOf('</p>');
+  const leadHtml = leadEnd === -1 ? '' : contentHtml.slice(0, leadEnd + 4);
+  const bodyHtml = leadEnd === -1 ? contentHtml : contentHtml.slice(leadEnd + 4);
 
   const isSq = locale === 'sq';
-  const funnel = FUNNEL[post.funnelTarget][isSq ? 'sq' : 'en'];
+  const funnelBase = FUNNEL[post.funnelTarget][isSq ? 'sq' : 'en'];
+  const funnel = { ...funnelBase, anchor: post.funnelAnchor || funnelBase.anchor };
   const cta = {
     call: isSq ? `Telefono Tani ${COMPANY.phone}` : `Call Now ${COMPANY.phone}`,
-    whatsapp: isSq ? 'Kërko Preventiv në WhatsApp' : 'Request a Quote on WhatsApp',
+    whatsapp: isSq ? 'Dërgo Planimetrinë në WhatsApp' : 'Send Your Floor Plan on WhatsApp',
     whatsappMessage: isSq
-      ? `Përshëndetje Torra Gips, lexova artikullin "${post.title}" dhe dua të kërkoj preventiv për ${funnel.topic}.`
-      : `Hello Torra Gips, I read your article "${post.title}" and would like to request a quote for ${funnel.topic}.`,
+      ? `Përshëndetje Torra Gips, lexova artikullin "${post.h1}" dhe dua të kërkoj preventiv për ${funnel.topic}.`
+      : `Hello Torra Gips, I read your article "${post.h1}" and would like to request a quote for ${funnel.topic}.`,
   };
 
   const breadcrumbs = [
     { label: tNav('blog'), href: '/blog' },
-    { label: post.title },
+    { label: post.breadcrumb },
   ];
 
   return (
@@ -138,11 +143,11 @@ export default async function BlogPostPage({ params }: Props) {
         items={[
           { name: locale === 'sq' ? 'Kryefaqja' : 'Home', url: `${pathPrefix(locale)}/` },
           { name: t('title'), url: `${pathPrefix(locale)}/blog/` },
-          { name: post.title, url: `${pathPrefix(locale)}/blog/${slug}/` },
+          { name: post.breadcrumb, url: `${pathPrefix(locale)}/blog/${slug}/` },
         ]}
       />
       <ArticleSchema
-        headline={post.title}
+        headline={post.h1}
         description={post.excerpt}
         url={`${pathPrefix(locale)}/blog/${slug}/`}
         image={post.image}
@@ -160,7 +165,7 @@ export default async function BlogPostPage({ params }: Props) {
             </span>
           </div>
           <h1 className="h2 max-w-4xl !text-[clamp(2rem,4.4vw,3.75rem)]">
-            {post.title}
+            {post.h1}
           </h1>
           <div className="mt-8 flex flex-wrap items-center gap-x-3 text-sm text-ink-500">
             <span>{post.author}</span>
@@ -173,25 +178,6 @@ export default async function BlogPostPage({ params }: Props) {
               })}
             </span>
           </div>
-
-          {/* Above-the-fold lead actions: most blog traffic is mobile and never reaches the footer CTA */}
-          <div className="mt-8 max-w-3xl border-l-2 border-tint bg-plaster-100 p-5 md:p-6">
-            <p className="text-[0.9375rem] font-semibold leading-relaxed text-ink-900 md:text-base">
-              {isSq
-                ? 'Keni një projekt? Matje në vend dhe preventiv falas brenda 48 orësh.'
-                : 'Have a project? On-site measurement and a free quote within 48 hours.'}
-            </p>
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-              <a href={`tel:${COMPANY.whatsapp}`} className="btn-ink">
-                <PhoneIcon />
-                {cta.call}
-              </a>
-              <a href={whatsappHref(cta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-line">
-                <WhatsAppIcon />
-                {cta.whatsapp}
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -200,24 +186,49 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="container-custom">
           <div className="grid grid-cols-1 gap-x-16 gap-y-12 border-t border-ink-900 pt-10 md:pt-14 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-8">
-              <article
-                className="prose prose-lg max-w-3xl prose-headings:font-semibold prose-img:w-full"
-                dangerouslySetInnerHTML={{ __html: contentHtml }}
-              />
+              {leadHtml && <div className="prose prose-lg max-w-3xl prose-headings:font-semibold prose-img:w-full" dangerouslySetInnerHTML={{ __html: leadHtml }} />}
 
-              {/* Related Service Link */}
-              <div className="mt-12 max-w-3xl border-l-2 border-tint pl-6">
-                <p className="text-lg font-medium leading-relaxed text-ink-900">
-                  {locale === 'sq'
-                    ? 'Keni nevojë për ndihmë profesionale? Shikoni '
-                    : 'Need professional help? Check out our '}
-                  <a href={funnel.href} className="link font-semibold">
-                    {funnel.anchor}
-                  </a>
-                  {locale === 'sq' ? ' ose telefononi ' : ' or call us at '}
-                  <a href="tel:+355688580058" className="link font-semibold">+355 68 858 0058</a>
-                  {locale === 'sq' ? ' për konsultë falas.' : ' for a free consultation.'}
+              {/* Call and WhatsApp directly under the first paragraph: most blog traffic is mobile
+                  and never reaches the end of the post. */}
+              <div className="my-8 max-w-3xl border-l-2 border-tint bg-plaster-100 p-5 md:p-6">
+                <p className="text-[0.9375rem] font-semibold leading-relaxed text-ink-900 md:text-base">
+                  {isSq
+                    ? 'Keni një projekt? Matje në objekt dhe preventiv falas brenda 48 orësh.'
+                    : 'Have a project? On-site measurement and a free quote within 48 hours.'}
                 </p>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                  <a href={`tel:${COMPANY.whatsapp}`} className="btn-ink">
+                    <PhoneIcon />
+                    {cta.call}
+                  </a>
+                  <a href={whatsappHref(cta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-line">
+                    <WhatsAppIcon />
+                    {cta.whatsapp}
+                  </a>
+                </div>
+              </div>
+
+              <article className="prose prose-lg max-w-3xl prose-headings:font-semibold prose-img:w-full" dangerouslySetInnerHTML={{ __html: bodyHtml }} />
+
+              {/* End-of-post box: routes to the post's funnel page */}
+              <div className="mt-12 max-w-3xl border-l-2 border-tint bg-plaster-100 p-5 md:p-6">
+                <p className="text-[0.9375rem] font-semibold leading-relaxed text-ink-900 md:text-base">
+                  {isSq ? 'Torra Gips realizon ' : 'Torra Gips delivers '}
+                  <a href={funnel.href} className="link">{funnel.anchor}</a>
+                  {isSq
+                    ? ' në Tiranë dhe Durrës. Matje në objekt dhe preventiv falas brenda 48 orësh.'
+                    : ' in Tirana and Durrës. On-site measurement and a free quote within 48 hours.'}
+                </p>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                  <a href={`tel:${COMPANY.whatsapp}`} className="btn-ink">
+                    <PhoneIcon />
+                    {cta.call}
+                  </a>
+                  <a href={whatsappHref(cta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-line">
+                    <WhatsAppIcon />
+                    {cta.whatsapp}
+                  </a>
+                </div>
               </div>
 
               {/* Tags */}
@@ -315,8 +326,8 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="lg:col-span-8">
               {post.faq.map((item, i) => (
                 <details key={i} className="group border-t border-line py-6 first:border-t-0 first:pt-0">
-                  <summary className="h3 cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden">
-                    {item.question}
+                  <summary className="cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden">
+                    <h3 className="h3">{item.question}</h3>
                   </summary>
                   <p className="copy mt-3 max-w-3xl">{item.answer}</p>
                 </details>

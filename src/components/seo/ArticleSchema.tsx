@@ -1,5 +1,6 @@
 import { COMPANY, SITE_CONFIG } from '@/lib/constants';
 import JsonLd from './JsonLd';
+import { BUSINESS_ID } from './LocalBusinessSchema';
 
 interface ArticleSchemaProps {
   headline: string;
@@ -34,12 +35,15 @@ export default function ArticleSchema({
     ...(image && { image: `${SITE_CONFIG.url}${image}` }),
     datePublished,
     dateModified: dateModified || datePublished,
+    // Author and publisher are the business entity declared on the homepage.
     author: {
       '@type': 'Organization',
+      '@id': BUSINESS_ID,
       name: author,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': BUSINESS_ID,
       name: COMPANY.name,
       url: SITE_CONFIG.url,
       logo: {

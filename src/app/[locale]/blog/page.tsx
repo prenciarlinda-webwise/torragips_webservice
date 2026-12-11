@@ -82,7 +82,7 @@ export default async function BlogPage({ params }: Props) {
                       <span>{post.category}</span>
                     </p>
                     <h2 className={`mt-3 font-semibold text-ink-900 transition-colors group-hover:text-tint ${index === 0 ? 'text-3xl md:text-4xl' : 'line-clamp-3 text-xl md:text-[1.375rem]'}`}>
-                      {post.title}
+                      {post.h1}
                     </h2>
                     <p className={`copy mt-3 ${index === 0 ? '' : 'mb-6 line-clamp-3'}`}>
                       {post.excerpt}

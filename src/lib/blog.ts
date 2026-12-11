@@ -29,13 +29,21 @@ export const BLOG_ALTERNATES: Record<string, string> = {
   'stili-minimalist-apo-klasik-per-shtepine': 'minimalist-vs-classic-style-for-your-home',
   'sa-zgjat-rinovimi-i-nje-apartamenti': 'how-long-does-apartment-renovation-take',
   'rinovim-apo-ndertim-i-ri-cila-eshte-zgjidhja-e-duhur': 'renovate-or-build-new-which-is-right-for-you',
+  'si-te-pergatisni-muret-per-lyerje': 'how-to-prepare-walls-for-painting',
+  'pse-gipsi-material-kyc-ndertime-moderne': 'why-gypsum-key-material-modern-construction',
 };
 
 const postsDirectory = path.join(process.cwd(), 'src/content/blog');
 
 export interface BlogPost {
   slug: string;
+  // `title` is the <title> tag. `h1` is the on-page heading and card title, and `breadcrumb`
+  // the short last crumb; both fall back to the title when a post does not set them.
   title: string;
+  h1: string;
+  breadcrumb: string;
+  // Exact anchor text for the link to the post's funnel page (falls back to the default).
+  funnelAnchor?: string;
   excerpt: string;
   content: string;
   date: string;
@@ -70,6 +78,9 @@ export function getPostBySlug(slug: string, locale: string): BlogPost | null {
   return {
     slug: realSlug,
     title: data.title || '',
+    h1: data.h1 || data.title || '',
+    breadcrumb: data.breadcrumb || data.h1 || data.title || '',
+    funnelAnchor: data.funnelAnchor,
     excerpt: data.excerpt || '',
     content,
     date: data.date || '',
