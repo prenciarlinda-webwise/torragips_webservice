@@ -3,7 +3,7 @@
 import { trackEvent } from '@/lib/analytics';
 
 const AGENCY_URL =
-  'https://klikoom.com/?utm_source=client_footer&utm_medium=referral&utm_campaign=torra-gips';
+  'https://www.klikoom.com/?utm_source=client_footer&utm_medium=referral&utm_campaign=torra-gips';
 
 export default function AgencyCreditLink() {
   const handleClick = () => {
