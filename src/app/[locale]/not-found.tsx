@@ -6,7 +6,7 @@ export default function NotFound() {
   const t = useTranslations('notFound');
 
   return (
-    <section className="pt-[4.5rem]">
+    <section className="pt-[7rem]">
       <div className="container-custom grid min-h-[70vh] items-end gap-x-14 gap-y-8 py-16 md:py-24 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <div

@@ -14,7 +14,7 @@ export default function Error({
   }, [error]);
 
   return (
-    <section className="pt-[4.5rem]">
+    <section className="pt-[7rem]">
       <div className="container-custom flex min-h-[70vh] items-center py-16 md:py-24">
         <div className="w-full max-w-2xl border-t border-ink-900 pt-8">
           <h1 className="display mb-6">Diçka shkoi keq</h1>

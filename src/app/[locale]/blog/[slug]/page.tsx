@@ -156,7 +156,7 @@ export default async function BlogPostPage({ params }: Props) {
       />
       {post.faq && post.faq.length > 0 && <FAQSchema items={post.faq} />}
 
-      <section className="pt-[4.5rem]">
+      <section className="pt-[7rem]">
         <div className="container-custom pb-14 pt-10 md:pb-20 md:pt-14">
           <Breadcrumbs items={breadcrumbs} className="mb-8 text-ink-800 md:mb-12" />
           <div className="mb-5">

@@ -16,7 +16,7 @@ export default function SpecSections({ sections }: { sections: ContentSection[] 
             key={s.title}
             id={s.id}
             // scroll-mt clears the fixed header when the section is reached through its anchor
-            className={`scroll-mt-[4.5rem] ${idx % 2 === 0 ? 'section-padding bg-plaster-50' : 'section-padding bg-plaster-100'}`}
+            className={`scroll-mt-[7rem] ${idx % 2 === 0 ? 'section-padding bg-plaster-50' : 'section-padding bg-plaster-100'}`}
           >
             <div className="container-custom">
               <div className="sec-head">
@@ -113,8 +113,8 @@ export default function SpecSections({ sections }: { sections: ContentSection[] 
               {s.steps && (
                 <ol className={`grid gap-6 sm:grid-cols-2 ${stepCols}`}>
                   {s.steps.map((step, i) => (
-                    <li key={step.title} className="card p-6 md:p-7">
-                      <span className="mb-5 flex h-10 w-10 items-center justify-center bg-sage-600 text-base font-bold text-white">
+                    <li key={step.title} className="on-dark bg-plaster-100 p-6 text-center md:p-7">
+                      <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-cta text-2xl font-extrabold text-cta-ink">
                         {i + 1}
                       </span>
                       <p className="copy">

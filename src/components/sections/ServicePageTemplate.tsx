@@ -136,7 +136,7 @@ export default function ServicePageTemplate({
       <LocalBusinessSchema locale={locale} />
 
       {/* Hero Section */}
-      <section className="relative flex min-h-[70vh] items-center pt-[4.5rem]">
+      <section className="relative flex min-h-[70vh] items-center pt-[7rem]">
         <div className="absolute inset-0">
           <Image
             src={heroImage}

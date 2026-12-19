@@ -11,6 +11,7 @@ import {
 } from '@/components/sections';
 import SpecSections from '@/components/sections/SpecSections';
 import KleringRibbon from '@/components/sections/KleringRibbon';
+import StageCompare from '@/components/sections/StageCompare';
 import LatestProject from '@/components/sections/LatestProject';
 import SpecFAQ from '@/components/sections/SpecFAQ';
 import { specMetadata } from '@/components/sections/SpecPage';
@@ -36,10 +37,18 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   const c = home[locale === 'sq' ? 'sq' : 'en'];
-  const trust =
+  const stats =
     locale === 'sq'
-      ? '100+ projekte të përfunduara · 5+ vite eksperiencë · Materiale Knauf dhe Rigips'
-      : '100+ completed projects · 5+ years of experience · Knauf and Rigips materials';
+      ? [
+          { value: '100+', label: 'projekte të përfunduara' },
+          { value: '5+', label: 'vite eksperiencë' },
+          { value: 'Knauf & Rigips', label: 'materiale të certifikuara' },
+        ]
+      : [
+          { value: '100+', label: 'completed projects' },
+          { value: '5+', label: 'years of experience' },
+          { value: 'Knauf & Rigips', label: 'certified materials' },
+        ];
 
   return (
     <>
@@ -50,7 +59,7 @@ export default async function HomePage({ params }: Props) {
         title={c.h1}
         answer={c.answer}
         cta={c.cta}
-        trust={trust}
+        stats={stats}
         image="/images/gallery/projekt_komercial_torra_gips.webp"
         imageAlt={
           locale === 'sq'
@@ -58,13 +67,14 @@ export default async function HomePage({ params }: Props) {
             : 'Commercial gypsum works with Knauf systems by Torra Gips'
         }
       />
-      <ServicesOverview />
       <KleringRibbon />
+      <ServicesOverview />
+      <WhyChooseUs />
       <Testimonials />
       <SpecSections sections={c.sections} />
+      <StageCompare />
       <LatestProject />
       <FeaturedProjects />
-      <WhyChooseUs />
       <VideoShowcase locale={locale} category="gips" limit={6} />
       <SpecFAQ title={c.faq.title} items={c.faq.items} />
       <CTA />

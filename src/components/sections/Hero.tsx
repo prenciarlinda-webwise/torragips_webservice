@@ -1,16 +1,14 @@
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
-import { COMPANY } from '@/lib/constants';
 import type { PageCta } from '@/content/pages/types';
-import { whatsappHref } from '@/components/features/StickyMobileCTA';
-import { ContactForm } from '@/components/forms';
-import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
+import QuoteCard from '@/components/forms/QuoteCard';
 
 type Props = {
   title: string;
   answer: string;
   cta: PageCta;
-  trust?: string;
+  // Up to three proof points shown as large figures under the intro.
+  stats?: { value: string; label: string }[];
   // Full-width background photo of finished work.
   image?: string;
   imageAlt?: string;
@@ -18,68 +16,59 @@ type Props = {
 
 const DEFAULT_IMAGE = '/images/gallery/projekt_komercial_torra_gips.webp';
 
-export default function Hero({ title, answer, cta, trust, image = DEFAULT_IMAGE, imageAlt = '' }: Props) {
+export default function Hero({ title, answer, cta, stats = [], image = DEFAULT_IMAGE, imageAlt = '' }: Props) {
   const locale = useLocale();
-  const facts = trust?.split(' · ') ?? [];
+  // Short titles are set very large; longer ones step down so they stay within three lines.
+  const titleSize =
+    title.length <= 16
+      ? 'text-[clamp(2.5rem,5.4vw,4.75rem)]'
+      : title.length <= 28
+        ? 'text-[clamp(2.25rem,4.6vw,4rem)]'
+        : 'text-[clamp(2.25rem,4.2vw,3.75rem)]';
 
   return (
-    <section className="pt-[4.5rem]">
-      <div className="relative isolate flex overflow-hidden lg:min-h-[min(calc(100svh-8.25rem),46rem)]">
+    <section className="bg-plaster-50 pt-[7rem]">
+      {/* Full-width photo with the headline on it; the quote bar is docked across its lower edge. */}
+      <div className="relative isolate overflow-hidden">
         <Image src={image} alt={imageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
-        {/* Dark-blue scrim: solid behind the copy, lighter towards the form */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-sage-900/90 via-sage-900/60 to-sage-900/25" />
+        <div className="absolute inset-0 -z-10 bg-sage-900/75" />
 
-        <div className="container-custom grid items-center gap-x-12 gap-y-10 py-12 md:py-16 lg:grid-cols-12 lg:py-20">
-          <div className="on-dark lg:col-span-7">
-            <h1 className="display">{title}</h1>
-            <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white md:mt-6 md:text-xl">{answer}</p>
+        <div className="container-custom pb-24 pt-10 text-center md:pb-36 md:pt-12 lg:pb-40 lg:pt-14">
+          <h1 className={`mx-auto max-w-4xl font-extrabold leading-[1] tracking-[-0.03em] !text-white ${titleSize}`}>{title}</h1>
+          <p className="mx-auto mt-5 max-w-3xl text-lg font-medium leading-relaxed text-white md:text-xl lg:mt-6">{answer}</p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={`tel:${COMPANY.whatsapp}`} className="btn-ink btn-lg">
-                <PhoneIcon />
-                {cta.call}
-              </a>
-              <a
-                href={whatsappHref(cta.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-lg border-2 border-white text-white hover:bg-white hover:text-sage-900"
-              >
-                <WhatsAppIcon />
-                {cta.whatsapp}
-              </a>
-            </div>
-          </div>
-
-          <div className="bg-plaster-50 p-6 shadow-strong md:p-8 lg:col-span-5">
-            {/* Not a heading: the page's H2s are reserved for the keyword sections. */}
-            <p className="text-2xl font-extrabold text-ink-900">
-              {locale === 'sq' ? 'Merr Ofertë Falas' : 'Get Your Free Quote'}
-            </p>
-            <p className="mb-6 mt-2 text-[0.9375rem] text-ink-600">
-              {locale === 'sq'
-                ? "Plotësoni të dhënat dhe do t'ju kontaktojmë sa më shpejt."
-                : "Fill in your details and we'll get back to you as soon as possible."}
-            </p>
-            <ContactForm />
-          </div>
+          {stats.length > 0 && (
+            <dl className="mt-8 flex flex-wrap justify-center gap-x-10 gap-y-6 lg:mt-9 lg:gap-x-16">
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col-reverse gap-1.5">
+                  <dt className="text-sm text-white/75">{stat.label}</dt>
+                  <dd className="text-3xl font-extrabold tracking-tight text-white md:text-4xl">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </div>
 
-      {facts.length > 0 && (
-        <div className="on-dark bg-plaster-50">
-          <p className="container-custom grid text-sm font-bold text-ink-900 sm:grid-cols-3 md:text-base">
-            {facts.map((fact) => (
-              <span
-                key={fact}
-                className="border-b border-line py-4 last:border-b-0 sm:border-b-0 sm:border-l sm:px-6 sm:py-5 sm:first:border-l-0 sm:first:pl-0"
-              >
-                {fact}
-              </span>
-            ))}
-          </p>
+      {/* Quote bar, docked across the lower edge of the hero */}
+      <div className="container-custom relative z-10 -mt-16 pb-16 md:-mt-24 md:pb-24 lg:-mt-28">
+        <div className="grid bg-plaster-50 shadow-strong lg:grid-cols-[17rem_1fr]">
+          <div className="bg-sage-900 p-6 lg:p-8">
+            {/* Not a heading: the page's H2s are reserved for the keyword sections. */}
+            <p className="text-xl font-extrabold text-white md:text-2xl">
+              {locale === 'sq' ? 'Merr Ofertë Falas' : 'Get Your Free Quote'}
+            </p>
+            <p className="mt-2 text-sm text-white/80">
+              {locale === 'sq'
+                ? 'Tre zgjedhje dhe kërkesa niset në WhatsApp.'
+                : 'Three choices and your request goes out by WhatsApp.'}
+            </p>
+          </div>
+          <div className="p-6 lg:p-8">
+            <QuoteCard fallbackMessage={cta.whatsappMessage} />
+          </div>
         </div>
-      )}
+      </div>
     </section>
   );
 }

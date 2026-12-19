@@ -6,6 +6,8 @@ import { useTranslations, useLocale } from 'next-intl';
 import { Link, usePathname } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { useQuoteModal } from '@/components/modals';
+import { COMPANY, SOCIAL_LINKS } from '@/lib/constants';
+import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
 import LanguageSwitcher from './LanguageSwitcher';
 import MobileMenu from './MobileMenu';
 
@@ -64,6 +66,39 @@ export default function Header() {
         isScrolled ? 'border-line shadow-[0_1px_12px_rgba(17,21,18,0.06)]' : 'border-line'
       )}
     >
+      {/* Top tier: contact actions */}
+      <div className="on-dark bg-plaster-100">
+        <div className="container-custom flex h-10 items-stretch justify-between gap-4 text-sm font-semibold">
+          <div className="flex items-center">
+            <LanguageSwitcher />
+          </div>
+          <div className="flex items-stretch gap-5 sm:gap-7">
+            <a href={`tel:${COMPANY.whatsapp}`} className="flex items-center gap-2 text-ink-900 hover:text-tint">
+              <PhoneIcon />
+              <span className="hidden sm:inline">{locale === 'sq' ? 'Telefono:' : 'Call:'}</span>
+              {COMPANY.phone}
+            </a>
+            <a
+              href={SOCIAL_LINKS.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-ink-900 hover:text-tint"
+            >
+              <WhatsAppIcon />
+              WhatsApp
+            </a>
+            <button
+              type="button"
+              onClick={openQuote}
+              className="hidden items-center bg-cta px-6 font-bold text-cta-ink transition-colors hover:bg-cta-dark md:flex"
+            >
+              {locale === 'sq' ? 'Merr Ofertë Falas' : 'Get a Free Quote'}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom tier: logo, menu, klering */}
       <div className="container-custom">
         <nav className="flex h-[4.5rem] items-center justify-between gap-6">
           <Link href="/" className="flex shrink-0 items-center">
@@ -145,11 +180,14 @@ export default function Header() {
             })}
           </div>
 
-          <div className="flex items-center gap-5">
-            <LanguageSwitcher />
-
-            <button type="button" onClick={openQuote} className="btn-ink hidden lg:inline-flex">
-              {locale === 'sq' ? 'Merr Ofertë' : 'Get Quote'}
+          <div className="flex items-center gap-4">
+            {/* Part payment by klering (barter) is accepted; opens the quote form. */}
+            <button
+              type="button"
+              onClick={openQuote}
+              className="border-2 border-cta px-3 py-2 text-xs font-bold leading-none text-ink-900 transition-colors hover:bg-cta hover:text-cta-ink sm:px-4 sm:text-sm"
+            >
+              {locale === 'sq' ? 'Punojmë me % Klering' : 'We Work with % Klering'}
             </button>
 
             <button

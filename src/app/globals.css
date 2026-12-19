@@ -80,7 +80,7 @@
   }
 
   .section-padding {
-    @apply py-16 md:py-20 lg:py-24;
+    @apply py-20 md:py-28 lg:py-32;
   }
 
   /* Type scale */
@@ -128,23 +128,37 @@
     min-width: 0;
   }
 
-    /* Stacked section header: title, intro underneath. Add .is-center to centre it. */
+  /*
+   * Section header: large title on the left, intro copy on the right, bottoms aligned.
+   * .is-stack keeps title and intro stacked (narrow columns); .is-center also centres them.
+   */
   .sec-head {
-    @apply mb-10 flex max-w-3xl flex-col gap-4 md:mb-12;
+    @apply mb-12 grid gap-x-16 gap-y-5 md:mb-16 lg:mb-20 lg:grid-cols-12 lg:items-end;
+  }
+
+  .sec-head > * {
+    min-width: 0;
+  }
+
+  .sec-head > h2,
+  .sec-head > .h2 {
+    @apply lg:col-span-6;
+    font-size: clamp(2rem, 3.6vw, 3.25rem);
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+  }
+
+  .sec-head > :not(h2):not(.h2) {
+    @apply lg:col-span-5 lg:col-start-8;
+  }
+
+  .sec-head.is-stack,
+  .sec-head.is-center {
+    @apply flex max-w-3xl flex-col gap-5;
   }
 
   .sec-head.is-center {
     @apply mx-auto items-center text-center;
-  }
-
-
-  .sec-head h2::after {
-    content: '';
-    @apply mt-4 block h-1 w-14 bg-cta;
-  }
-
-  .sec-head.is-center h2::after {
-    @apply mx-auto;
   }
 
   /* Buttons: flat, square, one weight. */
