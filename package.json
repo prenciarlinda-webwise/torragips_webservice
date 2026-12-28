@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
+    "test:types": "tsc --noEmit -p tests",
     "test:rendered": "node scripts/check-rendered-links.mjs",
     "export": "next build"
   },
