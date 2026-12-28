@@ -1,12 +1,13 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Button, Input, Textarea, Select } from '@/components/ui';
 import { COMPANY } from '@/lib/constants';
 import { getWhatsAppLink } from '@/lib/utils';
-import { trackEvent } from '@/lib/analytics';
+import { trackFormSuccess } from '@/lib/tracking';
 import { submitToFormspree } from '@/lib/formspree';
+import PhoneLink from '@/components/PhoneLink';
 import RecaptchaCheckbox from './RecaptchaCheckbox';
 
 
@@ -26,6 +27,11 @@ export default function ContactForm() {
   const [captcha, setCaptcha] = useState('');
   const [captchaRound, setCaptchaRound] = useState(0); // bumped to get a fresh checkbox
   const [captchaHint, setCaptchaHint] = useState(false); // submit was tapped before the checkbox
+  // True while a request is on its way. A second submit in that time (a double click, Enter
+  // pressed twice) is ignored, so one lead is sent and counted once.
+  const inFlight = useRef(false);
+  // The WhatsApp hand-off is counted once per form, however often the button is pressed.
+  const handedOff = useRef(false);
 
   const serviceOptions = [
     { value: 'gypsum', label: tNav('gypsum') },
@@ -35,7 +41,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (status === 'submitting') return;
+    if (inFlight.current) return;
     // Empty required fields are caught by the browser before this runs.
     if (!captcha) {
       setCaptchaHint(true);
@@ -49,6 +55,7 @@ export default function ContactForm() {
     }
 
     const serviceLabel = serviceOptions.find((s) => s.value === formData.service)?.label || formData.service;
+    inFlight.current = true;
     setStatus('submitting');
 
     try {
@@ -65,9 +72,10 @@ export default function ContactForm() {
         captcha
       );
 
-      // Fired only once the lead is actually delivered.
-      // GTM listens for exactly this event name (Custom Event trigger: form_submit_success).
-      trackEvent('form_submit_success', { service: formData.service, form_locale: locale });
+      // Counted only once Formspree has confirmed the lead. This is the quote request form
+      // ("Merr Ofertë Falas", subject "Kërkesë për ofertë") wherever it is shown, so it is an
+      // estimate. Nothing the visitor typed goes with it.
+      trackFormSuccess('estimate', 'form');
       setFormData(EMPTY);
       setCaptcha('');
       setStatus('success');
@@ -77,7 +85,18 @@ export default function ContactForm() {
       setCaptcha('');
       setCaptchaRound((n) => n + 1);
       setStatus('error');
+    } finally {
+      inFlight.current = false;
     }
+  };
+
+  // After a failed delivery the visitor can send the same request on WhatsApp instead. Opening
+  // that chat hands this form off to WhatsApp, so it counts as a lead at that moment. Only the
+  // fact is recorded, never what was typed.
+  const handOffToWhatsApp = () => {
+    if (handedOff.current) return;
+    handedOff.current = true;
+    trackFormSuccess('whatsapp', 'form');
   };
 
   const fallbackService = serviceOptions.find((s) => s.value === formData.service)?.label || '';
@@ -178,15 +197,14 @@ export default function ContactForm() {
             href={getWhatsAppLink(COMPANY.phone, whatsappFallback)}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handOffToWhatsApp}
             className="btn-ink mt-3 w-full"
           >
             {isSq ? 'Dërgo në WhatsApp' : 'Send via WhatsApp'}
           </a>
           <p className="mt-3 text-ink-600">
             {isSq ? 'Ose na telefononi: ' : 'Or call us: '}
-            <a href={`tel:${COMPANY.whatsapp}`} className="font-semibold underline">
-              {COMPANY.phone}
-            </a>
+            <PhoneLink location="form" className="font-semibold underline" />
           </p>
         </div>
       )}

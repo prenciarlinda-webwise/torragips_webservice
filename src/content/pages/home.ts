@@ -1,17 +1,18 @@
 import type { SpecPageContent } from './types';
+import { COMPANY } from '@/lib/constants';
 
 const IMG = '/images/services/gypsum';
 
 export const home: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
-    metaTitle: 'Punime Gipsi - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Punime Gipsi - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Punime gipsi me pllaka Knauf dhe Rigips 12.5mm dhe profile 0.6mm. Matje në objekt dhe preventiv falas brenda 48 orësh. Telefononi +355 68 858 0058.',
+      `Punime gipsi me pllaka Knauf dhe Rigips 12.5mm dhe profile 0.6mm. Matje në objekt dhe preventiv falas brenda 48 orësh. Telefononi ${COMPANY.phone}.`,
     h1: 'Punime Gipsi',
     answer:
       'Torra Gips realizon punime gipsi në Tiranë, Durrës dhe në të gjithë Shqipërinë, me pllaka Knauf dhe Rigips 12.5mm mbi profile të zinkuara 0.6mm. Montojmë tavane të varura, mure ndarëse dhe veshje muresh, me matje me lazer në objektin tuaj dhe preventiv falas brenda 48 orësh.',
     cta: {
-      call: 'Telefono Tani +355 68 858 0058',
+      call: `Telefono Tani ${COMPANY.phone}`,
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
       whatsappMessage: "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për punime gipsi.",
     },
@@ -144,21 +145,21 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për punime gipsi?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Pas matjes falas në objekt, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).',
+            `Telefononi në ${COMPANY.phone} ose dërgoni planimetrinë në WhatsApp. Pas matjes falas në objekt, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).`,
         },
       ],
     },
   },
 
   en: {
-    metaTitle: 'Gypsum Works Albania - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Gypsum Works Albania - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Gypsum works with Knauf and Rigips 12.5mm boards on 0.6mm profiles. On-site measurement and a free quote within 48 hours. Call +355 68 858 0058.',
+      `Gypsum works with Knauf and Rigips 12.5mm boards on 0.6mm profiles. On-site measurement and a free quote within 48 hours. Call ${COMPANY.phone}.`,
     h1: 'Gypsum Works Albania',
     answer:
       'Torra Gips delivers gypsum works in Tirana, Durrës and across Albania, with Knauf and Rigips 12.5mm boards on 0.6mm galvanized profiles. We install suspended ceilings, partition walls and wall linings, with a laser measurement at your property and a free quote within 48 hours.',
     cta: {
-      call: 'Call Now +355 68 858 0058',
+      call: `Call Now ${COMPANY.phone}`,
       whatsapp: 'Send Your Floor Plan on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to send you my floor plan for gypsum works.',
     },
@@ -291,7 +292,7 @@ export const home: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How can I get a quote for gypsum works?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. After the free on-site measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
+            `Call ${COMPANY.phone} or send your floor plan on WhatsApp. After the free on-site measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.`,
         },
       ],
     },

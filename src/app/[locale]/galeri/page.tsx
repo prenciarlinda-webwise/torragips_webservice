@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/layout';
 import { GalleryGrid } from '@/components/features';
 import { CTA } from '@/components/sections';
 import { BreadcrumbSchema, JsonLd } from '@/components/seo';
-import { SITE_CONFIG } from '@/lib/constants';
+import { COMPANY, SITE_CONFIG } from '@/lib/constants';
 import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
@@ -22,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: 'Galeri Projektesh Punime Gipsi dhe Lyerje - +355 68 858 0058 - Torra Gips',
+    title: `Galeri Projektesh Punime Gipsi dhe Lyerje - ${COMPANY.phone} - Torra Gips`,
     description: 'Shikoni projektet tona të përfunduara të punimeve të gipsit, patinimit dhe lyerjes në Tiranë dhe Durrës. Aeroporti i Vlorës, Green Coast, Rolling Hills.',
     alternates: {
       canonical: `${pathPrefix(locale)}/galeri/`,

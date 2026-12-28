@@ -1,15 +1,16 @@
 import type { SpecPageContent } from './types';
+import { COMPANY } from '@/lib/constants';
 
 export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
-    metaTitle: 'Punime Gipsi Tiranë - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Punime Gipsi Tiranë - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Punime gipsi në Tiranë me pllaka Knauf dhe Rigips për apartamente, vila dhe zyra. Matje falas dhe preventiv brenda 48 orësh. Telefononi +355 68 858 0058.',
+      `Punime gipsi në Tiranë me pllaka Knauf dhe Rigips për apartamente, vila dhe zyra. Matje falas dhe preventiv brenda 48 orësh. Telefononi ${COMPANY.phone}.`,
     h1: 'Punime Gipsi Tiranë',
     answer:
       'Torra Gips realizon punime gipsi në Tiranë për apartamente, vila dhe ambiente komerciale, me pllaka Knauf dhe Rigips 12.5mm mbi profile të zinkuara 0.6mm. Ekipi ynë vjen në çdo lagje të kryeqytetit për matje me lazer dhe ju dorëzon preventiv falas brenda 48 orësh.',
     cta: {
-      call: 'Telefono Tani +355 68 858 0058',
+      call: `Telefono Tani ${COMPANY.phone}`,
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
       whatsappMessage: "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për punime gipsi në Tiranë.",
     },
@@ -75,7 +76,7 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
         steps: [
           {
             title: 'Matja Falas në Lagjen Tuaj',
-            text: 'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni vendndodhjen dhe planimetrinë në WhatsApp. Tekniku ynë vjen në objekt për matje me lazer.',
+            text: `Telefononi në ${COMPANY.phone} ose dërgoni vendndodhjen dhe planimetrinë në WhatsApp. Tekniku ynë vjen në objekt për matje me lazer.`,
           },
           {
             title: 'Preventivi Brenda 48 Orësh',
@@ -128,14 +129,14 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
   },
 
   en: {
-    metaTitle: 'Gypsum Works Tirana - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Gypsum Works Tirana - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Gypsum works in Tirana with Knauf and Rigips boards for apartments, villas and offices. Free measurement and quote within 48 hours. Call +355 68 858 0058.',
+      `Gypsum works in Tirana with Knauf and Rigips boards for apartments, villas and offices. Free measurement and quote within 48 hours. Call ${COMPANY.phone}.`,
     h1: 'Gypsum Works Tirana',
     answer:
       'Torra Gips delivers gypsum works in Tirana for apartments, villas and commercial spaces, with Knauf and Rigips 12.5mm boards on 0.6mm galvanized profiles. Our team comes to every neighborhood of the capital for a laser measurement and hands you a free quote within 48 hours.',
     cta: {
-      call: 'Call Now +355 68 858 0058',
+      call: `Call Now ${COMPANY.phone}`,
       whatsapp: 'Send Your Floor Plan on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to send you my floor plan for gypsum works in Tirana.',
     },
@@ -201,7 +202,7 @@ export const punimeGipsiTirane: Record<'sq' | 'en', SpecPageContent> = {
         steps: [
           {
             title: 'Free Measurement in Your Neighborhood',
-            text: 'Call [+355 68 858 0058](tel:+355688580058) or send your location and floor plan on WhatsApp. Our technician visits the property for a laser measurement.',
+            text: `Call ${COMPANY.phone} or send your location and floor plan on WhatsApp. Our technician visits the property for a laser measurement.`,
           },
           {
             title: 'Quote Within 48 Hours',

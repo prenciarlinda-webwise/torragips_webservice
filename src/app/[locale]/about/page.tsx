@@ -7,6 +7,7 @@ import { ArrowIcon } from '@/components/ui/Icons';
 import { CTA } from '@/components/sections';
 import { BreadcrumbSchema } from '@/components/seo';
 import { Link } from '@/lib/i18n/navigation';
+import { COMPANY } from '@/lib/constants';
 import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
@@ -23,7 +24,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: 'About Torra Gips - Gypsum Company in Albania - +355 68 858 0058',
+    title: `About Torra Gips - Gypsum Company in Albania - ${COMPANY.phone}`,
     description: 'Torra Gips is a leading company for gypsum works, plastering and painting in Tirana and Durrës. 100+ completed projects including Vlora Airport.',
     alternates: {
       canonical: `${pathPrefix(locale)}/about/`,

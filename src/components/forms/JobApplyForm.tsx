@@ -3,7 +3,6 @@
 import { useId, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Button, Input, Textarea, Select } from '@/components/ui';
-import { trackEvent } from '@/lib/analytics';
 import { submitToFormspree } from '@/lib/formspree';
 import RecaptchaCheckbox from './RecaptchaCheckbox';
 
@@ -104,8 +103,7 @@ export default function JobApplyForm() {
         captcha
       );
 
-      // Not a customer lead: tracked under its own event, never as form_submit_success.
-      trackEvent('job_application_submit', { trade: formData.trade, form_locale: locale });
+      // Not a customer lead: a job application is never counted as a form_success.
       setFormData(EMPTY);
       setCaptcha('');
       setStatus('success');

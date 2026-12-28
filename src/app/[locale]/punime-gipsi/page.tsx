@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import ServicePageTemplate from '@/components/sections/ServicePageTemplate';
 import { BreadcrumbSchema } from '@/components/seo';
+import { COMPANY } from '@/lib/constants';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -173,7 +174,7 @@ export default async function GypsumWorksPage({ params }: Props) {
           'Ndarje me panel dyfaqësh dhe izolim: 3500 deri 4500 Lek për metër katror',
           'Panele rezistente ndaj lagështisë dhe zjarrit kushtojnë më shumë',
           'Çmimi varet nga lartësia, qasja dhe afati i punimeve',
-          'Kërkoni një ofertë falas pa detyrim përmes WhatsApp në +355 68 858 0058',
+          `Kërkoni një ofertë falas pa detyrim përmes WhatsApp në ${COMPANY.phone}`,
         ],
       },
       {
@@ -349,7 +350,7 @@ export default async function GypsumWorksPage({ params }: Props) {
           'Double-sided partitions with insulation: 3500 to 4500 Lek per square meter',
           'Moisture-resistant and fire-rated boards cost more',
           'Price varies with ceiling height, access and project deadline',
-          'Request a free no-obligation quote via WhatsApp at +355 68 858 0058',
+          `Request a free no-obligation quote via WhatsApp at ${COMPANY.phone}`,
         ],
       },
       {

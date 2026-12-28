@@ -12,6 +12,7 @@ import { getPostBySlug, getAllPosts, BLOG_ALTERNATES as blogSlugMap, type Funnel
 import { COMPANY } from '@/lib/constants';
 import StickyMobileCTA, { whatsappHref } from '@/components/features/StickyMobileCTA';
 import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
+import PhoneLink, { linkPhones, linkPhonesInHtml } from '@/components/PhoneLink';
 
 // Where each post sends its readers (frontmatter `funnelTarget`), and how the link reads.
 const FUNNEL: Record<FunnelTarget, Record<'sq' | 'en', { href: string; anchor: string; topic: string }>> = {
@@ -115,7 +116,8 @@ export default async function BlogPostPage({ params }: Props) {
 
   // Strip first # heading from content to prevent duplicate H1
   const contentWithoutH1 = post.content.replace(/^#\s+.+\n+/, '');
-  const contentHtml = await markdownToHtml(contentWithoutH1);
+  // Posts are inserted as an HTML string, so the phone number in them is linked here.
+  const contentHtml = linkPhonesInHtml(await markdownToHtml(contentWithoutH1));
   // The call and WhatsApp box sits directly under the first paragraph, so split there.
   const leadEnd = contentHtml.indexOf('</p>');
   const leadHtml = leadEnd === -1 ? '' : contentHtml.slice(0, leadEnd + 4);
@@ -197,10 +199,10 @@ export default async function BlogPostPage({ params }: Props) {
                     : 'Have a project? On-site measurement and a free quote within 48 hours.'}
                 </p>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                  <a href={`tel:${COMPANY.whatsapp}`} className="btn-ink">
+                  <PhoneLink location="body" className="btn-ink">
                     <PhoneIcon />
                     {cta.call}
-                  </a>
+                  </PhoneLink>
                   <a href={whatsappHref(cta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-line">
                     <WhatsAppIcon />
                     {cta.whatsapp}
@@ -220,10 +222,10 @@ export default async function BlogPostPage({ params }: Props) {
                     : ' in Tirana and Durrës. On-site measurement and a free quote within 48 hours.'}
                 </p>
                 <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-                  <a href={`tel:${COMPANY.whatsapp}`} className="btn-ink">
+                  <PhoneLink location="body" className="btn-ink">
                     <PhoneIcon />
                     {cta.call}
-                  </a>
+                  </PhoneLink>
                   <a href={whatsappHref(cta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-line">
                     <WhatsAppIcon />
                     {cta.whatsapp}
@@ -271,7 +273,7 @@ export default async function BlogPostPage({ params }: Props) {
                     {locale === 'sq' ? 'Shkruani në WhatsApp' : 'Message on WhatsApp'}
                   </a>
                   <p className="mt-3 text-sm text-ink-500">
-                    +355 68 858 0058
+                    <PhoneLink location="body" />
                   </p>
                 </div>
 
@@ -329,7 +331,7 @@ export default async function BlogPostPage({ params }: Props) {
                   <summary className="cursor-pointer list-none marker:hidden [&::-webkit-details-marker]:hidden">
                     <h3 className="h3">{item.question}</h3>
                   </summary>
-                  <p className="copy mt-3 max-w-3xl">{item.answer}</p>
+                  <p className="copy mt-3 max-w-3xl">{linkPhones(item.answer)}</p>
                 </details>
               ))}
             </div>

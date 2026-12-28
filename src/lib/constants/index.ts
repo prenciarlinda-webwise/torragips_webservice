@@ -1,6 +1,10 @@
 export const COMPANY = {
   name: 'Torra Gips',
+  // The one phone number of the business: `phone` is how it is shown, `phoneE164` is what a
+  // tel: link dials. Nothing else in the code spells the number out, and only
+  // components/PhoneLink.tsx turns it into a link.
   phone: '+355 68 858 0058',
+  phoneE164: '+355688580058',
   // Internal use only (dashboard documents). Never render it on the public site or in
   // schema / llms.txt: it attracted visa-sponsorship spam. Public contact goes through the forms.
   email: 'torragips@gmail.com',

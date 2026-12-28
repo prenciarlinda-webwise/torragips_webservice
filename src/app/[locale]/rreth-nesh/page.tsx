@@ -5,6 +5,7 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
 import { WhyChooseUs, CTA } from '@/components/sections';
 import { BreadcrumbSchema } from '@/components/seo';
+import { COMPANY } from '@/lib/constants';
 import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 
 type Props = {
@@ -21,7 +22,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: 'Rreth Torra Gips - Kompani Gipsi në Shqipëri - +355 68 858 0058',
+    title: `Rreth Torra Gips - Kompani Gipsi në Shqipëri - ${COMPANY.phone}`,
     description: 'Torra Gips është kompani lider për punime gipsi, patinim dhe lyerje në Tiranë dhe Durrës. 100+ projekte të përfunduara përfshirë Aeroportin e Vlorës.',
     alternates: {
       canonical: `${pathPrefix(locale)}/rreth-nesh/`,

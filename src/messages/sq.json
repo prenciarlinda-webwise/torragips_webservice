@@ -1,12 +1,11 @@
 {
   "metadata": {
-    "title": "Punime Gipsi - +355 68 858 0058 - Torra Gips",
-    "description": "Punime gipsi me pllaka Knauf dhe Rigips 12.5mm dhe profile 0.6mm. Matje në objekt dhe preventiv falas brenda 48 orësh. Telefononi +355 68 858 0058.",
+    "title": "Punime Gipsi - {phone} - Torra Gips",
+    "description": "Punime gipsi me pllaka Knauf dhe Rigips 12.5mm dhe profile 0.6mm. Matje në objekt dhe preventiv falas brenda 48 orësh. Telefononi {phone}.",
     "keywords": "punime gipsi, patinim, lyerje, gips, Tiranë, Durrës, ndërtim, rinovim"
   },
   "common": {
     "companyName": "Torra Gips",
-    "phone": "+355 68 858 0058",
     "locations": "Tiranë, Durrës",
     "readMore": "Lexo më shumë",
     "learnMore": "Mëso më shumë",
@@ -45,7 +44,7 @@
     "secondaryCta": "Shiko Punimet Tona",
     "trustedBy": "Klientë të kënaqur në Tiranë dhe Durrës",
     "trust": "100+ projekte të përfunduara · 5+ vite eksperiencë · Materiale Knauf dhe Rigips",
-    "callCta": "Telefono +355 68 858 0058",
+    "callCta": "Telefono {phone}",
     "whatsappCta": "Dërgo Planimetrinë në WhatsApp",
     "whatsappMessage": "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për punime gipsi."
   },

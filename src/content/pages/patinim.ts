@@ -1,17 +1,18 @@
 import type { SpecPageContent } from './types';
+import { COMPANY } from '@/lib/constants';
 
 const IMG = '/images/services/gypsum';
 
 export const patinim: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
-    metaTitle: 'Patinim Muresh - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Patinim Muresh - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Patinim muresh në standardin Q3 dhe Q4, me zmerilim me vakum pa pluhur dhe kontroll me dritë anësore. Preventiv falas brenda 48 orësh në +355 68 858 0058.',
+      `Patinim muresh në standardin Q3 dhe Q4, me zmerilim me vakum pa pluhur dhe kontroll me dritë anësore. Preventiv falas brenda 48 orësh në ${COMPANY.phone}.`,
     h1: 'Patinim Muresh',
     answer:
       'Torra Gips kryen patinim muresh dhe tavanesh në Tiranë dhe Durrës sipas standardeve evropiane Q3 dhe Q4. Zmerilojmë me makina me vakum pa pluhur dhe kontrollojmë çdo sipërfaqe me dritë anësore përpara lyerjes. Matja në objekt është falas dhe merrni preventiv falas brenda 48 orësh.',
     cta: {
-      call: 'Telefono Tani +355 68 858 0058',
+      call: `Telefono Tani ${COMPANY.phone}`,
       whatsapp: 'Kërko Matje Falas në WhatsApp',
       whatsappMessage: 'Përshëndetje Torra Gips, dua të kërkoj matje falas për patinim.',
     },
@@ -127,21 +128,21 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për patinim muresh?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Pas matjes falas në objekt, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).',
+            `Telefononi në ${COMPANY.phone} ose dërgoni planimetrinë në WhatsApp. Pas matjes falas në objekt, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).`,
         },
       ],
     },
   },
 
   en: {
-    metaTitle: 'Wall Plastering Albania - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Wall Plastering Albania - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Wall plastering to the Q3 and Q4 standard, with dust-free vacuum sanding and a raking light check. Free quote within 48 hours on +355 68 858 0058.',
+      `Wall plastering to the Q3 and Q4 standard, with dust-free vacuum sanding and a raking light check. Free quote within 48 hours on ${COMPANY.phone}.`,
     h1: 'Wall Plastering Albania',
     answer:
       'Torra Gips carries out wall and ceiling plastering in Tirana and Durrës to the European Q3 and Q4 standards. We sand with dust-free vacuum machines and check every surface with raking light before painting. The on-site measurement is free and you receive a free quote within 48 hours.',
     cta: {
-      call: 'Call Now +355 68 858 0058',
+      call: `Call Now ${COMPANY.phone}`,
       whatsapp: 'Request a Free Measurement on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to request a free measurement for plastering.',
     },
@@ -257,7 +258,7 @@ export const patinim: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How can I get a quote for wall plastering?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. After the free on-site measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
+            `Call ${COMPANY.phone} or send your floor plan on WhatsApp. After the free on-site measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.`,
         },
       ],
     },

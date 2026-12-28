@@ -7,6 +7,7 @@ import { ContactForm } from '@/components/forms';
 import { BreadcrumbSchema } from '@/components/seo';
 import { COMPANY, MAP_EMBED_URL } from '@/lib/constants';
 import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
+import PhoneLink from '@/components/PhoneLink';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -22,8 +23,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: 'Kontakt - +355 68 858 0058 - Torra Gips',
-    description: 'Kontaktoni Torra Gips në +355 68 858 0058 ose në WhatsApp. Vijmë në objektin tuaj për matje falas dhe dorëzojmë preventivin brenda 48 orësh.',
+    title: `Kontakt - ${COMPANY.phone} - Torra Gips`,
+    description: `Kontaktoni Torra Gips në ${COMPANY.phone} ose në WhatsApp. Vijmë në objektin tuaj për matje falas dhe dorëzojmë preventivin brenda 48 orësh.`,
     alternates: {
       canonical: `${pathPrefix(locale)}/kontakt/`,
       languages: {
@@ -61,9 +62,7 @@ export default async function ContactPage({ params }: Props) {
           <div className="grid border-t border-ink-900 lg:grid-cols-3">
             <div className="border-b border-line py-7 lg:border-b-0 lg:pr-8">
               <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.phone')}</h3>
-              <a href={`tel:${COMPANY.whatsapp}`} className="wide text-lg font-semibold tracking-tight text-ink-900 transition-colors hover:text-tint md:text-xl">
-                {COMPANY.phone}
-              </a>
+              <PhoneLink location="body" className="wide text-lg font-semibold tracking-tight text-ink-900 transition-colors hover:text-tint md:text-xl" />
             </div>
             <div className="border-b border-line py-7 lg:border-b-0 lg:border-l lg:px-8">
               <h3 className="mb-2 text-sm font-medium text-ink-500">{t('info.address')}</h3>

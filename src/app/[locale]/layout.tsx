@@ -1,7 +1,6 @@
 import '../globals.css';
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -11,6 +10,8 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/features/WhatsAppButton';
 import { QuoteModalProvider, QuoteModal, EngagementPopup } from '@/components/modals';
+import { GoogleTagManager, GoogleTagManagerNoScript } from '@/components/GoogleTagManager';
+import PageContext from '@/components/PageContext';
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
@@ -95,26 +96,12 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   return (
     <html lang={locale} className={inter.variable}>
-      <head>
-        {/* Google Tag Manager */}
-        <Script id="gtm" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-T37M76GZ');`}
-        </Script>
-      </head>
       <body>
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-T37M76GZ"
-            height="0"
-            width="0"
-            style={{ display: 'none', visibility: 'hidden' }}
-          />
-        </noscript>
+        {/* Google Tag Manager: the noscript frame first, then the page type, then the loader.
+            The container ID comes from NEXT_PUBLIC_GTM_ID (components/GoogleTagManager.tsx). */}
+        <GoogleTagManagerNoScript />
+        <PageContext />
+        <GoogleTagManager />
         <div className="site min-h-screen flex flex-col bg-plaster-50 text-ink-800">
           <NextIntlClientProvider messages={messages}>
             <QuoteModalProvider>

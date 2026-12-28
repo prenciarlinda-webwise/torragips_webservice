@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import { useLocale } from 'next-intl';
-import { COMPANY } from '@/lib/constants';
 import type { PageCta } from '@/content/pages/types';
 import { whatsappHref } from '@/components/features/StickyMobileCTA';
 import { ContactForm } from '@/components/forms';
+import PhoneLink from '@/components/PhoneLink';
 import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
 
 type Props = {
@@ -35,10 +35,10 @@ export default function Hero({ title, answer, cta, trust, image = DEFAULT_IMAGE,
             <p className="mt-5 max-w-xl text-lg font-medium leading-relaxed text-white md:mt-6 md:text-xl">{answer}</p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <a href={`tel:${COMPANY.whatsapp}`} className="btn-ink btn-lg">
+              <PhoneLink location="hero" className="btn-ink btn-lg">
                 <PhoneIcon />
                 {cta.call}
-              </a>
+              </PhoneLink>
               <a
                 href={whatsappHref(cta.whatsappMessage)}
                 target="_blank"

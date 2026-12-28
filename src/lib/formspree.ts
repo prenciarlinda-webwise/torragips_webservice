@@ -47,7 +47,9 @@ export function loadRecaptcha(locale: string): Promise<Grecaptcha> {
 }
 
 // Sends one submission. `captchaToken` is what the checkbox returned; each token works once.
-// Throws if Formspree does not accept it.
+// Resolves only when Formspree confirms the submission: a 2xx status and `ok: true` in the
+// JSON body. Anything else throws (as does a network error), so the form shows its error
+// message and no lead is counted.
 export async function submitToFormspree(fields: Record<string, string>, captchaToken: string): Promise<void> {
   const response = await fetch(FORMSPREE_ENDPOINT, {
     method: 'POST',
@@ -55,8 +57,13 @@ export async function submitToFormspree(fields: Record<string, string>, captchaT
     body: JSON.stringify({ ...fields, 'g-recaptcha-response': captchaToken }),
   });
 
+  const detail: unknown = await response.json().catch(() => null);
+  const body = typeof detail === 'object' && detail !== null ? (detail as { ok?: unknown; error?: unknown }) : null;
+
   if (!response.ok) {
-    const detail = await response.json().catch(() => null);
-    throw new Error(detail?.error || `Formspree responded ${response.status}`);
+    throw new Error(typeof body?.error === 'string' && body.error ? body.error : `Formspree responded ${response.status}`);
+  }
+  if (body?.ok !== true) {
+    throw new Error('Formspree did not confirm the submission');
   }
 }

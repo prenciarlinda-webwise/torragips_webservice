@@ -1,15 +1,16 @@
 import type { SpecPageContent } from './types';
+import { COMPANY } from '@/lib/constants';
 
 export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
-    metaTitle: 'Lyerje Shtëpie - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Lyerje Shtëpie - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Lyerje shtëpie me bojëra Dulux, Jotun dhe Caparol, me mbrojtje të mobilieve dhe dorëzim të pastër. Preventiv falas brenda 48 orësh në +355 68 858 0058.',
+      `Lyerje shtëpie me bojëra Dulux, Jotun dhe Caparol, me mbrojtje të mobilieve dhe dorëzim të pastër. Preventiv falas brenda 48 orësh në ${COMPANY.phone}.`,
     h1: 'Lyerje Shtëpie',
     answer:
       'Torra Gips kryen lyerje shtëpie në Tiranë dhe Durrës me bojëra origjinale Dulux, Jotun dhe Caparol. Lyejmë mure të brendshme me bojë të lashme dhe fasada me bojë silikoni, me mbrojtje të plotë të mobilieve dhe dorëzim të pastër. Matja është falas dhe merrni preventiv falas brenda 48 orësh.',
     cta: {
-      call: 'Telefono Tani +355 68 858 0058',
+      call: `Telefono Tani ${COMPANY.phone}`,
       whatsapp: 'Kërko Preventiv në WhatsApp',
       whatsappMessage: 'Përshëndetje Torra Gips, dua të kërkoj preventiv për lyerje shtëpie.',
     },
@@ -120,21 +121,21 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për lyerje shtëpie?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni sipërfaqen dhe fotot e objektit në WhatsApp. Pas matjes falas, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).',
+            `Telefononi në ${COMPANY.phone} ose dërgoni sipërfaqen dhe fotot e objektit në WhatsApp. Pas matjes falas, Torra Gips dorëzon preventivin brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).`,
         },
       ],
     },
   },
 
   en: {
-    metaTitle: 'House Painting Albania - +355 68 858 0058 - Torra Gips',
+    metaTitle: `House Painting Albania - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'House painting with Dulux, Jotun and Caparol paints, with furniture protection and a clean handover. Free quote within 48 hours on +355 68 858 0058.',
+      `House painting with Dulux, Jotun and Caparol paints, with furniture protection and a clean handover. Free quote within 48 hours on ${COMPANY.phone}.`,
     h1: 'House Painting Albania',
     answer:
       'Torra Gips carries out house painting in Tirana and Durrës with original Dulux, Jotun and Caparol paints. We paint interior walls with washable paint and facades with silicone paint, with full furniture protection and a clean handover. The measurement is free and you receive a free quote within 48 hours.',
     cta: {
-      call: 'Call Now +355 68 858 0058',
+      call: `Call Now ${COMPANY.phone}`,
       whatsapp: 'Request a Quote on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to request a quote for house painting.',
     },
@@ -245,7 +246,7 @@ export const lyerje: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How can I get a quote for house painting?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send the area and photos of the property on WhatsApp. After the free measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
+            `Call ${COMPANY.phone} or send the area and photos of the property on WhatsApp. After the free measurement, Torra Gips delivers the quote within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.`,
         },
       ],
     },

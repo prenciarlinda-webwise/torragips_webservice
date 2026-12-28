@@ -1,12 +1,11 @@
 {
   "metadata": {
-    "title": "Gypsum Works Albania - +355 68 858 0058 - Torra Gips",
-    "description": "Gypsum works with Knauf and Rigips 12.5mm boards on 0.6mm profiles. On-site measurement and a free quote within 48 hours. Call +355 68 858 0058.",
+    "title": "Gypsum Works Albania - {phone} - Torra Gips",
+    "description": "Gypsum works with Knauf and Rigips 12.5mm boards on 0.6mm profiles. On-site measurement and a free quote within 48 hours. Call {phone}.",
     "keywords": "gypsum works, plastering, painting, gypsum, Tirana, Durrës, construction, renovation"
   },
   "common": {
     "companyName": "Torra Gips",
-    "phone": "+355 68 858 0058",
     "locations": "Tirana, Durrës",
     "readMore": "Read more",
     "learnMore": "Learn more",
@@ -45,7 +44,7 @@
     "secondaryCta": "View Our Work",
     "trustedBy": "Satisfied clients in Tirana and Durrës",
     "trust": "100+ completed projects · 5+ years of experience · Knauf and Rigips materials",
-    "callCta": "Call +355 68 858 0058",
+    "callCta": "Call {phone}",
     "whatsappCta": "Send Your Floor Plan on WhatsApp",
     "whatsappMessage": "Hello Torra Gips, I would like to send you my floor plan for gypsum works."
   },

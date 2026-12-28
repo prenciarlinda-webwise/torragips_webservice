@@ -5,6 +5,8 @@ import { Link } from '@/lib/i18n/navigation';
 import { Button } from '@/components/ui';
 import { QuoteButton } from '@/components/modals';
 import { FAQSchema, LocalBusinessSchema } from '@/components/seo';
+import PhoneLink, { linkPhones } from '@/components/PhoneLink';
+import { COMPANY, SOCIAL_LINKS } from '@/lib/constants';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import VideoShowcase from './VideoShowcase';
@@ -160,12 +162,12 @@ export default function ServicePageTemplate({
                 {heroSubtitle}
               </p>
               <div className="flex flex-wrap gap-4">
-                <a href="tel:+355688580058">
+                <PhoneLink location="hero">
                   <Button size="lg" variant="secondary">
-                    +355 68 858 0058
+                    {COMPANY.phone}
                   </Button>
-                </a>
-                <a href="https://wa.me/355688580058" target="_blank" rel="noopener noreferrer">
+                </PhoneLink>
+                <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
                   <Button size="lg" variant="outline">
                     WhatsApp
                   </Button>
@@ -226,13 +228,13 @@ export default function ServicePageTemplate({
                 <div key={index} className="grid gap-x-12 gap-y-4 border-t border-line pt-8 lg:grid-cols-12">
                   <h2 className="text-2xl font-semibold text-ink-900 md:text-3xl lg:col-span-4">{section.title}</h2>
                   <div className="lg:col-span-8">
-                  <p className="copy mb-6">{section.content}</p>
+                  <p className="copy mb-6">{linkPhones(section.content)}</p>
                   {section.listItems && section.listItems.length > 0 && (
                     <div>
                       <ul className="grid gap-x-8 border-t border-line md:grid-cols-2">
                         {section.listItems.map((item, i) => (
                           <li key={i} className="border-b border-line py-3">
-                            <span className="text-ink-800">{item}</span>
+                            <span className="text-ink-800">{linkPhones(item)}</span>
                           </li>
                         ))}
                       </ul>
@@ -381,12 +383,12 @@ export default function ServicePageTemplate({
                 : 'For an accurate estimate, bring measurements and architectural plan if available.'}
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="tel:+355688580058">
+              <PhoneLink location="body">
                 <Button size="lg" variant="secondary">
-                  +355 68 858 0058
+                  {COMPANY.phone}
                 </Button>
-              </a>
-              <a href="https://wa.me/355688580058" target="_blank" rel="noopener noreferrer">
+              </PhoneLink>
+              <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
                 <Button size="lg" variant="outline">
                   WhatsApp
                 </Button>
@@ -439,7 +441,7 @@ export default function ServicePageTemplate({
                     openFaqIndex === index ? 'max-h-96' : 'max-h-0'
                   )}
                 >
-                  <p className="copy max-w-3xl pb-6">{item.answer}</p>
+                  <p className="copy max-w-3xl pb-6">{linkPhones(item.answer)}</p>
                 </div>
               </div>
             ))}
@@ -486,11 +488,11 @@ export default function ServicePageTemplate({
               : 'Contact us for a free consultation. Our team is ready to help you.'}
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="tel:+355688580058">
+            <PhoneLink location="body">
               <Button size="lg" variant="secondary">
-                +355 68 858 0058
+                {COMPANY.phone}
               </Button>
-            </a>
+            </PhoneLink>
             <QuoteButton size="lg" variant="outline">
               {isAlbanian ? 'Dërgo Mesazh' : 'Send Message'}
             </QuoteButton>

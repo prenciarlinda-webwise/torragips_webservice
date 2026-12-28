@@ -1,17 +1,18 @@
 import type { SpecPageContent } from './types';
+import { COMPANY } from '@/lib/constants';
 
 const IMG = '/images/services/gypsum';
 
 export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
-    metaTitle: 'Punime Gipsi Durrës - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Punime Gipsi Durrës - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Punime gipsi në Durrës me pllaka jeshile H2 Knauf dhe Rigips kundër lagështirës bregdetare. Preventiv falas brenda 48 orësh. Telefononi +355 68 858 0058.',
+      `Punime gipsi në Durrës me pllaka jeshile H2 Knauf dhe Rigips kundër lagështirës bregdetare. Preventiv falas brenda 48 orësh. Telefononi ${COMPANY.phone}.`,
     h1: 'Punime Gipsi Durrës',
     answer:
       'Torra Gips realizon punime gipsi në Durrës, Plazh, Golem dhe Gjirin e Lalzit me pllaka jeshile H2 Knauf dhe Rigips dhe profile të zinkuara 0.6mm, që i rezistojnë lagështirës dhe kripës së detit. Vijmë në pronën tuaj për matje falas dhe dorëzojmë preventiv falas brenda 48 orësh.',
     cta: {
-      call: 'Telefono Tani +355 68 858 0058',
+      call: `Telefono Tani ${COMPANY.phone}`,
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
       whatsappMessage: "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për punime gipsi në Durrës.",
     },
@@ -125,21 +126,21 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'Si mund të marr një preventiv për punime gipsi në Durrës?',
           answer:
-            'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni planimetrinë në WhatsApp. Pas matjes falas, preventivi dorëzohet brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).',
+            `Telefononi në ${COMPANY.phone} ose dërgoni planimetrinë në WhatsApp. Pas matjes falas, preventivi dorëzohet brenda 48 orësh. Mënyra e llogaritjes shpjegohet te faqja [çmime gipsi](/cmime/).`,
         },
       ],
     },
   },
 
   en: {
-    metaTitle: 'Gypsum Works Durrës - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Gypsum Works Durrës - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Gypsum works in Durrës with green H2 Knauf and Rigips boards that resist coastal humidity. Free quote within 48 hours. Call +355 68 858 0058.',
+      `Gypsum works in Durrës with green H2 Knauf and Rigips boards that resist coastal humidity. Free quote within 48 hours. Call ${COMPANY.phone}.`,
     h1: 'Gypsum Works Durrës',
     answer:
       'Torra Gips delivers gypsum works in Durrës, Plazh, Golem and the Gulf of Lalzi with green H2 Knauf and Rigips boards and 0.6mm galvanized profiles that resist humidity and sea salt. We come to your property for a free measurement and deliver a free quote within 48 hours.',
     cta: {
-      call: 'Call Now +355 68 858 0058',
+      call: `Call Now ${COMPANY.phone}`,
       whatsapp: 'Send Your Floor Plan on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to send you my floor plan for gypsum works in Durrës.',
     },
@@ -253,7 +254,7 @@ export const punimeGipsiDurres: Record<'sq' | 'en', SpecPageContent> = {
         {
           question: 'How can I get a quote for gypsum works in Durrës?',
           answer:
-            'Call [+355 68 858 0058](tel:+355688580058) or send your floor plan on WhatsApp. After the free measurement, the quote is delivered within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.',
+            `Call ${COMPANY.phone} or send your floor plan on WhatsApp. After the free measurement, the quote is delivered within 48 hours. How it is calculated is explained on our [gypsum works prices](/en/pricing/) page.`,
         },
       ],
     },

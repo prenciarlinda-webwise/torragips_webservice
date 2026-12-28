@@ -1,5 +1,6 @@
 // Content model for spec-driven landing pages (home, patinim, lyerje, cmime).
-// Text fields support inline links written as [anchor](/path/) or [anchor](tel:+355...).
+// Text fields support inline links written as [anchor](/path/). The phone number is written as
+// ${COMPANY.phone} and needs no link syntax: RichText turns it into a call link.
 
 export type PageCta = {
   call: string;

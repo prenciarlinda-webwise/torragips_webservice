@@ -1,17 +1,18 @@
 import type { SpecPageContent } from './types';
+import { COMPANY } from '@/lib/constants';
 
 // Owns "çmime gipsi" / "punime gipsi çmimi". Title and H1 never start with "Punime Gipsi"
 // (the homepage owns that), and the page never prints a numeric price.
 export const cmime: Record<'sq' | 'en', SpecPageContent> = {
   sq: {
-    metaTitle: 'Çmime Gipsi - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Çmime Gipsi - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Çmime gipsi të llogaritura në m² dhe metër linear pas matjes falas, me pllaka Knauf dhe Rigips. Preventiv brenda 48 orësh. Telefononi +355 68 858 0058.',
+      `Çmime gipsi të llogaritura në m² dhe metër linear pas matjes falas, me pllaka Knauf dhe Rigips. Preventiv brenda 48 orësh. Telefononi ${COMPANY.phone}.`,
     h1: 'Çmime Gipsi',
     answer:
       'Torra Gips i llogarit çmimet e gipsit pas matjes falas në objektin tuaj në Tiranë ose Durrës. Tavanet dhe muret maten në m², kanalet LED dhe kutitë e perdeve në metër linear. Merrni preventiv falas brenda 48 orësh, të ndarë zë për zë, me pllaka Knauf ose Rigips 12.5mm.',
     cta: {
-      call: 'Telefono për Preventiv Falas +355 68 858 0058',
+      call: `Telefono për Preventiv Falas ${COMPANY.phone}`,
       whatsapp: 'Dërgo Planimetrinë në WhatsApp',
       whatsappMessage: "Përshëndetje Torra Gips, dua t'ju dërgoj planimetrinë për një preventiv falas.",
     },
@@ -82,7 +83,7 @@ export const cmime: Record<'sq' | 'en', SpecPageContent> = {
         steps: [
           {
             title: 'Kontakti Fillestar',
-            text: 'Telefononi në [+355 68 858 0058](tel:+355688580058) ose dërgoni në WhatsApp planimetrinë, fotot e ambienteve dhe listën e punimeve që dëshironi.',
+            text: `Telefononi në ${COMPANY.phone} ose dërgoni në WhatsApp planimetrinë, fotot e ambienteve dhe listën e punimeve që dëshironi.`,
           },
           {
             title: 'Matja Falas në Objekt',
@@ -134,14 +135,14 @@ export const cmime: Record<'sq' | 'en', SpecPageContent> = {
   },
 
   en: {
-    metaTitle: 'Gypsum Works Prices - +355 68 858 0058 - Torra Gips',
+    metaTitle: `Gypsum Works Prices - ${COMPANY.phone} - Torra Gips`,
     metaDescription:
-      'Gypsum works prices per m² and linear meter after a free measurement, with Knauf and Rigips boards. Quote within 48 hours. Call +355 68 858 0058.',
+      `Gypsum works prices per m² and linear meter after a free measurement, with Knauf and Rigips boards. Quote within 48 hours. Call ${COMPANY.phone}.`,
     h1: 'Gypsum Works Prices',
     answer:
       'Torra Gips calculates gypsum works prices after a free measurement at your property in Tirana or Durrës. Ceilings and walls are measured in m², LED channels and curtain pockets per linear meter. You receive a free itemized quote within 48 hours, with Knauf or Rigips 12.5mm boards.',
     cta: {
-      call: 'Call for a Free Quote +355 68 858 0058',
+      call: `Call for a Free Quote ${COMPANY.phone}`,
       whatsapp: 'Send Your Floor Plan on WhatsApp',
       whatsappMessage: 'Hello Torra Gips, I would like to send you my floor plan for a free quote.',
     },
@@ -212,7 +213,7 @@ export const cmime: Record<'sq' | 'en', SpecPageContent> = {
         steps: [
           {
             title: 'First Contact',
-            text: 'Call [+355 68 858 0058](tel:+355688580058) or send the floor plan, photos of the rooms and the list of works you want on WhatsApp.',
+            text: `Call ${COMPANY.phone} or send the floor plan, photos of the rooms and the list of works you want on WhatsApp.`,
           },
           {
             title: 'Free On-Site Measurement',

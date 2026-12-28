@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
 import { BreadcrumbSchema } from '@/components/seo';
-import { COMPANY } from '@/lib/constants';
+import PhoneLink from '@/components/PhoneLink';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -106,7 +106,7 @@ export default async function PrivacyPolicyPage({ params }: Props) {
               For questions regarding our privacy policy, contact us at:
             </p>
             <ul>
-              <li>Phone: {COMPANY.phone}</li>
+              <li>Phone: <PhoneLink location="body" className="not-prose" /></li>
             </ul>
           </div>
         </div>

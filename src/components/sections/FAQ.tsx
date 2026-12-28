@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { FAQSchema } from '@/components/seo';
+import { linkPhones } from '@/components/PhoneLink';
+import { COMPANY } from '@/lib/constants';
 
 interface FAQItem {
   question: string;
@@ -41,7 +43,7 @@ export default function FAQ({ items, title, subtitle }: FAQProps) {
         },
         {
           question: 'Si mund të marr një ofertë falas nga Torra Gips?',
-          answer: 'Na kontaktoni me telefon në +355 68 858 0058, email ose WhatsApp. Ofrojmë vizitë falas në vend dhe vlerësim të detajuar pa detyrim.',
+          answer: `Na kontaktoni me telefon në ${COMPANY.phone}, email ose WhatsApp. Ofrojmë vizitë falas në vend dhe vlerësim të detajuar pa detyrim.`,
         },
       ]
     : [
@@ -63,7 +65,7 @@ export default function FAQ({ items, title, subtitle }: FAQProps) {
         },
         {
           question: 'How can I get a free quote from Torra Gips?',
-          answer: 'Contact us by phone at +355 68 858 0058, email or WhatsApp. We offer free on-site visits and detailed assessments with no obligation.',
+          answer: `Contact us by phone at ${COMPANY.phone}, email or WhatsApp. We offer free on-site visits and detailed assessments with no obligation.`,
         },
       ];
 
@@ -106,7 +108,7 @@ export default function FAQ({ items, title, subtitle }: FAQProps) {
                   )}
                 >
                   <div className="overflow-hidden">
-                    <p className="copy pb-6">{item.answer}</p>
+                    <p className="copy pb-6">{linkPhones(item.answer)}</p>
                   </div>
                 </div>
               </div>

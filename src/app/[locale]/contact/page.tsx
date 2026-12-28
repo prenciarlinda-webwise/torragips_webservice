@@ -7,6 +7,7 @@ import { ContactForm } from '@/components/forms';
 import { BreadcrumbSchema } from '@/components/seo';
 import { COMPANY, MAP_EMBED_URL, SOCIAL_LINKS } from '@/lib/constants';
 import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
+import PhoneLink from '@/components/PhoneLink';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -22,8 +23,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   return {
-    title: 'Contact - +355 68 858 0058 - Torra Gips',
-    description: 'Contact Torra Gips on +355 68 858 0058 or on WhatsApp. We come to your property for a free measurement and deliver the quote within 48 hours.',
+    title: `Contact - ${COMPANY.phone} - Torra Gips`,
+    description: `Contact Torra Gips on ${COMPANY.phone} or on WhatsApp. We come to your property for a free measurement and deliver the quote within 48 hours.`,
     alternates: {
       canonical: `${pathPrefix(locale)}/contact/`,
       languages: {
@@ -45,7 +46,8 @@ export default async function ContactPage({ params }: Props) {
   const isAlbanian = locale === 'sq';
   const breadcrumbs = [{ label: tNav('contact') }];
 
-  const contactMethods = [
+  // The phone entry has no href: it is rendered as a PhoneLink below.
+  const contactMethods: { icon: React.ReactNode; label: string; value: string; href?: string }[] = [
     {
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -54,7 +56,6 @@ export default async function ContactPage({ params }: Props) {
       ),
       label: t('info.phone'),
       value: COMPANY.phone,
-      href: `tel:${COMPANY.whatsapp}`,
     },
     {
       icon: (
@@ -83,23 +84,30 @@ export default async function ContactPage({ params }: Props) {
       <section className="pb-16 md:pb-24">
         <div className="container-custom">
           <div className="grid border-t border-ink-900 md:grid-cols-2">
-            {contactMethods.map((method, index) => (
-              <a
-                key={index}
-                href={method.href}
-                target={method.href.startsWith('http') ? '_blank' : undefined}
-                rel={method.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="group border-b border-line py-7 md:border-b-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
-              >
-                <div className="mb-2 flex items-center gap-2.5 text-sm font-medium text-ink-500">
-                  <span className="text-ink-900 [&>svg]:h-4 [&>svg]:w-4">{method.icon}</span>
-                  {method.label}
-                </div>
-                <div className="wide break-all text-xl font-semibold tracking-tight text-ink-900 transition-colors group-hover:text-tint md:text-2xl">
-                  {method.value}
-                </div>
-              </a>
-            ))}
+            {contactMethods.map((method, index) => {
+              const className =
+                'group border-b border-line py-7 md:border-b-0 md:border-l md:px-8 md:first:border-l-0 md:first:pl-0 md:last:pr-0';
+              const content = (
+                <>
+                  <div className="mb-2 flex items-center gap-2.5 text-sm font-medium text-ink-500">
+                    <span className="text-ink-900 [&>svg]:h-4 [&>svg]:w-4">{method.icon}</span>
+                    {method.label}
+                  </div>
+                  <div className="wide break-all text-xl font-semibold tracking-tight text-ink-900 transition-colors group-hover:text-tint md:text-2xl">
+                    {method.value}
+                  </div>
+                </>
+              );
+              return method.href ? (
+                <a key={index} href={method.href} target="_blank" rel="noopener noreferrer" className={className}>
+                  {content}
+                </a>
+              ) : (
+                <PhoneLink key={index} location="body" className={className}>
+                  {content}
+                </PhoneLink>
+              );
+            })}
           </div>
         </div>
       </section>
