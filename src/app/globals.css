@@ -373,3 +373,22 @@
     bottom: 4.75rem;
   }
 }
+
+/*
+ * Space kept free for the "not a robot" box of a form before Google draws it, so the form
+ * does not jump when it appears: 78px for the standard box, 144px for the compact one, which
+ * is drawn where the form has less than 304px (components/forms/RecaptchaCheckbox.tsx).
+ */
+.recaptcha-slot {
+  container-type: inline-size;
+}
+
+.recaptcha-slot > div {
+  min-height: 144px;
+}
+
+@container (min-width: 304px) {
+  .recaptcha-slot > div {
+    min-height: 78px;
+  }
+}

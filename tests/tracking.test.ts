@@ -28,7 +28,9 @@ describe('the contract', () => {
     expect([...PAGE_TYPES]).toEqual([
       'home', 'service', 'location', 'service_location', 'blog', 'contact', 'about', 'legal', 'other',
     ])
-    expect([...FORM_NAMES]).toEqual(['contact', 'estimate', 'booking', 'callback', 'whatsapp'])
+    expect([...FORM_NAMES]).toEqual([
+      'contact', 'estimate', 'emergency', 'offer', 'booking', 'callback', 'careers', 'partner',
+    ])
     expect([...LEAD_TYPES]).toEqual(['form', 'booking'])
     expect([...TRACK_LOCATIONS]).toEqual(['header', 'hero', 'body', 'sticky', 'footer', 'form'])
   })
@@ -47,6 +49,7 @@ describe('trackFormSuccess', () => {
 
   it('pushes nothing for a value outside the enums', () => {
     trackFormSuccess('newsletter' as FormName, 'form')
+    trackFormSuccess('whatsapp' as FormName, 'form')
     trackFormSuccess('contact', 'lead' as LeadType)
     trackFormSuccess('' as FormName, '' as LeadType)
     trackFormSuccess(undefined as unknown as FormName, null as unknown as LeadType)

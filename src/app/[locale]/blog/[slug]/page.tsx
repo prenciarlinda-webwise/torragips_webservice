@@ -10,9 +10,10 @@ import { CTA } from '@/components/sections';
 import { BreadcrumbSchema, ArticleSchema, FAQSchema } from '@/components/seo';
 import { getPostBySlug, getAllPosts, BLOG_ALTERNATES as blogSlugMap, type FunnelTarget } from '@/lib/blog';
 import { COMPANY } from '@/lib/constants';
-import StickyMobileCTA, { whatsappHref } from '@/components/features/StickyMobileCTA';
+import StickyMobileCTA from '@/components/features/StickyMobileCTA';
 import { PhoneIcon, WhatsAppIcon } from '@/components/ui/Icons';
 import PhoneLink, { linkPhones, linkPhonesInHtml } from '@/components/PhoneLink';
+import WhatsAppLink from '@/components/WhatsAppLink';
 
 // Where each post sends its readers (frontmatter `funnelTarget`), and how the link reads.
 const FUNNEL: Record<FunnelTarget, Record<'sq' | 'en', { href: string; anchor: string; topic: string }>> = {
@@ -203,10 +204,10 @@ export default async function BlogPostPage({ params }: Props) {
                     <PhoneIcon />
                     {cta.call}
                   </PhoneLink>
-                  <a href={whatsappHref(cta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-line">
+                  <WhatsAppLink location="body" message={cta.whatsappMessage} className="btn-line">
                     <WhatsAppIcon />
                     {cta.whatsapp}
-                  </a>
+                  </WhatsAppLink>
                 </div>
               </div>
 
@@ -226,10 +227,10 @@ export default async function BlogPostPage({ params }: Props) {
                     <PhoneIcon />
                     {cta.call}
                   </PhoneLink>
-                  <a href={whatsappHref(cta.whatsappMessage)} target="_blank" rel="noopener noreferrer" className="btn-line">
+                  <WhatsAppLink location="body" message={cta.whatsappMessage} className="btn-line">
                     <WhatsAppIcon />
                     {cta.whatsapp}
-                  </a>
+                  </WhatsAppLink>
                 </div>
               </div>
 
@@ -264,14 +265,9 @@ export default async function BlogPostPage({ params }: Props) {
                       ? 'Na shkruani në WhatsApp për konsultë falas dhe ofertë pa detyrim.'
                       : 'Message us on WhatsApp for a free consultation and no-obligation quote.'}
                   </p>
-                  <a
-                    href={whatsappHref(cta.whatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-ink w-full"
-                  >
+                  <WhatsAppLink location="body" message={cta.whatsappMessage} className="btn-ink w-full">
                     {locale === 'sq' ? 'Shkruani në WhatsApp' : 'Message on WhatsApp'}
-                  </a>
+                  </WhatsAppLink>
                   <p className="mt-3 text-sm text-ink-500">
                     <PhoneLink location="body" />
                   </p>

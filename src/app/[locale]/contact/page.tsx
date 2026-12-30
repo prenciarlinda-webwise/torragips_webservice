@@ -5,9 +5,10 @@ import { setRequestLocale, getTranslations } from 'next-intl/server';
 import { PageHeader } from '@/components/layout';
 import { ContactForm } from '@/components/forms';
 import { BreadcrumbSchema } from '@/components/seo';
-import { COMPANY, MAP_EMBED_URL, SOCIAL_LINKS } from '@/lib/constants';
+import { COMPANY, MAP_EMBED_URL } from '@/lib/constants';
 import StickyMobileCTA, { defaultCta } from '@/components/features/StickyMobileCTA';
 import PhoneLink from '@/components/PhoneLink';
+import WhatsAppLink from '@/components/WhatsAppLink';
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -46,8 +47,8 @@ export default async function ContactPage({ params }: Props) {
   const isAlbanian = locale === 'sq';
   const breadcrumbs = [{ label: tNav('contact') }];
 
-  // The phone entry has no href: it is rendered as a PhoneLink below.
-  const contactMethods: { icon: React.ReactNode; label: string; value: string; href?: string }[] = [
+  // Rendered below as a PhoneLink and a WhatsAppLink, which build the addresses themselves.
+  const contactMethods: { icon: React.ReactNode; label: string; value: string; whatsapp?: true }[] = [
     {
       icon: (
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -65,7 +66,7 @@ export default async function ContactPage({ params }: Props) {
       ),
       label: 'WhatsApp',
       value: isAlbanian ? 'Dërgo Mesazh' : 'Send Message',
-      href: SOCIAL_LINKS.whatsapp,
+      whatsapp: true,
     },
   ];
 
@@ -98,10 +99,10 @@ export default async function ContactPage({ params }: Props) {
                   </div>
                 </>
               );
-              return method.href ? (
-                <a key={index} href={method.href} target="_blank" rel="noopener noreferrer" className={className}>
+              return method.whatsapp ? (
+                <WhatsAppLink key={index} location="body" className={className}>
                   {content}
-                </a>
+                </WhatsAppLink>
               ) : (
                 <PhoneLink key={index} location="body" className={className}>
                   {content}

@@ -1,7 +1,7 @@
 // The only place the site talks to the dataLayer. GTM is the only tag loader: the site
 // pushes the two events below and nothing else, and GTM turns them into GA4 events.
-// Phone and email clicks need no code here. GTM reads them from the link's href and its
-// data-track-location attribute (see components/PhoneLink.tsx).
+// Phone and WhatsApp clicks need no code here. GTM reads them from the link's href and its
+// data-track-location attribute (components/PhoneLink.tsx, components/WhatsAppLink.tsx).
 //
 // The names and values are a fixed contract shared by every site that uses the same GTM
 // container. Do not add events, parameters or enum values here.
@@ -19,7 +19,16 @@ export const PAGE_TYPES = [
 ] as const
 export type PageType = (typeof PAGE_TYPES)[number]
 
-export const FORM_NAMES = ['contact', 'estimate', 'booking', 'callback', 'whatsapp'] as const
+export const FORM_NAMES = [
+  'contact',
+  'estimate',
+  'emergency',
+  'offer',
+  'booking',
+  'callback',
+  'careers',
+  'partner',
+] as const
 export type FormName = (typeof FORM_NAMES)[number]
 
 export const LEAD_TYPES = ['form', 'booking'] as const
@@ -54,9 +63,12 @@ export function trackPageContext(pageType: PageType): void {
   push({ event: 'page_context', page_type: pageType })
 }
 
-// Once per lead, and only after the server has confirmed the submission (or, for a form that
-// hands off to WhatsApp, at the moment of hand-off). Never on a button click, a browser
-// submit event or a passed validation. Carries no personal data and no free text.
+// Once per submission, and only after the server has confirmed it. Never on a button click, a
+// browser submit event or a passed validation. Carries no personal data and no free text.
+// On this site: the quote request form is `estimate` (components/forms/ContactForm.tsx) and
+// the job application form is `careers` (components/forms/JobApplyForm.tsx). A request that
+// goes out through WhatsApp instead is a click on a WhatsApp link, not a form, and pushes
+// nothing.
 export function trackFormSuccess(formName: FormName, leadType: LeadType): void {
   if (!isOneOf(FORM_NAMES, formName) || !isOneOf(LEAD_TYPES, leadType)) return
   push({ event: 'form_success', form_name: formName, lead_type: leadType })

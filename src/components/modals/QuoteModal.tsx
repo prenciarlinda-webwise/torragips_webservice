@@ -22,7 +22,8 @@ export default function QuoteModal() {
             ? "Plotësoni të dhënat dhe do t'ju kontaktojmë sa më shpejt."
             : "Fill in your details and we'll get back to you as soon as possible."}
         </p>
-        <ContactForm />
+        {/* Mounted only while the popup is open, so its "not a robot" box loads on opening. */}
+        <ContactForm inPopup />
       </div>
     </Modal>
   );

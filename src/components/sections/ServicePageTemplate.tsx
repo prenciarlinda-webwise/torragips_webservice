@@ -6,7 +6,8 @@ import { Button } from '@/components/ui';
 import { QuoteButton } from '@/components/modals';
 import { FAQSchema, LocalBusinessSchema } from '@/components/seo';
 import PhoneLink, { linkPhones } from '@/components/PhoneLink';
-import { COMPANY, SOCIAL_LINKS } from '@/lib/constants';
+import WhatsAppLink from '@/components/WhatsAppLink';
+import { COMPANY } from '@/lib/constants';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import VideoShowcase from './VideoShowcase';
@@ -167,11 +168,11 @@ export default function ServicePageTemplate({
                     {COMPANY.phone}
                   </Button>
                 </PhoneLink>
-                <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
+                <WhatsAppLink location="hero">
                   <Button size="lg" variant="outline">
                     WhatsApp
                   </Button>
-                </a>
+                </WhatsAppLink>
               </div>
             </div>
           </div>
@@ -388,11 +389,11 @@ export default function ServicePageTemplate({
                   {COMPANY.phone}
                 </Button>
               </PhoneLink>
-              <a href={SOCIAL_LINKS.whatsapp} target="_blank" rel="noopener noreferrer">
+              <WhatsAppLink location="body">
                 <Button size="lg" variant="outline">
                   WhatsApp
                 </Button>
-              </a>
+              </WhatsAppLink>
             </div>
           </div>
         </div>

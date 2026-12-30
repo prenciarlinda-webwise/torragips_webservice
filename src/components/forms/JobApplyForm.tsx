@@ -1,13 +1,14 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { Button, Input, Textarea, Select } from '@/components/ui';
+import { trackFormSuccess } from '@/lib/tracking';
 import { submitToFormspree } from '@/lib/formspree';
-import RecaptchaCheckbox from './RecaptchaCheckbox';
+import RecaptchaCheckbox, { type RecaptchaHandle } from './RecaptchaCheckbox';
 
-
-type Status = 'idle' | 'submitting' | 'success' | 'error';
+// `unticked`: the applicant sent the form without ticking the "not a robot" box.
+type Status = 'idle' | 'unticked' | 'submitting' | 'success' | 'error';
 
 const EMPTY = { name: '', phone: '', nationality: '', trade: '', message: '', company: '' };
 
@@ -29,6 +30,7 @@ const TEXT = {
     submitting: 'Duke dërguar...',
     success: 'Aplikimi u dërgua. Do t’ju kontaktojmë nëse profili juaj përputhet me nevojat tona.',
     error: 'Ndodhi një gabim. Ju lutemi provoni përsëri.',
+    unticked: 'Shënoni kutinë “Nuk jam robot” dhe dërgojeni sërish.',
     notHiringTitle: 'Nuk punësojmë shtetas të huaj',
     notHiring:
       'Punësojmë vetëm punëtorë shqiptarë që jetojnë në Shqipëri. Nuk ofrojmë sponsorizim vize, leje pune apo ftesa pune, ndaj nuk mund ta pranojmë aplikimin tuaj.',
@@ -50,6 +52,7 @@ const TEXT = {
     submitting: 'Sending...',
     success: 'Application sent. We will contact you if your profile matches what we need.',
     error: 'An error occurred. Please try again.',
+    unticked: 'Tick the “I’m not a robot” box, then send again.',
     notHiringTitle: 'We do not hire foreign nationals',
     notHiring:
       'We only hire Albanian workers who live in Albania. We do not offer visa sponsorship, work permits or job invitations, so we cannot accept your application.',
@@ -63,8 +66,14 @@ export default function JobApplyForm() {
 
   const [formData, setFormData] = useState(EMPTY);
   const [status, setStatus] = useState<Status>('idle');
-  const [captcha, setCaptcha] = useState('');
-  const [captchaRound, setCaptchaRound] = useState(0); // bumped to get a fresh checkbox
+  // The "not a robot" box, and Google's script with it, are loaded once this is true: when
+  // the applicant first puts the pointer or the focus inside the form, never on page view.
+  const [captchaActive, setCaptchaActive] = useState(false);
+  const captcha = useRef<RecaptchaHandle>(null);
+  // True while a request is on its way. A second submit in that time (a double click, Enter
+  // pressed twice) is ignored, so one application is sent and counted once.
+  const inFlight = useRef(false);
+  const activateCaptcha = () => setCaptchaActive(true);
 
   const isForeign = formData.nationality === 'other';
   const isValid =
@@ -76,7 +85,16 @@ export default function JobApplyForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     // Applications from non-Albanian nationals are never sent.
-    if (!isValid || !captcha || status === 'submitting') return;
+    if (!isValid || inFlight.current) return;
+    // Formspree turns down an application that comes without the answer of the "not a
+    // robot" check, so nothing is sent before there is one. No box to tick at all (Google's
+    // script did not load) is an error.
+    const answer = captcha.current?.answer() ?? null;
+    if (!answer) {
+      setCaptchaActive(true);
+      setStatus(answer === null ? 'error' : 'unticked');
+      return;
+    }
 
     // Honeypot: real visitors never see or fill this field.
     if (formData.company) {
@@ -85,6 +103,7 @@ export default function JobApplyForm() {
     }
 
     const trade = t.trades[formData.trade as keyof typeof t.trades];
+    inFlight.current = true;
     setStatus('submitting');
 
     try {
@@ -100,19 +119,21 @@ export default function JobApplyForm() {
         language: locale,
         _subject: `Aplikim për punë: ${trade} - ${formData.name}`,
       },
-        captcha
+        answer
       );
 
-      // Not a customer lead: a job application is never counted as a form_success.
+      // Counted only once Formspree has confirmed the application, under the name the shared
+      // contract has for job applications. Nothing the applicant typed goes with it.
+      trackFormSuccess('careers', 'form');
       setFormData(EMPTY);
-      setCaptcha('');
       setStatus('success');
     } catch (error) {
       console.error('Form submission failed:', error);
-      // The token is spent after one attempt, so a retry needs a new tick.
-      setCaptcha('');
-      setCaptchaRound((n) => n + 1);
+      // Google accepts an answer once, so a second try needs a new tick.
+      captcha.current?.reset();
       setStatus('error');
+    } finally {
+      inFlight.current = false;
     }
   };
 
@@ -125,7 +146,7 @@ export default function JobApplyForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-8 max-w-xl space-y-5">
+    <form onSubmit={handleSubmit} onFocus={activateCaptcha} onPointerEnter={activateCaptcha} className="mt-8 max-w-xl space-y-5">
       <Select
         id={`${uid}-nationality`}
         name="nationality"
@@ -204,17 +225,21 @@ export default function JobApplyForm() {
             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
           />
 
-          {formData.nationality === 'albanian' && (
-            <RecaptchaCheckbox key={captchaRound} onChange={setCaptcha} onError={() => setStatus('error')} />
-          )}
+          <RecaptchaCheckbox ref={captcha} active={captchaActive} />
 
+          {status === 'unticked' && (
+            <p role="alert" className="text-sm font-medium text-red-600">
+              {t.unticked}
+            </p>
+          )}
+          {/* No phone number and no WhatsApp here: applications are taken through this form only. */}
           {status === 'error' && (
             <p role="alert" className="text-sm font-medium text-red-600">
               {t.error}
             </p>
           )}
 
-          <Button type="submit" variant="secondary" size="lg" disabled={!isValid || !captcha || status === 'submitting'}>
+          <Button type="submit" variant="secondary" size="lg" disabled={!isValid || status === 'submitting'}>
             {status === 'submitting' ? t.submitting : t.submit}
           </Button>
         </>

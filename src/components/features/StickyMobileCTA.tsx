@@ -2,9 +2,7 @@ import { useLocale } from 'next-intl';
 import { COMPANY } from '@/lib/constants';
 import type { PageCta } from '@/content/pages/types';
 import PhoneLink from '@/components/PhoneLink';
-
-export const whatsappHref = (message: string) =>
-  `https://wa.me/${COMPANY.whatsapp.replace('+', '')}?text=${encodeURIComponent(message)}`;
+import WhatsAppLink from '@/components/WhatsAppLink';
 
 // Generic call + WhatsApp pair for pages without their own page-specific CTA copy.
 export const defaultCta = (locale: string): PageCta =>
@@ -35,14 +33,13 @@ export default function StickyMobileCTA({ cta }: { cta: PageCta }) {
       >
         {locale === 'sq' ? 'Telefono Tani' : 'Call Now'}
       </PhoneLink>
-      <a
-        href={whatsappHref(cta.whatsappMessage)}
-        target="_blank"
-        rel="noopener noreferrer"
+      <WhatsAppLink
+        location="sticky"
+        message={cta.whatsappMessage}
         className="flex min-h-[3.5rem] items-center justify-center bg-plaster-50 px-3 py-2.5 text-center text-sm font-bold leading-tight text-ink-900"
       >
         WhatsApp
-      </a>
+      </WhatsAppLink>
     </div>
   );
 }

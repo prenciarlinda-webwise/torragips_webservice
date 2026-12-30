@@ -51,7 +51,12 @@ function hits(pattern: RegExp, allowed: (string | ((file: string) => boolean))[]
 }
 
 const PHONE_LINK = 'src/components/PhoneLink.tsx';
+const WHATSAPP_LINK = 'src/components/WhatsAppLink.tsx';
 const TRACKING = 'src/lib/tracking.ts';
+const CAPTCHA = 'src/components/forms/RecaptchaCheckbox.tsx';
+const QUOTE_FORM = 'src/components/forms/ContactForm.tsx';
+const JOB_FORM = 'src/components/forms/JobApplyForm.tsx';
+const FORM_DELIVERY = 'src/lib/formspree.ts';
 const GTM_LOADER = 'src/components/GoogleTagManager.tsx';
 const CONFIG = 'src/lib/constants/index.ts';
 
@@ -66,7 +71,7 @@ describe('the scan itself', () => {
   it('reads the source tree', () => {
     expect(code.length).toBeGreaterThan(120);
     expect(posts.length).toBeGreaterThan(30);
-    for (const file of [PHONE_LINK, TRACKING, GTM_LOADER, CONFIG, 'src/app/[locale]/layout.tsx', 'src/messages/sq.json', 'next.config.mjs']) {
+    for (const file of [PHONE_LINK, WHATSAPP_LINK, CAPTCHA, QUOTE_FORM, JOB_FORM, FORM_DELIVERY, TRACKING, GTM_LOADER, CONFIG, 'src/app/[locale]/layout.tsx', 'src/messages/sq.json', 'next.config.mjs']) {
       expect(files.map((f) => f.file)).toContain(file);
     }
   });
@@ -99,8 +104,9 @@ describe('GTM is the only tag loader', () => {
     expect(hits(/\b(G|AW|GTM)-[A-Z0-9]{6,}\b/, [], files)).toEqual([]);
   });
 
-  it('loads the container in one place only', () => {
+  it('loads the container in one place only, with the ID read there and nowhere else', () => {
     expect(hits(/googletagmanager\.com/, [GTM_LOADER], files)).toEqual([]);
+    expect(hits(/process\.env\.NEXT_PUBLIC_GTM_ID/, [GTM_LOADER], files)).toEqual([]);
   });
 
   it('mounts the loader in the public layout only, with the noscript frame first in <body>', () => {
@@ -129,8 +135,8 @@ describe('the dataLayer contract', () => {
 
   it('contains none of the retired event names and no generic event helper', () => {
     const retired = [
-      'cta_click', 'form_lead', 'form_start', 'form_submit', 'estimate_request', 'whatsapp_form_submit',
-      'high_intent_page', 'generate_lead', 'phone_click', 'email_click', 'whatsapp_click', 'click_to_call',
+      'cta_click', 'quote_click', 'form_lead', 'form_start', 'form_submit', 'contact_form_submit',
+      'estimate_request', 'whatsapp_form_submit', 'maps_click', 'attribution_ready', 'high_intent_page', 'generate_lead', 'phone_click', 'email_click', 'whatsapp_click', 'click_to_call',
       // This site's own former events.
       'form_submit_success', 'job_application_submit', 'agency_credit_click', 'quote_card_whatsapp',
     ];
@@ -140,11 +146,60 @@ describe('the dataLayer contract', () => {
 
   it('calls the tracking functions only from the forms and the page-context component', () => {
     const callers = code.filter(({ file, text }) => file !== TRACKING && /\btrack(FormSuccess|PageContext)\s*\(/.test(text)).map(({ file }) => file);
-    expect(callers.sort()).toEqual(['src/components/PageContext.tsx', 'src/components/forms/ContactForm.tsx']);
+    expect(callers.sort()).toEqual(['src/components/PageContext.tsx', QUOTE_FORM, JOB_FORM]);
+    for (const form of [QUOTE_FORM, JOB_FORM]) {
+      expect(files.find(({ file }) => file === form)!.text.match(/\btrackFormSuccess\s*\(/g), form).toHaveLength(1);
+    }
   });
 
   it('has no inline onclick attribute', () => {
     expect(hits(/\bonclick\s*=/, [], files)).toEqual([]);
+  });
+});
+
+describe('attribution', () => {
+  it('keeps no code that records where a visitor came from', () => {
+    // The credit link to the agency carries utm tags in its own address. Nothing is read.
+    expect(
+      hits(/first_?source|first_?touch|session_?touch|document\.referrer|gclid|fbclid|msclkid|utm_(source|medium|campaign|term|content)|location\.(search|href)\b(?!\s*=)/i, [
+        'src/components/layout/AgencyCreditLink.tsx',
+      ])
+    ).toEqual([]);
+  });
+});
+
+describe('the forms and their "not a robot" box', () => {
+  it('posts to Formspree from one module, used by the two forms', () => {
+    expect(hits(/formspree\.io/, [FORM_DELIVERY])).toEqual([]);
+    expect(hits(/\bsubmitToFormspree\s*\(/, [FORM_DELIVERY, QUOTE_FORM, JOB_FORM])).toEqual([]);
+  });
+
+  it('loads reCAPTCHA in the checkbox component only, with the site key read there and written nowhere', () => {
+    expect(hits(/google\.com\/recaptcha|recaptcha\.net|gstatic\.com\/recaptcha|\bgrecaptcha\b/, [CAPTCHA], files)).toEqual([]);
+    expect(hits(/process\.env\.NEXT_PUBLIC_RECAPTCHA_SITE_KEY/, [CAPTCHA], files)).toEqual([]);
+    // Comments included: the key belongs in the environment.
+    expect(files.filter(({ text }) => /\b6L[A-Za-z0-9_-]{38}/.test(text)).map(({ file }) => file)).toEqual([]);
+  });
+
+  it('draws the box once in each form that posts to Formspree', () => {
+    expect(hits(/<RecaptchaCheckbox\b/, [QUOTE_FORM, JOB_FORM])).toEqual([]);
+    for (const form of [QUOTE_FORM, JOB_FORM]) {
+      expect(files.find(({ file }) => file === form)!.text.match(/<RecaptchaCheckbox\b/g), form).toHaveLength(1);
+    }
+  });
+
+  it('uses no captcha of another kind', () => {
+    expect(hits(/hcaptcha|turnstile|size:\s*['"]invisible|grecaptcha\.execute|recaptcha\/enterprise/i, [], files)).toEqual([]);
+  });
+});
+
+describe('WhatsApp', () => {
+  it('builds wa.me links only in WhatsAppLink', () => {
+    expect(hits(/wa\.me|(api|web)\.whatsapp\.com|whatsapp:\/\//i, [WHATSAPP_LINK], files)).toEqual([]);
+  });
+
+  it('reads the number from the config in WhatsAppLink only', () => {
+    expect(hits(/COMPANY\.whatsapp\b/, [WHATSAPP_LINK])).toEqual([]);
   });
 });
 
@@ -153,8 +208,8 @@ describe('phone numbers and email addresses', () => {
     expect(hits(/\btel:/, [PHONE_LINK])).toEqual([]);
   });
 
-  it('sets data-track-location only in PhoneLink', () => {
-    expect(hits(/data-track-location/, [PHONE_LINK])).toEqual([]);
+  it('sets data-track-location only in PhoneLink and WhatsAppLink', () => {
+    expect(hits(/data-track-location/, [PHONE_LINK, WHATSAPP_LINK])).toEqual([]);
   });
 
   it('has no mailto: link, because the business publishes no email address', () => {

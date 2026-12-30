@@ -1,3 +1,5 @@
+// Where the dashboard reaches the Django API. A production build stops without it
+// (src/lib/required-env.mjs); the address after || is the local backend of `next dev`.
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:8001';
 
 function getToken(): string | null {

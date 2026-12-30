@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/check-env.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "test:types": "tsc --noEmit -p tests",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests",
     "test:rendered": "node scripts/check-rendered-links.mjs",
-    "export": "next build"
+    "export": "npm run build"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",

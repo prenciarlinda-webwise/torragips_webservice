@@ -1,9 +1,10 @@
 // Reads the pages Next prerendered (run after `next build`) and fails when a phone number is
-// shown as plain text, a tel: link is not in the agreed form, an email address is shown, or a
-// page of the public site lacks the Google Tag Manager frame. This is the check on what
+// shown as plain text, a tel: or WhatsApp link is not in the agreed form, an email address is
+// shown, a page of the public site lacks the Google Tag Manager frame, or a page loads
+// Google's reCAPTCHA script by itself (the forms load it when a visitor touches them). This is the check on what
 // visitors actually get; tests/scan.test.ts is the check on the source.
 //
-//   NEXT_PUBLIC_GTM_ID=GTM-... npm run build && npm run test:rendered
+//   npm run build && npm run test:rendered
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,6 +12,7 @@ import path from 'node:path';
 const OUT = path.resolve(import.meta.dirname, '../.next/server/app');
 const LOCATIONS = ['header', 'hero', 'body', 'sticky', 'footer', 'form'];
 const TEL_LINK = /<a\b([^>]*)\bhref="tel:([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g;
+const WHATSAPP_LINK = /<a\b[^>]*\bhref="[^"]*(?:wa\.me|whatsapp)[^"]*"[^>]*>/gi;
 // An Albanian number in any of the usual spellings: with the country code (+355, 00355,
 // (+355), 355...) or in the national form of a mobile number (06x xxx xxxx).
 const PHONE_TEXT = /(?:\+|00)?\(?\+?355\)?[\s.-]?\d{2}[\s.-]?\d{3}[\s.-]?\d{4}|\b0?6[789][\s.-]?\d{3}[\s.-]?\d{4}\b/g;
@@ -46,6 +48,7 @@ const problems = [];
 const containers = new Set();
 const byLocation = {};
 let links = 0;
+let whatsappLinks = 0;
 
 for (const file of files) {
   const page = rel(file);
@@ -55,6 +58,10 @@ for (const file of files) {
     const frame = GTM_FRAME.exec(raw);
     if (!frame) problems.push(`${page}: the Google Tag Manager noscript frame is not the first thing in <body>`);
     else containers.add(frame[1]);
+  }
+
+  if (/<(?:script|link)\b[^>]*(?:google\.com|gstatic\.com|recaptcha\.net)\/recaptcha/i.test(raw)) {
+    problems.push(`${page}: loads the reCAPTCHA script on page view`);
   }
 
   // Only what a visitor sees: no <head>, scripts (JSON-LD is exempt), styles or templates.
@@ -73,6 +80,14 @@ for (const file of files) {
     if (/\bonclick=/i.test(attrs)) problems.push(`${page}: tel link with an inline onclick`);
     return ' ';
   });
+
+  for (const [tag] of html.matchAll(WHATSAPP_LINK)) {
+    whatsappLinks += 1;
+    const location = /\bdata-track-location="([^"]*)"/.exec(tag)?.[1];
+    if (!/\bhref="https:\/\/wa\.me\/355\d{8,9}(?:\?text=[^"]*)?"/.test(tag)) problems.push(`${page}: WhatsApp link not in the form https://wa.me/<number>: ${tag.slice(0, 120)}`);
+    if (!location || !LOCATIONS.includes(location)) problems.push(`${page}: WhatsApp link without a valid data-track-location`);
+    if (/\bonclick=/i.test(tag)) problems.push(`${page}: WhatsApp link with an inline onclick`);
+  }
 
   if (/href="tel:/i.test(html)) problems.push(`${page}: a tel link this check could not read`);
   if (/href="mailto:/i.test(html)) problems.push(`${page}: mailto link (the business publishes no email address)`);
@@ -94,6 +109,7 @@ if (expected && containers.size === 1 && !containers.has(expected)) {
   problems.push(`the pages were built with ${[...containers][0]}, not with NEXT_PUBLIC_GTM_ID=${expected}`);
 }
 if (links === 0) problems.push('no phone link found on any page');
+if (whatsappLinks === 0) problems.push('no WhatsApp link found on any page');
 
 if (problems.length) {
   const unique = [...new Set(problems)];
@@ -105,5 +121,5 @@ if (problems.length) {
 const locations = LOCATIONS.filter((l) => byLocation[l]).map((l) => `${l} ${byLocation[l]}`).join(', ');
 console.log(
   `OK: ${files.length} prerendered pages (${sitePages.length} of the public site, all with the GTM frame first in <body>), ` +
-    `${links} phone links (${locations}), every number is a tel: link with a location, no email address.`
+    `${links} phone links (${locations}), ${whatsappLinks} WhatsApp links, every one with a location, no email address, no reCAPTCHA script on page view.`
 );

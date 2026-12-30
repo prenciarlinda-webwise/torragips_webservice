@@ -8,6 +8,7 @@ export const COMPANY = {
   // Internal use only (dashboard documents). Never render it on the public site or in
   // schema / llms.txt: it attracted visa-sponsorship spam. Public contact goes through the forms.
   email: 'torragips@gmail.com',
+  // The WhatsApp number in E.164. Only components/WhatsAppLink.tsx turns it into a link.
   whatsapp: '+355688580058',
   locations: ['Tiranë', 'Durrës'],
   // Head office, identical to the Google Business Profile. Schema, footer and contact pages
@@ -48,7 +49,6 @@ export const SERVICES = {
 export const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/torragips/',
   tiktok: 'https://www.tiktok.com/@torragips',
-  whatsapp: `https://wa.me/${COMPANY.whatsapp.replace('+', '')}`,
   google: 'https://maps.app.goo.gl/SwkbFHVFgjxNJZX28',
   youtube: 'https://www.youtube.com/@PunimeGipsi-TorraGips',
 } as const;
